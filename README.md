@@ -52,11 +52,15 @@ flowchart LR
         M["ESP32"]
         RTC["RTC DS3231 (I2C)"]
         HX["HX711 + Loadcell 1 kg"]
-        BZ["Còi (Buzzer1) qua 2N2222"]
+        BZ["Buzzer1 (module 3 chân, cấp 3,3V)"]
         B1["SW1 - người 1"]
         B2["SW2 - người 2"]
+        REG["AMS1117-3.3 (U2)"]
         U1["ULN2003 + 28BYJ-48 tầng trên"]
         U2["ULN2003 + 28BYJ-48 tầng dưới"]
+        REG --- RTC
+        REG --- HX
+        REG --- BZ
         M --- RTC
         M --- HX
         M --- BZ
@@ -78,45 +82,65 @@ Firmware chia hai tác vụ FreeRTOS: tác vụ **điều khiển** (nút, độ
 
 ## 4. Phần cứng
 
-### 4.1. Linh kiện
+### 4.1. Linh kiện (theo schematic `abchik.kicad_sch`)
 
-| Ký hiệu (schematic) | Linh kiện | Vai trò |
+| Ký hiệu | Linh kiện | Vai trò |
 |---|---|---|
-| U1 | ESP32-WROOM-32 DevKit | Xử lý, lịch, đọc nút/cảm biến, điều khiển động cơ, còi, Wi-Fi, MQTT. Dùng WROOM, không dùng WROVER vì GPIO16/17 bị PSRAM chiếm |
-| – | Loadcell 1 kg + HX711 | Cân khối lượng thuốc trên đĩa cân, dùng chung cho hai người |
-| – | RTC DS3231 + pin CR2032 | Giữ giờ khi mất điện, mất mạng |
-| – | 2 × 28BYJ-48 + 2 × ULN2003 | Mỗi bộ quay một khay 8 ngăn ở một tầng |
-| Buzzer1 | Còi thụ động 5V + 2N2222 + trở Base ~1 kΩ | Báo giờ (mẫu âm riêng từng người), báo bấm sai, báo lỗi |
-| SW1, SW2 | 2 nút nhấn lớn khác màu (đỏ, xanh dương) | Mỗi người một nút để nhận thuốc |
-| C1–C3 | 1 tụ hóa 470 µF, 2 tụ gốm 100 nF | Chống sụt áp/brownout; chống dội nút |
-| – | Adapter 5V – 3A + jack DC | Nguồn chung; 3,3V lấy từ chân 3V3 của DevKit |
+| U1 | ESP32-DEVKIT-V1 (WROOM-32) | Xử lý, lịch, đọc nút/cảm biến, điều khiển động cơ, còi, Wi-Fi, MQTT. Dùng WROOM, không dùng WROVER vì GPIO16/17 bị PSRAM chiếm |
+| U2 | AMS1117-3.3 | Nguồn 3,3V riêng cho DS3231, HX711 và còi; chân 3V3 của DevKit **không** nối vào mạng này |
+| J3 | Jack DC | Vào nguồn 5V |
+| C1, C2 | 47 µF (vào AMS1117), 22 µF (ra AMS1117) | Lọc cho U2 |
+| C3 | 470 µF trên rail 5V | Chống sụt áp/brownout khi động cơ khởi động |
+| J2 | Header DS3231 (GND, 3V3, SDA, SCL) | RTC giữ giờ khi mất điện, mất mạng |
+| HX711-1, HX711 | Header 4 chân (GND, DT, SCK, VCC) và header 6 chân phía loadcell của module HX711 | Cân khối lượng thuốc, dùng chung cho hai người |
+| J11 | Screw terminal 4 chân (E+, E−, A−, A+) | Đấu dây loadcell 1 kg |
+| ULN2003-1, ULN2003-2 | Header 4 chân IN1..IN4 cho hai driver ULN2003 | Mỗi bộ điều khiển một 28BYJ-48 (tầng trên, tầng dưới) |
+| J6, J8 (5V) và J7, J9 (GND) | Pad 1 chân | Cấp 5V và GND cho hai driver ULN2003 |
+| Buzzer1 | Còi 3 chân (GND, tín hiệu, 3,3V) | Báo giờ (mẫu âm riêng từng người), báo bấm sai, báo lỗi |
+| SW1, SW2 | 2 nút nhấn lớn (đỏ, xanh dương) | Mỗi người một nút để nhận thuốc |
 
-> Cột "Ký hiệu" lấy theo danh sách designator trong project KiCad (`Buzzer1`, `C1–C3`, `SW1–SW2`). Các linh kiện còn lại đánh số theo file `.kicad_sch`.
-
-### 4.2. Bảng chân ESP32
+### 4.2. Bảng chân ESP32 (đọc từ schematic)
 
 | Ngoại vi | Chân ESP32 | Ghi chú |
 |---|---|---|
-| RTC DS3231 | SDA = GPIO21, SCL = GPIO22 | I2C, địa chỉ 0x68, cấp 3,3V |
-| HX711 | DT = GPIO25, SCK = GPIO26 | Cấp 3,3V để mức logic không vượt 3,3V |
-| Còi (qua 2N2222) | GPIO4 (LEDC PWM) | Cực dương còi nối 5V, cực âm nối Collector; Emitter nối GND |
-| SW1 – người 1 (đỏ) | GPIO32 | `INPUT_PULLUP`, nhấn = mức 0 |
-| SW2 – người 2 (xanh dương) | GPIO33 | `INPUT_PULLUP`, nhấn = mức 0 |
-| ULN2003 tầng trên (IN1..IN4) | GPIO16, 17, 18, 19 | `AccelStepper` `HALF4WIRE`, khai báo thứ tự (16, 18, 17, 19) |
-| ULN2003 tầng dưới (IN1..IN4) | GPIO13, 14, 27, 23 | `AccelStepper` `HALF4WIRE`, khai báo thứ tự (13, 27, 14, 23) |
+| RTC DS3231 | SDA = GPIO21, SCL = GPIO22 | I2C, địa chỉ 0x68, cấp 3,3V (module có sẵn trở kéo lên) |
+| HX711 | DT = GPIO25, SCK = GPIO26 | Cấp 3,3V |
+| Còi | GPIO4 (LEDC PWM) | Nối thẳng vào chân tín hiệu của còi, còi cấp 3,3V |
+| SW1 – người 1 (đỏ) | GPIO32 | Nối GND khi nhấn, dùng `INPUT_PULLUP` |
+| SW2 – người 2 (xanh dương) | GPIO33 | Nối GND khi nhấn, dùng `INPUT_PULLUP` |
+| ULN2003 tầng trên (IN1..IN4) | GPIO19, 18, 5, 17 | `AccelStepper(HALF4WIRE, 19, 5, 18, 17)` (thứ tự IN1, IN3, IN2, IN4) |
+| ULN2003 tầng dưới (IN1..IN4) | GPIO13, 12, 14, 27 | `AccelStepper(HALF4WIRE, 13, 14, 12, 27)` |
+
+Giả định chân 1..4 của header ULN2003 nối đúng với IN1..IN4 của driver; nếu cắm ngược thứ tự thì motor sẽ rung hoặc quay sai chiều. GPIO12 là chân strapping của ESP32 (phải ở mức thấp khi nạp/khởi động); không gắn thêm điện trở kéo lên vào chân này.
 
 ### 4.3. Nguồn
+
+Adapter **5V – 2A** là đủ. Rail 5V cấp cho VIN của ESP32, đầu vào AMS1117 và hai driver ULN2003.
 
 | Thành phần | Dòng điển hình | Dòng đỉnh |
 |---|---|---|
 | ESP32-WROOM (có Wi-Fi) | 100 mA | 260 mA |
-| 2 × 28BYJ-48 | ~480 mA | ~1.000 mA |
-| HX711 + loadcell | 10–15 mA | 10–15 mA |
-| Còi 5V qua transistor | 20–30 mA | 20–30 mA |
-| DS3231 | < 1 mA | < 1 mA |
-| **Tổng ước tính** | **~0,65 A** | **~1,3 A** |
+| 1 × 28BYJ-48 (một khay quay tại một thời điểm) | ~200 mA | ~300–500 mA |
+| AMS1117 + DS3231 + HX711 + loadcell + còi | ~30 mA | ~60 mA |
+| **Tổng ước tính** | **~0,35 A** | **~0,8 A** |
 
-Dùng adapter 5V – 3A, một nguồn chung, nối đất chung cho ESP32, ULN2003 và còi. Firmware chỉ cho một động cơ chạy tại một thời điểm và **cắt dòng cuộn dây ngay khi khay dừng** để động cơ không nóng và không gây nhiễu loadcell. Tụ 470 µF đặt sát chân nguồn ESP32 để tránh brownout khi động cơ khởi động cùng lúc với Wi-Fi.
+Firmware chỉ cho một động cơ chạy tại một thời điểm và cắt dòng cuộn dây ngay khi khay dừng.
+
+### 4.4. Sơ đồ đấu nối các đầu nối (theo schematic)
+
+| Đầu nối | Chân 1 | Chân 2 | Chân 3 | Chân 4 | Chân 5 | Chân 6 |
+|---|---|---|---|---|---|---|
+| J3 (jack DC) | +5V | GND | – | – | – | – |
+| J2 (DS3231) | GND | 3,3V | SDA (GPIO21) | SCL (GPIO22) | – | – |
+| HX711-1 (4 chân) | GND | DT (GPIO25) | SCK (GPIO26) | 3,3V | – | – |
+| HX711 (6 chân) | không nối | không nối | A+ | A− | E− | E+ |
+| J11 (loadcell) | E+ | E− | A− | A+ | – | – |
+| Buzzer1 | GND | Tín hiệu (GPIO4) | 3,3V | – | – | – |
+| ULN2003-1 (tầng trên) | IN1 (GPIO19) | IN2 (GPIO18) | IN3 (GPIO5) | IN4 (GPIO17) | – | – |
+| ULN2003-2 (tầng dưới) | IN1 (GPIO13) | IN2 (GPIO12) | IN3 (GPIO14) | IN4 (GPIO27) | – | – |
+| SW1 / SW2 | GND | GPIO32 / GPIO33 | – | – | – | – |
+
+Header 6 chân của HX711 nối chéo sang J11: A+ ↔ chân 4 của J11, A− ↔ chân 3, E− ↔ chân 2, E+ ↔ chân 1.
 
 ## 5. Nguyên lý hoạt động
 
@@ -259,7 +283,7 @@ Dùng `@flowfuse/node-red-dashboard` (Dashboard 2.0); bản `node-red-dashboard`
 - **Firmware:** PlatformIO, Arduino framework (ESP32), FreeRTOS
 - **Thư viện:** PubSubClient, bogde/HX711, RTClib, AccelStepper, WiFiManager, ArduinoJson [10]
 - **Giám sát:** Node-RED, `@flowfuse/node-red-dashboard`; broker HiveMQ Cloud
-- **Mạch:** KiCad (project `abchik`), PCB một lớp tự gia công
+- **Mạch:** KiCad 10 (project `abchik`), PCB một lớp tự gia công
 - **Cơ khí:** Fusion 360 / FreeCAD, in 3D FDM bằng PLA
 - **Thời gian:** DS3231, múi giờ UTC+7
 
