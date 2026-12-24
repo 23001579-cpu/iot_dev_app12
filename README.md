@@ -315,14 +315,14 @@ Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô
 
 ### 11.5. Mô hình 3D STL
 
-Các bộ phận cơ khí dưới đây có thể tải và xem trực tiếp trong thư mục `fingure 3d`:
+GitHub không cho phép README nhúng trình xem STL tương tác trực tiếp. Các liên kết dưới đây mở đúng trang xem 3D của GitHub:
 
 | Bộ phận | Tệp STL |
 |---|---|
-| Bánh chia thuốc tầng 1 | [bánh chia thuốc tầng 1.stl](fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) |
-| Bánh chia thuốc tầng 2 | [bánh chia thuốc tầng 2.stl](fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) |
-| Thân tủ thuốc tầng 1 | [thân tủ thuốc tầng 1.stl](fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
-| Thân tủ thuốc tầng 2 | [thân tủ thuốc tầng 2.stl](fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
+| Bánh chia thuốc tầng 1 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) |
+| Bánh chia thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) |
+| Thân tủ thuốc tầng 1 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
+| Thân tủ thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
 
 ## 12. Hình ảnh linh kiện
 
