@@ -128,8 +128,6 @@ Sơ đồ sử dụng nguồn DC 5 V tại J3. Đường 5 V nối tới VIN c�
 | J2 → U1 | GND, 3V3, SDA, SCL | RTC kết nối bus I²C |
 | SW1 và SW2 | PEOPLE1 và PEOPLE2 | GPIO32 và GPIO33 dùng điện trở kéo lên nội, nhấn ở mức thấp |
 
-Xem [dự án KiCad](hardware/PB01.kicad_pro), [tệp schematic](hardware/PB01.kicad_sch) và [tệp PCB](hardware/PB01.kicad_pcb). Các điểm cần kiểm tra trước khi gia công được liệt kê trong mục 11.
-
 ## 5. Nguyên lý hoạt động
 
 ### 5.1. Cơ cấu chia thuốc
@@ -202,7 +200,6 @@ HX711 gửi dữ liệu thô tới ESP32. Firmware lấy trung bình 10 mẫu, t
 
 Ví dụ, nếu mốc là 144.000 và vùng trống là ±130 đơn vị ADC thì ngưỡng rơi là 325. Khi số đọc ổn định ở 144.400, độ lệch 400 vượt ngưỡng. Khi số đọc trở lại 144.050, độ lệch còn 50 và máy ghi nhận đĩa trống.
 
-
 ### 5.4. Nạp thuốc và đặt lại khay
 
 1. Kiểm tra vị trí của khay và đánh dấu ô xuất phát khi khay trống. Hai nút vi chỉnh dịch chuyển ±20 nửa bước để căn cơ khí.
@@ -242,7 +239,7 @@ Giao diện dùng FlowFuse Dashboard 2.0. Trên máy chủ đã cài đặt, m�
 | Điều khiển | Tắt còi, nhả thủ công, nạp đủ tám ô, vi chỉnh ±20 nửa bước |
 | Lịch sử lấy thuốc | Bảy lượt gần nhất của mỗi người và các sự kiện thử được đánh dấu |
 
-Trang Điều khiển hiện có **Tắt còi**, **Nhả thuốc 1**, **Nhả thuốc 2**, nạp khay và vi chỉnh. Khu vực thử nghiệm ở trang Lịch sử tạo bản ghi minh họa để kiểm tra cách hiển thị mà không quay động cơ.
+Trang Điều khiển hiện có **Tắt còi**, **Nhả thuốc 1**, **Nhả thuốc 2**, nạp khay và vi chỉnh. 
 
 ## 8. Công cụ và môi trường phát triển
 
@@ -272,6 +269,8 @@ Trang Điều khiển hiện có **Tắt còi**, **Nhả thuốc 1**, **Nhả th
 - [Texas Instruments · ULN2003A](https://www.ti.com/lit/ds/symlink/uln2003a.pdf)
 - [Avia Semiconductor · HX711](https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf)
 - [AccelStepper](https://www.airspayce.com/mikem/arduino/AccelStepper/) · [Node-RED](https://nodered.org/docs/) · [FlowFuse Dashboard](https://dashboard.flowfuse.com/) · [KiCad](https://docs.kicad.org/)
+
+## 11. Phụ lục A – Hình ảnh linh kiện
 
 ## 11. Sơ đồ và thiết kế mạch
 
@@ -319,6 +318,8 @@ Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001
 | Thân tủ thuốc tầng 1 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
 | Thân tủ thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
 
+## 12. Phụ lục B – Sơ đồ và thiết kế mạch
+
 ## 12. Hình ảnh linh kiện
 
 <!-- Ảnh PNG đã có được hiển thị bên dưới; các linh kiện chưa có ảnh vẫn để chỗ trống. -->
@@ -335,7 +336,7 @@ Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001
 |:---:|:---:|:---:|
 | <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <img width="240" alt="Ổn áp AMS1117-3.3" src="images/AMS1117.jpg"> | <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> |
 
-## 13. Kết quả giao diện Dashboard
+## 13. Phụ lục C – Kết quả giao diện Dashboard
 
 ### 13.1. Trang chủ
 
