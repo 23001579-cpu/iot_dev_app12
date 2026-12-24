@@ -11,6 +11,25 @@
 | **Truyền thông** | Wi-Fi → MQTT/TLS qua broker Aedes nội bộ → Node-RED Dashboard 2.0 |
 | **Phiên bản mô hình** | PB01 · Firmware PB1-45P |
 
+## Sơ đồ khối hệ thống
+
+```mermaid
+flowchart LR
+  UI["Dashboard 2.0"] <--> NR["Node-RED"]
+  NR <-->|MQTT/TLS| MQ["Broker Aedes"]
+  MQ <-->|Wi-Fi| ESP["ESP32 • Máy trạng thái"]
+  RTC["DS3231"] <-->|I2C| ESP
+  BTN["SW1 và SW2"] --> ESP
+  ESP --> BZ["Còi"]
+  ESP --> D1["ULN2003 số 1"] --> M1["28BYJ-48 • Khay 1"]
+  ESP --> D2["ULN2003 số 2"] --> M2["28BYJ-48 • Khay 2"]
+  M1 -.-> P["Đĩa nhận chung"]
+  M2 -.-> P
+  P --> LC["Load cell"] --> ADC["HX711"] --> ESP
+```
+
+**Kiến thức hệ thống:** ESP32 thực thi máy trạng thái, lịch nhắc và điều khiển phần cứng. Node-RED cung cấp Dashboard và broker Aedes chuyển dữ liệu, lệnh qua MQTT/TLS. Cảm biến và nút nhấn gửi tín hiệu phản hồi cho ESP32; động cơ và còi thực hiện các hành động điều khiển.
+
 [Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Phụ lục A – Hình ảnh linh kiện](#11-phụ-lục-a--hình-ảnh-linh-kện) · [Phụ lục B – Sơ đồ và thiết kế mạch](#12-phụ-lục-b--sơ-đồ-và-thiết-kế-mạch) · [Phụ lục C – Kết quả Dashboard](#13-phụ-lục-c--kết-quả-giao-diện-dashboard)
 
 ## 1. Giới thiệu
@@ -290,22 +309,7 @@ Trang Điều khiển hiện có **Tắt còi**, **Nhả thuốc 1**, **Nhả th
 
 ### 12.1. Sơ đồ khối
 
-```mermaid
-flowchart LR
-  UI["Dashboard 2.0"] <--> NR["Node-RED"]
-  NR <-->|MQTT TLS| MQ["Broker Aedes"]
-  MQ <-->|Wi-Fi| ESP["ESP32 DevKit V1"]
-  RTC["DS3231"] <-->|I2C| ESP
-  BTN["SW1 và SW2"] --> ESP
-  ESP --> BZ["Còi"]
-  ESP --> D1["ULN2003 số 1"] --> M1["28BYJ-48 • Khay 1"]
-  ESP --> D2["ULN2003 số 2"] --> M2["28BYJ-48 • Khay 2"]
-  M1 -.-> P["Đĩa nhận chung"]
-  M2 -.-> P
-  P --> LC["Load cell"] --> ADC["HX711"] --> ESP
-```
-
-Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô tả vật rơi xuống đĩa chung. Load cell và HX711 đưa tín hiệu phản hồi về ESP32.
+Xem sơ đồ khối tổng thể ở [phần mở đầu tài liệu](#sơ-đồ-khối-hệ-thống). Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô tả vật rơi xuống đĩa chung. Load cell và HX711 đưa tín hiệu phản hồi về ESP32.
 
 ### 12.2. Sơ đồ nguyên lý
 
