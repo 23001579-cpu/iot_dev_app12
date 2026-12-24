@@ -30,7 +30,7 @@ flowchart LR
 
 **Kiến thức hệ thống:** ESP32 thực thi máy trạng thái, lịch nhắc và điều khiển phần cứng. Node-RED cung cấp Dashboard và broker Aedes chuyển dữ liệu, lệnh qua MQTT/TLS. Cảm biến và nút nhấn gửi tín hiệu phản hồi cho ESP32; động cơ và còi thực hiện các hành động điều khiển.
 
-[Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Phụ lục A – Hình ảnh linh kiện](#11-phụ-lục-a--hình-ảnh-linh-kện) · [Phụ lục B – Sơ đồ và thiết kế mạch](#12-phụ-lục-b--sơ-đồ-và-thiết-kế-mạch) · [Phụ lục C – Kết quả Dashboard](#13-phụ-lục-c--kết-quả-giao-diện-dashboard)
+[Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Phụ lục A – Hình ảnh linh kiện](#11-phụ-lục-a--hình-ảnh-linh-kện) · [Phụ lục B – Sơ đồ và thiết kế mạch](#12-phụ-lục-b--sơ-đồ-và-thiết-kế-mạch) · [Mô hình thực tế](#126-mô-hình-in-thực-tế) · [Mạch thực tế](#127-hình-ảnh-mạch-thực-tế) · [Phụ lục C – Kết quả Dashboard](#13-phụ-lục-c--kết-quả-giao-diện-dashboard)
 
 ## 1. Giới thiệu
 
@@ -327,14 +327,26 @@ Xem sơ đồ khối tổng thể ở [phần mở đầu tài liệu](#sơ-đ�
 
 ### 12.5. Mô hình 3D STL
 
-Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001579-cpu.github.io/iot_dev_app12/), với chức năng xoay, thu phóng và di chuyển.
+Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001579-cpu.github.io/iot_dev_app12/) với chức năng xoay, thu phóng và di chuyển.
 
 | Bộ phận | Tệp STL |
 |---|---|
-| Bánh chia thuốc tầng 1 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) |
-| Bánh chia thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) |
-| Thân tủ thuốc tầng 1 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
-| Thân tủ thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
+| Bánh chia thuốc tầng 1 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) |
+| Bánh chia thuốc tầng 2 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) |
+| Thân tủ thuốc tầng 1 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
+| Thân tủ thuốc tầng 2 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
+
+### 12.6. Mô hình in thực tế
+
+<p align="center"><img src="images/real-printed-model.png" width="800" alt="Mô hình tủ thuốc hai tầng đã in thực tế"></p>
+
+Hình trên là mô hình tủ thuốc hai tầng đã in thực tế, gồm khay chia thuốc, thân tủ và cơ cấu dẫn động.
+
+### 12.7. Hình ảnh mạch thực tế
+
+<p align="center"><img src="images/real-circuit.png" width="800" alt="Mạch điều khiển thực tế của mô hình tủ thuốc"></p>
+
+Hình trên là mạch điều khiển thực tế với ESP32, module ULN2003, HX711, động cơ bước và các kết nối dây tín hiệu.
 
 
 ## 13. Phụ lục C – Kết quả giao diện Dashboard
