@@ -11,7 +11,7 @@
 | **Truyền thông** | Wi-Fi → MQTT/TLS qua broker Aedes nội bộ → Node-RED Dashboard 2.0 |
 | **Phiên bản mô hình** | PB01 · Firmware PB1-45P |
 
-[Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Bản vẽ](#11-sơ-đồ-và-thiết-kế-mạch) · [Ảnh linh kiện](#12-hình-ảnh-linh-kiện) · [Kết quả Dashboard](#13-kết-quả-giao-diện-dashboard)
+[Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Bản vẽ](#11-sơ-đồ-và-thiết-kế-mạch) · [Mô hình 3D STL](#115-mô-hình-3d-stl) · [Ảnh linh kiện](#12-hình-ảnh-linh-kiện) · [Kết quả Dashboard](#13-kết-quả-giao-diện-dashboard)
 
 ## 1. Giới thiệu
 
@@ -312,6 +312,17 @@ Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô
 <p align="center"><img src="images/board.png" width="800" alt="PCB PB01 nhìn gần thẳng từ mặt linh kiện, jack nguồn phía trên và hai nút nhấn ở góc dưới phải"></p>
 
 *Bản dựng từ KiCad nhìn từ mặt linh kiện, nghiêng 9°. Vị trí U1 và các hàng đầu nối dành cho module cắm rời. Một số module chưa có mô hình 3D trong thư viện.*
+
+### 11.5. Mô hình 3D STL
+
+Các bộ phận cơ khí dưới đây có thể tải và xem trực tiếp trong thư mục `fingure 3d`:
+
+| Bộ phận | Tệp STL |
+|---|---|
+| Bánh chia thuốc tầng 1 | [bánh chia thuốc tầng 1.stl](fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) |
+| Bánh chia thuốc tầng 2 | [bánh chia thuốc tầng 2.stl](fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) |
+| Thân tủ thuốc tầng 1 | [thân tủ thuốc tầng 1.stl](fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
+| Thân tủ thuốc tầng 2 | [thân tủ thuốc tầng 2.stl](fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
 
 ## 12. Hình ảnh linh kiện
 
