@@ -1,0 +1,30 @@
+** Drc report for PB01.kicad_pcb **
+** Created on 2026-12-24T16:17:39 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 3 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(71.4600 mm, 112.4900 mm): PTH pad 1 [Earth] of J2
+    @(59.3000 mm, 46.6100 mm): Zone [Earth] on F.Cu, priority 0
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.0750 mm, 125.4450 mm): PTH pad 2 [PEOPLE2] of SW2
+    @(132.7500 mm, 113.6200 mm): Track [PEOPLE2] on B.Cu, length 7.5307 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(129.5250 mm, 125.4450 mm): PTH pad 2 [PEOPLE1] of SW1
+    @(126.1000 mm, 115.5200 mm): Track [PEOPLE1] on B.Cu, length 4.8437 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
