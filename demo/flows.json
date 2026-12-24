@@ -1222,7 +1222,7 @@
     "type": "ui-button",
     "z": "demo_tab",
     "group": "g_c_tray",
-    "name": "Khay 1 • Xác nhận nạp đủ 8 ô",
+    "name": "Khay 1 • Xác nhận nạp đủ 7 ô",
     "label": "Khay 1 • Xác nhận nạp đủ 7 ô",
     "order": 1,
     "width": "6",
@@ -1261,7 +1261,7 @@
     "type": "ui-button",
     "z": "demo_tab",
     "group": "g_c_tray",
-    "name": "Khay 2 • Xác nhận nạp đủ 8 ô",
+    "name": "Khay 2 • Xác nhận nạp đủ 7 ô",
     "label": "Khay 2 • Xác nhận nạp đủ 7 ô",
     "order": 2,
     "width": "6",
@@ -1997,7 +1997,7 @@
     "z": "demo_tab",
     "type": "function",
     "name": "demo_trays",
-    "func": "const trays=flow.get('trays')||{1:{left:4,next:4},2:{left:6,next:2}}\nconst t=trays[msg.payload?.person];let note=null\nif(msg.topic.endsWith('dispense')&&t){\n t.left=Math.max(0,t.left-1); t.next=t.next%8+1;note='Đã tiến một ô'\n}else if(msg.topic.endsWith('tray_reset')&&t){t.left=7;t.next=1;note='Đã nạp đủ 7 ô'}\nelse if(msg.topic.endsWith('jog'))note='Vi chỉnh '+msg.payload.steps+' nửa bước'\nelse if(msg.topic.endsWith('silence'))note='Đã tắt còi'\nflow.set('trays',trays)\nreturn [{payload:{...trays[1],low:trays[1].left<=2}},{payload:trays[1].left},{payload:{...trays[2],low:trays[2].left<=2}},{payload:trays[2].left},note?{payload:note}:null]",
+    "func": "const trays=flow.get('trays')||{1:{left:4,next:4},2:{left:6,next:2}}\nconst t=trays[msg.payload?.person];let note=null\nif(msg.topic.endsWith('dispense')&&t){\n     t.left=Math.max(0,t.left-1); t.next=t.next%7+1;note='Đã tiến một ô'\n}else if(msg.topic.endsWith('tray_reset')&&t){t.left=7;t.next=1;note='Đã nạp đủ 7 ô'}\nelse if(msg.topic.endsWith('jog'))note='Vi chỉnh '+msg.payload.steps+' nửa bước'\nelse if(msg.topic.endsWith('silence'))note='Đã tắt còi'\nflow.set('trays',trays)\nreturn [{payload:{...trays[1],low:trays[1].left<=2}},{payload:trays[1].left},{payload:{...trays[2],low:trays[2].left<=2}},{payload:trays[2].left},note?{payload:note}:null]",
     "outputs": 5,
     "wires": [
       [
