@@ -202,7 +202,6 @@ HX711 gửi dữ liệu thô tới ESP32. Firmware lấy trung bình 10 mẫu, t
 
 Ví dụ, nếu mốc là 144.000 và vùng trống là ±130 đơn vị ADC thì ngưỡng rơi là 325. Khi số đọc ổn định ở 144.400, độ lệch 400 vượt ngưỡng. Khi số đọc trở lại 144.050, độ lệch còn 50 và máy ghi nhận đĩa trống.
 
-**Giới hạn của cân.** Khi chưa có hệ số quy đổi, Dashboard hiển thị số đọc ADC. Chế độ theo lịch cần lấy mốc trống sau khi khởi động. Firmware có lệnh `cmd/tare` nhưng Dashboard hiện tại đã bỏ nút này. Cần có mốc hợp lệ trước khi kiểm thử lịch. Không quy đổi trực tiếp số ADC sang gam.
 
 ### 5.4. Nạp thuốc và đặt lại khay
 
