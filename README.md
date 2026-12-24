@@ -311,7 +311,7 @@ Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô
 
 ### 11.5. Mô hình 3D STL
 
-GitHub không cho phép README nhúng trình xem STL tương tác trực tiếp. Các liên kết dưới đây mở đúng trang xem 3D của GitHub:
+Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001579-cpu.github.io/iot_dev_app12/), với chức năng xoay, thu phóng và di chuyển.
 
 | Bộ phận | Tệp STL |
 |---|---|
