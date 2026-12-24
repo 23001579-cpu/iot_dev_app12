@@ -338,8 +338,6 @@ Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001
 
 ## 13. Kết quả giao diện Dashboard
 
-Sáu ảnh được chụp trực tiếp từ [Dashboard trình diễn](http://127.0.0.1:1882/dashboard/page1). Trạng thái kết nối, lịch sử và số đo trong bản này dùng dữ liệu mẫu độc lập với ESP32. Trên máy Windows đã cài Node-RED và FlowFuse Dashboard, chạy [Start-PB01-Demo.ps1](Start-PB01-Demo.ps1) để mở lại [flow trình diễn](demo/flows.json) trên cổng 1882.
-
 ### 13.1. Trang chủ
 
 ![Trang chủ với đồng hồ, kết nối và lịch uống của hai người](images/home.png)
