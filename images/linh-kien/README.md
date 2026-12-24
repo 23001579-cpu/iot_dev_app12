@@ -12,4 +12,4 @@ Các ảnh PNG trong bảng đã được nhúng vào mục 12 của README chí
 | Module còi | buzzer.png |
 | Nút nhấn SW1 và SW2 | nut-nhan.png |
 | Jack nguồn DC | jack-dc.png |
-| Khay 8 ô, ổn áp AMS1117-3.3, tụ C1/C2/C3 | Chưa có ảnh |
+| Ổn áp AMS1117-3.3 | ../AMS1117.jpg |

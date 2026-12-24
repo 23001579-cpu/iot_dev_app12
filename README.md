@@ -13,39 +13,6 @@
 
 [Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Bản vẽ](#11-sơ-đồ-và-thiết-kế-mạch) · [Ảnh linh kiện](#12-hình-ảnh-linh-kiện) · [Kết quả Dashboard](#13-kết-quả-giao-diện-dashboard)
 
-## Chạy thử Dashboard v6 trên Windows
-
-Bản demo dùng dữ liệu mẫu cho hai người dùng. Bạn có thể xem lịch nhắc, số ô còn lại ở từng khay, tín hiệu cân và lịch sử lấy thuốc mà không cần ESP32 hay broker MQTT.
-
-![Dashboard PB01 với lịch nhắc của hai người](images/home.png)
-
-### Cài đặt lần đầu
-
-Cài [Node.js](https://nodejs.org/) kèm npm. Mở PowerShell tại thư mục chứa README này rồi chạy các lệnh sau. Các phiên bản bên dưới khớp với môi trường đã chạy thử.
-
-```powershell
-npm.cmd install -g node-red@5.0.10
-npm.cmd install --prefix "$HOME\.node-red" @flowfuse/node-red-dashboard@1.39.0
-```
-
-### Khởi động
-
-```powershell
-.\Start-PB01-Demo.ps1
-```
-
-Khi PowerShell trả về mã `200`, mở [Dashboard trên máy của bạn](http://127.0.0.1:1882/dashboard/page1). Chọn trang khay để xem số ô còn lại, sau đó mở lịch sử để đối chiếu các lượt lấy mẫu.
-
-**Nếu cổng 1882 đang được dùng**, script sẽ giữ nguyên dịch vụ cũ. Để chạy riêng bản v6, dùng lệnh dưới đây và mở [Dashboard ở cổng 1886](http://127.0.0.1:1886/dashboard/page1). Giữ cửa sổ PowerShell mở trong lúc xem và nhấn `Ctrl+C` để dừng phiên này.
-
-```powershell
-node-red.cmd -u demo -s demo/settings.js -p 1886
-```
-
-Nếu trang chưa mở được khi chạy bằng script, xem `demo/server.log` và `demo/err.log`. Script dùng thư mục npm toàn cục mặc định trên Windows. Nếu bạn đã đổi thư mục này, có thể dùng lệnh `node-red.cmd` ở trên.
-
-Gói v6 gồm [flow Node-RED](demo/flows.json), [thiết kế KiCad](hardware/), [sơ đồ PDF](hardware/PB01.pdf) và [ảnh minh họa](images/). Các mục tiếp theo mô tả cả phần cứng thực tế. Mã nguồn firmware ESP32 không đi kèm gói demo này.
-
 ## 1. Giới thiệu
 
 Tủ thuốc PB01 phục vụ hai người dùng chung một thiết bị. Mỗi người có một tầng, một khay chia tám ô, một nút nhấn và một giờ nhắc riêng. Hai khay dùng chung đĩa nhận gắn load cell. Người theo dõi có thể xem tên, loại thuốc, giờ nhắc và số ô còn lại trên trình duyệt.
@@ -358,13 +325,9 @@ Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô
 |:---:|:---:|:---:|
 | <img width="240" alt="Đồng hồ DS3231" src="images/linh-kien/ds3231.png"> | <img width="240" alt="Load cell kèm module HX711" src="images/linh-kien/hx711-load-cell.png"> | <img width="240" alt="Module còi" src="images/linh-kien/buzzer.png"> |
 
-| **8. Nút nhấn SW1 và SW2** | **9. Khay 8 ô** | **10. Ổn áp AMS1117-3.3** |
+| **8. Nút nhấn SW1 và SW2** | **9. Ổn áp AMS1117-3.3** | **10. Jack nguồn DC** |
 |:---:|:---:|:---:|
-| <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <!-- <img width="240" alt="Khay 8 ô" src="images/linh-kien/khay-8-o.jpg"> --> | <!-- <img width="240" alt="Ổn áp AMS1117-3.3" src="images/linh-kien/ams1117.jpg"> --> |
-
-| **11. Jack nguồn DC** | **12. Tụ C1, C2 và C3** | &nbsp; |
-|:---:|:---:|:---:|
-| <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> | <!-- <img width="240" alt="Tụ C1, C2 và C3" src="images/linh-kien/tu-dien.jpg"> --> | &nbsp; |
+| <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <img width="240" alt="Ổn áp AMS1117-3.3" src="images/AMS1117.jpg"> | <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> |
 
 ## 13. Kết quả giao diện Dashboard
 
