@@ -332,7 +332,6 @@ Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001
 | Thân tủ thuốc tầng 1 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
 | Thân tủ thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
 
-## 12. Phụ lục B – Sơ đồ và thiết kế mạch
 
 ## 13. Phụ lục C – Kết quả giao diện Dashboard
 
