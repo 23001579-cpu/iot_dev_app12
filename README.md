@@ -305,13 +305,9 @@ Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô
 
 [![Lớp đồng, ký hiệu và đường biên PCB PB01](images/pcb.svg)](hardware/PB01.kicad_pcb)
 
-> **Cần rà soát trước khi gia công.** [Báo cáo DRC](hardware/DRC.txt) ghi nhận ba kết nối chưa hoàn tất ở J2 chân 1 (Earth), SW1 (PEOPLE1) và SW2 (PEOPLE2). [Báo cáo ERC](hardware/ERC.txt) ghi nhận hai lỗi khai báo nguồn tại VIN và GND của U1, cùng hai cảnh báo về tên Earth/GND và dấu No Connect. Cần đối chiếu với mạch thực tế và chạy lại kiểm tra sau khi sửa.
-
 ### 11.4. Hình 3D PCB
 
 <p align="center"><img src="images/board.png" width="800" alt="PCB PB01 nhìn gần thẳng từ mặt linh kiện, jack nguồn phía trên và hai nút nhấn ở góc dưới phải"></p>
-
-*Bản dựng từ KiCad nhìn từ mặt linh kiện, nghiêng 9°. Vị trí U1 và các hàng đầu nối dành cho module cắm rời. Một số module chưa có mô hình 3D trong thư viện.*
 
 ### 11.5. Mô hình 3D STL
 
