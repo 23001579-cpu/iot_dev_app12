@@ -11,7 +11,7 @@
 | **Truyền thông** | Wi-Fi → MQTT/TLS qua broker Aedes nội bộ → Node-RED Dashboard 2.0 |
 | **Phiên bản mô hình** | PB01 · Firmware PB1-45P |
 
-[Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Bản vẽ](#11-sơ-đồ-và-thiết-kế-mạch) · [Mô hình 3D STL](#115-mô-hình-3d-stl) · [Ảnh linh kiện](#12-hình-ảnh-linh-kiện) · [Kết quả Dashboard](#13-kết-quả-giao-diện-dashboard)
+[Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống) · [Máy trạng thái](#52-máy-trạng-thái) · [Phụ lục A – Hình ảnh linh kiện](#11-phụ-lục-a--hình-ảnh-linh-kện) · [Phụ lục B – Sơ đồ và thiết kế mạch](#12-phụ-lục-b--sơ-đồ-và-thiết-kế-mạch) · [Phụ lục C – Kết quả Dashboard](#13-phụ-lục-c--kết-quả-giao-diện-dashboard)
 
 ## 1. Giới thiệu
 
@@ -272,9 +272,23 @@ Trang Điều khiển hiện có **Tắt còi**, **Nhả thuốc 1**, **Nhả th
 
 ## 11. Phụ lục A – Hình ảnh linh kiện
 
-## 11. Sơ đồ và thiết kế mạch
+<!-- Ảnh PNG đã có được hiển thị bên dưới; các linh kiện chưa có ảnh vẫn để chỗ trống. -->
 
-### 11.1. Sơ đồ khối
+| **1. ESP32 DevKit V1** | **2. Động cơ bước 28BYJ-48** | **3. Module ULN2003** |
+|:---:|:---:|:---:|
+| <img width="240" alt="ESP32 DevKit V1" src="images/linh-kien/esp32.png"> | <img width="240" alt="Động cơ bước 28BYJ-48" src="images/linh-kien/28byj-48.png"> | <img width="240" alt="Module ULN2003" src="images/linh-kien/uln2003.png"> |
+
+| **4. Đồng hồ DS3231** | **5–6. Module HX711 và load cell** | **7. Module còi** |
+|:---:|:---:|:---:|
+| <img width="240" alt="Đồng hồ DS3231" src="images/linh-kien/ds3231.png"> | <img width="240" alt="Load cell kèm module HX711" src="images/linh-kien/hx711-load-cell.png"> | <img width="240" alt="Module còi" src="images/linh-kien/buzzer.png"> |
+
+| **8. Nút nhấn SW1 và SW2** | **9. Ổn áp AMS1117-3.3** | **10. Jack nguồn DC** |
+|:---:|:---:|:---:|
+| <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <img width="240" alt="Ổn áp AMS1117-3.3" src="images/AMS1117.jpg"> | <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> |
+
+## 12. Phụ lục B – Sơ đồ và thiết kế mạch
+
+### 12.1. Sơ đồ khối
 
 ```mermaid
 flowchart LR
@@ -293,21 +307,21 @@ flowchart LR
 
 Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô tả vật rơi xuống đĩa chung. Load cell và HX711 đưa tín hiệu phản hồi về ESP32.
 
-### 11.2. Sơ đồ nguyên lý
+### 12.2. Sơ đồ nguyên lý
 
 [![Schematic PB01 xuất trực tiếp từ KiCad](images/PB01.svg)](hardware/PB01.pdf)
 
 [Mở PDF để phóng to](hardware/PB01.pdf) · [Mở tệp KiCad](hardware/PB01.kicad_sch)
 
-### 11.3. Bản vẽ PCB
+### 12.3. Bản vẽ PCB
 
 [![Lớp đồng, ký hiệu và đường biên PCB PB01](images/pcb.svg)](hardware/PB01.kicad_pcb)
 
-### 11.4. Hình 3D PCB
+### 12.4. Hình 3D PCB
 
 <p align="center"><img src="images/board.png" width="800" alt="PCB PB01 nhìn gần thẳng từ mặt linh kiện, jack nguồn phía trên và hai nút nhấn ở góc dưới phải"></p>
 
-### 11.5. Mô hình 3D STL
+### 12.5. Mô hình 3D STL
 
 Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001579-cpu.github.io/iot_dev_app12/), với chức năng xoay, thu phóng và di chuyển.
 
@@ -319,22 +333,6 @@ Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001
 | Thân tủ thuốc tầng 2 | [Xem mô hình 3D trực tiếp](blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
 
 ## 12. Phụ lục B – Sơ đồ và thiết kế mạch
-
-## 12. Hình ảnh linh kiện
-
-<!-- Ảnh PNG đã có được hiển thị bên dưới; các linh kiện chưa có ảnh vẫn để chỗ trống. -->
-
-| **1. ESP32 DevKit V1** | **2. Động cơ bước 28BYJ-48** | **3. Module ULN2003** |
-|:---:|:---:|:---:|
-| <img width="240" alt="ESP32 DevKit V1" src="images/linh-kien/esp32.png"> | <img width="240" alt="Động cơ bước 28BYJ-48" src="images/linh-kien/28byj-48.png"> | <img width="240" alt="Module ULN2003" src="images/linh-kien/uln2003.png"> |
-
-| **4. Đồng hồ DS3231** | **5–6. Module HX711 và load cell** | **7. Module còi** |
-|:---:|:---:|:---:|
-| <img width="240" alt="Đồng hồ DS3231" src="images/linh-kien/ds3231.png"> | <img width="240" alt="Load cell kèm module HX711" src="images/linh-kien/hx711-load-cell.png"> | <img width="240" alt="Module còi" src="images/linh-kien/buzzer.png"> |
-
-| **8. Nút nhấn SW1 và SW2** | **9. Ổn áp AMS1117-3.3** | **10. Jack nguồn DC** |
-|:---:|:---:|:---:|
-| <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <img width="240" alt="Ổn áp AMS1117-3.3" src="images/AMS1117.jpg"> | <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> |
 
 ## 13. Phụ lục C – Kết quả giao diện Dashboard
 
