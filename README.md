@@ -1,75 +1,54 @@
-# Tủ thuốc thông minh 2 tầng – nhắc giờ, chia thuốc và theo dõi lấy thuốc
+<h1 align="center">Tủ thuốc thông minh hai tầng PB01</h1>
 
-> **IoT Apps Dev** · ESP32 · MQTT/TLS · Node-RED Dashboard 2.0 · Arduino · KiCad
+<p align="center">Nhắc giờ, chia thuốc và theo dõi việc lấy thuốc cho hai người dùng</p>
 
-| Thông tin | Nội dung |
-|---|---|
-| **Sinh viên thực hiện** | Vũ Việt Anh – 23001579 |
-| **Giảng viên hướng dẫn** | Nguyễn Anh Tuấn |
-| **Vi điều khiển** | ESP32 DevKit V1 sử dụng module ESP32-WROOM-32 |
-| **Cơ cấu chia thuốc** | Hai khay độc lập, mỗi khay có 7 ngăn chứa thuốc, 1 ngăn nghỉ và 1 động cơ bước 28BYJ-48 |
-| **Truyền thông** | Wi-Fi → MQTT/TLS qua broker Aedes nội bộ → Node-RED Dashboard 2.0 |
-| **Phiên bản mô hình** | PB01 · Firmware PB1-45P |
+<p align="center">
+  <a href="https://23001579-cpu.github.io/iot_dev_app12/">Xem mô hình 3D</a> ·
+  <a href="hardware/PB01.pdf">Sơ đồ nguyên lý</a> ·
+  <a href="#5-dashboard-node-red">Dashboard</a> ·
+  <a href="#6-triển-khai-và-kiểm-thử">Kiểm thử</a>
+</p>
 
-## Sơ đồ khối hệ thống
+<p align="center">
+  <img src="images/real-printed-model.png" alt="Mô hình tủ thuốc PB01 hai tầng sau khi in 3D" width="285">
+</p>
 
-```mermaid
-flowchart LR
-  UI["Dashboard 2.0"] <--> NR["Node-RED"]
-  NR <-->|MQTT/TLS| MQ["Broker Aedes"]
-  MQ <-->|Wi-Fi| ESP["ESP32 • Máy trạng thái"]
-  RTC["DS3231"] <-->|I2C| ESP
-  BTN["SW1 và SW2"] --> ESP
-  ESP --> BZ["Còi"]
-  ESP --> D1["ULN2003 số 1"] --> M1["28BYJ-48 • Khay 1"]
-  ESP --> D2["ULN2003 số 2"] --> M2["28BYJ-48 • Khay 2"]
-  M1 -.-> P["Đĩa nhận chung"]
-  M2 -.-> P
-  P --> LC["Load cell"] --> ADC["HX711"] --> ESP
-```
-
-ESP32 quản lý lịch nhắc, đọc cảm biến và điều khiển hai khay. Node-RED hiển thị dữ liệu và gửi lệnh qua MQTT/TLS. Hai khay dùng chung một đĩa cân nên ESP32 chỉ xử lý một lượt cấp phát tại một thời điểm.
-
-[Nguyên lý hoạt động](#5-nguyên-lý-hoạt-động) · [Kết luận và hướng phát triển](#kết-luận-và-hướng-phát-triển) · [Linh kiện](#11-phụ-lục-a--hình-ảnh-linh-kiện) · [Sơ đồ và PCB](#12-phụ-lục-b--sơ-đồ-và-thiết-kế-mạch) · [Mô hình 3D](#125-mô-hình-3d-stl) · [Tủ thực tế](#126-mô-hình-in-thực-tế) · [Mạch thực tế](#127-hình-ảnh-mạch-thực-tế) · [Dashboard](#13-phụ-lục-c--kết-quả-giao-diện-dashboard)
+<p align="center"><strong>IoT Apps Dev</strong> · Vũ Việt Anh (23001579) · GVHD Nguyễn Anh Tuấn</p>
 
 ## 1. Giới thiệu
 
-### 1.1. Lý do lựa chọn đề tài
-
-Khi hai người trong gia đình có lịch uống thuốc khác nhau, người thân cần biết đến lượt ai và thuốc đã được lấy hay chưa. Hộp chia thuốc thông thường giúp sắp xếp từng liều nhưng khó cung cấp thông tin này khi người chăm sóc vắng mặt.
-
-Vì vậy, em chọn đề tài **Thiết kế và chế tạo tủ thuốc thông minh ứng dụng IoT**. Mô hình PB01 kết hợp nhắc giờ, chia thuốc theo từng khay và ghi nhận thời điểm vật được lấy khỏi đĩa cân.
-
-### 1.2. Mô hình PB01
-
-Mỗi người có một khay, một nút nhấn và một lịch nhắc riêng. Người theo dõi có thể xem tên người dùng, loại thuốc, giờ nhắc và số ngăn còn lại trên trình duyệt trong mạng nội bộ.
+Khi hai người trong gia đình có giờ uống thuốc khác nhau, người chăm sóc cần biết đến lượt ai và thuốc đã được lấy hay chưa. Vì vậy, em thiết kế PB01 với **hai khay độc lập và một đĩa cân chung**. Mỗi người có lịch nhắc, tín hiệu còi và nút xác nhận riêng.
 
 **Một lượt theo lịch**
 
-Đến giờ → Còi báo → Bấm đúng nút → Kiểm tra khay và đĩa trống → Quay một ô → Phát hiện vật rơi → Chờ lấy vật → Ghi sự kiện.
+1. Đến giờ, tủ phát một tiếng còi cho người thứ nhất hoặc hai tiếng cho người thứ hai.
+2. Khi người dùng bấm đúng nút, ESP32 kiểm tra khay và đĩa nhận rồi cho khay tương ứng quay 45°.
+3. Cân phát hiện vật rơi xuống đĩa. Khi đĩa trống trở lại, hệ thống ghi nhận lượt lấy và cập nhật Dashboard.
 
-**Một lượt điều khiển thủ công**
+> PB01 là mô hình học tập dùng vật mẫu. Cân ghi nhận vật đã rời đĩa. Dữ liệu này chưa đủ để xác định người dùng đã uống thuốc.
 
-Chọn Nhả thuốc 1 hoặc Nhả thuốc 2 → Khay tương ứng tiến một ô → Dừng tại vị trí mới → Cập nhật bộ đếm.
+## 2. Kiến trúc hệ thống
 
-## 2. Mục tiêu và phạm vi
+ESP32 điều khiển phần cứng tại tủ. Node-RED nhận dữ liệu và gửi lệnh qua máy chủ MQTT Aedes trong mạng nội bộ. Khi mất mạng, tủ vẫn có thể nhắc theo lịch trong bộ nhớ NVS nếu đồng hồ DS3231 còn đúng giờ.
 
-**Mục tiêu**
+```mermaid
+flowchart TB
+    UI["Dashboard Node-RED"] <-->|MQTT/TLS qua Aedes| ESP["ESP32"]
+    RTC["Đồng hồ DS3231"] <--> ESP
+    BTN["Nút SW1 và SW2"] --> ESP
+    ESP --> BZ["Còi nhắc"]
+    ESP --> M1["Động cơ khay 1"]
+    ESP --> M2["Động cơ khay 2"]
+    M1 -.-> P["Đĩa nhận chung"]
+    M2 -.-> P
+    P --> S["Load cell và HX711"]
+    S --> ESP
+```
 
-- Cho phép quản lý riêng thông tin, giờ và công tắc nhắc của hai người.
-- Phân biệt lượt nhắc bằng một tiếng còi cho người 1 và hai tiếng cho người 2. Mẫu âm lặp lại sau khoảng hai giây trong lúc chờ.
-- Điều khiển từng khay theo bước 45° và theo dõi ô kế tiếp.
-- Gửi trạng thái, tín hiệu cân và lịch sử lấy vật lên Dashboard.
+Hai đường nét đứt biểu diễn đường đi của vật mẫu. Nếu hai lịch trùng nhau, ESP32 xử lý từng khay theo thứ tự để xác định vật trên đĩa thuộc lượt nào.
 
-**Giới hạn đã biết**
-
-- Đây là mô hình học tập, chỉ thử với khay trống hoặc vật mẫu. Cân nhận biết tải trên đĩa thay đổi, không xác nhận người dùng đã uống thuốc.
-- Lệnh nhả tay bỏ qua điều kiện cân, khóa theo lịch và số lượng còn lại. Bấm tiếp khi đĩa còn vật có thể làm rơi thêm vật.
-- Không có cảm biến đo góc hoặc vị trí gốc. Bộ đếm phản ánh lệnh đã thực hiện và có thể lệch so với thực tế khi động cơ trượt bước hoặc kẹt.
-
-## 3. Kiến trúc hệ thống
-
-PB01 chia công việc giữa **ESP32 tại tủ** và **máy chủ trong mạng nội bộ**. ESP32 giữ lịch, đọc nút và cân, phát còi và điều khiển động cơ. Node-RED hiển thị dữ liệu, nhận thao tác từ trình duyệt và chuyển lệnh qua broker Aedes.
+<details>
+<summary><strong>Kiến trúc mạng và đồng bộ thời gian</strong></summary>
 
 ```mermaid
 flowchart TB
@@ -97,17 +76,77 @@ flowchart TB
     NTP["Máy chủ thời gian NTP"] -.->|Đồng bộ giờ khi có mạng| ESP
 ```
 
+ESP32 dùng bản tin cuối (LWT) để báo mất kết nối. Hồ sơ và lịch được giữ trên broker để thiết bị nhận lại khi kết nối. Firmware lưu cấu hình trong NVS và dùng DS3231 cùng NTP để duy trì thời gian. Lịch hiển thị theo UTC+7.
+
+</details>
+
+<details>
+<summary><strong>Giao tiếp MQTT và các lệnh điều khiển</strong></summary>
+
+Các chủ đề dùng chung tiền tố `pillbox/pb01/`. Node-RED và ESP32 dùng hai tài khoản riêng trên broker nội bộ. Lệnh tức thời không lưu tại broker để tránh phát lại khi kết nối lại.
+
+| Phần sau tiền tố | Chiều dữ liệu | Nội dung |
+|---|---|---|
+| `status`, `state` | ESP32 → Dashboard | Kết nối, RSSI, firmware, chế độ, mốc cân |
+| `tray/1`, `tray/2` | ESP32 → Dashboard | Số ô còn lại, ô kế tiếp, trạng thái khóa |
+| `sensor/weight` | ESP32 → Dashboard | Số đọc ADC, độ lệch, mức ổn định và tín hiệu sẵn sàng |
+| `event` | ESP32 → Dashboard | Phản hồi lệnh, quá hạn, lỗi nhả, vật đã rời đĩa |
+| `config/persons`, `schedule/set` | Dashboard → ESP32 | Hồ sơ và giờ nhắc của hai người |
+| `schedule/active` | ESP32 → Dashboard | Lịch mà thiết bị đã nhận |
+| `cmd/dispense`, `cmd/jog` | Dashboard → ESP32 | Tiến một ô hoặc vi chỉnh |
+| `cmd/tray_reset`, `cmd/silence` | Dashboard → ESP32 | Cập nhật bộ đếm hoặc tắt còi |
+
+Mỗi lệnh tức thời mang số khay và dấu thời gian mili giây. Firmware loại lệnh trùng, lệnh lệch giờ quá 20 giây và lệnh quay chồng khi động cơ đang chạy.
+
 | Luồng | Đường đi | Cách kiểm tra |
 |---|---|---|
 | Cài đặt | Dashboard → Node-RED → Aedes → ESP32 → NVS | Đối chiếu lịch gửi qua `schedule/set` với lịch trả về qua `schedule/active` |
 | Điều khiển | Nút Nhả thuốc → `cmd/dispense` → ESP32 → động cơ của khay đã chọn | Kiểm tra sự kiện `OK` với lý do `indexed_one`, sau đó đối chiếu dấu trên khay |
 | Giám sát | ESP32 → Aedes → Node-RED → Dashboard | Xem `status`, `state`, `tray/1`, `tray/2`, `sensor/weight` và `event` |
 
-Khi mất mạng, ESP32 vẫn có thể xử lý lịch đã lưu nếu đồng hồ còn đúng giờ. Lệnh từ Dashboard cần kết nối MQTT. Chỉ báo **Connected** của Node-RED cho biết kết nối đến broker. Muốn xác nhận tủ còn hoạt động, cần kiểm tra bản tin `status` mới từ ESP32.
+</details>
 
-## 4. Phần cứng
+## 3. Phần cứng và cơ khí
 
-### 4.1. Linh kiện theo [sơ đồ PB01](hardware/PB01.pdf)
+### Khay chia thuốc
+
+Mỗi tầng dùng một động cơ bước 28BYJ-48 và một bộ điều khiển ULN2003. Khay có **7 ngăn chứa và 1 ngăn nghỉ**. Tám vị trí chia đều một vòng nên mỗi lần quay tương ứng 360° / 8 = 45°.
+
+[Xoay và phóng to mô hình 3D](https://23001579-cpu.github.io/iot_dev_app12/)
+
+<details>
+<summary><strong>Tệp STL của hai tầng và cách tính số bước</strong></summary>
+
+| Tầng | Bánh chia thuốc | Thân tủ |
+|:---:|:---:|:---:|
+| 1 | [Bánh chia tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) | [Thân tủ tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
+| 2 | [Bánh chia tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) | [Thân tủ tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
+
+**Chia góc.** Firmware đặt 4.076 nửa bước cho một vòng. Một ô tương ứng 509,5 nửa bước. Hai lệnh liên tiếp lần lượt đi 510 và 509 nửa bước. Sau tám lệnh, tổng bằng 4.076. Không có cảm biến đo góc nên cần kiểm tra sai số trên khay thực tế.
+
+</details>
+
+### Mạch điều khiển
+
+Bo mạch dùng ESP32 DevKit V1 với mô-đun ESP32-WROOM-32. Nguồn 5 V cấp vào J3. Bộ ổn áp AMS1117 tạo nguồn 3,3 V cho đồng hồ, HX711 và còi.
+
+| Mô hình PCB trong KiCad | Mạch lắp thực tế |
+|:---:|:---:|
+| <a href="images/board.png"><img src="images/board.png" width="400" alt="Mô hình PCB trong KiCad"></a> | <a href="images/real-circuit.png"><img src="images/real-circuit.png" width="400" alt="Mạch lắp thực tế"></a> |
+
+<details>
+<summary><strong>Sơ đồ nguyên lý và bản vẽ PCB</strong></summary>
+
+[PDF](hardware/PB01.pdf) · [Sơ đồ KiCad](hardware/PB01.kicad_sch) · [PCB KiCad](hardware/PB01.kicad_pcb)
+
+[![Schematic PB01 xuất trực tiếp từ KiCad](images/PB01.svg)](hardware/PB01.pdf)
+
+[![Lớp đồng, ký hiệu và đường biên PCB PB01](images/pcb.svg)](hardware/PB01.kicad_pcb)
+
+</details>
+
+<details>
+<summary><strong>Danh sách và hình ảnh linh kiện</strong></summary>
 
 | Linh kiện hoặc module | Số lượng | Ký hiệu trên bo | Vai trò |
 |---|---:|---|---|
@@ -123,7 +162,22 @@ Khi mất mạng, ESP32 vẫn có thể xử lý lịch đã lưu nếu đồng 
 | Tụ điện | 3 | C1, C2, C3 | Lần lượt 47 µF, 22 µF và 470 µF |
 | Đầu nối nguồn phụ | 4 | J6, J7, J8, J9 | J6 và J8 nối 5 V. J7 và J9 nối mass |
 
-### 4.2. Bảng chân ESP32
+| **1. ESP32 DevKit V1** | **2. Động cơ bước 28BYJ-48** | **3. Module ULN2003** |
+|:---:|:---:|:---:|
+| <img width="240" alt="ESP32 DevKit V1" src="images/linh-kien/esp32.png"> | <img width="240" alt="Động cơ bước 28BYJ-48" src="images/linh-kien/28byj-48.png"> | <img width="240" alt="Module ULN2003" src="images/linh-kien/uln2003.png"> |
+
+| **4. Đồng hồ DS3231** | **5–6. Module HX711 và load cell** | **7. Module còi** |
+|:---:|:---:|:---:|
+| <img width="240" alt="Đồng hồ DS3231" src="images/linh-kien/ds3231.png"> | <img width="240" alt="Load cell kèm module HX711" src="images/linh-kien/hx711-load-cell.png"> | <img width="240" alt="Module còi" src="images/linh-kien/buzzer.png"> |
+
+| **8. Nút nhấn SW1 và SW2** | **9. Ổn áp AMS1117-3.3** | **10. Jack nguồn DC** |
+|:---:|:---:|:---:|
+| <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <img width="240" alt="Ổn áp AMS1117-3.3" src="images/AMS1117.jpg"> | <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> |
+
+</details>
+
+<details>
+<summary><strong>Bảng chân ESP32, đầu nối và nguồn</strong></summary>
 
 Đọc các chân theo thứ tự trên đầu nối. Tên TX2 trên PCB tương ứng GPIO17 trong firmware.
 
@@ -140,12 +194,6 @@ Khi mất mạng, ESP32 vẫn có thể xử lý lịch đã lưu nếu đồng 
 
 AccelStepper nhận thứ tự IN1, IN3, IN2, IN4 trong mã điều khiển nửa bước. Khi đấu dây, vẫn dùng thứ tự IN1 đến IN4 như bảng. Hai đầu nối ULN2003 trên PCB chỉ mang tín hiệu điều khiển.
 
-### 4.3. Nguồn
-
-Sơ đồ sử dụng nguồn DC 5 V tại J3. Đường 5 V nối tới VIN của U1, đầu vào U2 và hai điểm cấp nguồn J6, J8. AMS1117-3.3 tạo đường 3,3 V cho DS3231, HX711 và module còi. J7 và J9 nối mass chung. Tụ C1 và C3 nằm trên đường 5 V, C2 nằm trên đường 3,3 V.
-
-### 4.4. Đấu nối các bộ phận
-
 | Cụm | Thứ tự trên PCB | Đích kết nối |
 |---|---|---|
 | Động cơ tầng 1 | D19, D18, D5, TX2 | IN1 đến IN4 của ULN2003-1 → 28BYJ-48 số 1 |
@@ -155,34 +203,42 @@ Sơ đồ sử dụng nguồn DC 5 V tại J3. Đường 5 V nối tới VIN c�
 | J2 → U1 | GND, 3V3, SDA, SCL | RTC kết nối bus I²C |
 | SW1 và SW2 | PEOPLE1 và PEOPLE2 | GPIO32 và GPIO33 dùng điện trở kéo lên nội, nhấn ở mức thấp |
 
-### 4.5. Các nhóm chi phí
+Sơ đồ sử dụng nguồn DC 5 V tại J3. Đường 5 V nối tới VIN của U1, đầu vào U2 và hai điểm cấp nguồn J6, J8. AMS1117-3.3 tạo đường 3,3 V cho DS3231, HX711 và module còi. J7 và J9 nối mass chung. Tụ C1 và C3 nằm trên đường 5 V, C2 nằm trên đường 3,3 V.
 
-| Nhóm | Nội dung chi phí |
+</details>
+
+## 4. Nguyên lý hoạt động
+
+Người dùng có **5 phút** để bấm nút sau khi còi bắt đầu nhắc. Tín hiệu lặp lại khoảng hai giây một lần. Sau khi động cơ dừng, hệ thống chờ 600 ms để giảm ảnh hưởng của rung động rồi mới kiểm tra cân.
+
+| Tình huống theo lịch | Phản hồi của tủ |
 |---|---|
-| Vi điều khiển và truyền thông | ESP32, nguồn và cấu hình mạng |
-| Phần cứng điều khiển | Động cơ bước, ULN2003, DS3231, HX711, load cell, còi, nút nhấn |
-| PCB và linh kiện | Gia công PCB, ổn áp, tụ điện, jack và dây nối |
-| Cơ khí | Nhựa in 3D, bánh chia thuốc, thân khay và thân tủ |
-| Phần mềm và triển khai | Máy chủ Node-RED, MQTT Broker và công cụ thiết kế/lập trình |
+| Hết 5 phút chưa bấm đúng nút | Ghi nhận bỏ lỡ lượt nhắc |
+| Sau 8 giây kiểm tra vẫn chưa phát hiện vật | Báo lỗi nhả và dừng, không tự nhả lại |
+| Đĩa trống trở lại sau khi nhận vật | Ghi nhận đã lấy |
+| Sau 5 phút chờ lấy, đĩa vẫn còn vật | Báo chưa lấy và chờ kiểm tra |
 
-## 5. Nguyên lý hoạt động
+**Nhả thủ công** dùng để thử chuyển động của khay. Lệnh này có thể bỏ qua kiểm tra cân, khóa theo lịch và số ngăn còn lại. Chỉ thử khi đĩa trống và có người quan sát trực tiếp.
 
-### 5.1. Cơ cấu chia thuốc
+<details>
+<summary><strong>Nạp vật mẫu và căn vị trí nghỉ</strong></summary>
 
-Mỗi khay có 8 vị trí cách đều nhau, gồm **7 ngăn chứa thuốc và 1 ngăn nghỉ để trống**. Góc quay giữa hai vị trí liền kề là 360° / 8 = 45°. Mỗi khay chứa tối đa 7 liều trong một lần nạp.
+1. Khi khay trống, căn ngăn nghỉ tại cửa ra và đánh dấu vị trí. Dùng nút vi chỉnh ±20 nửa bước nếu cần.
+2. Nạp vật mẫu vào các ngăn từ 1 đến 7. Giữ trống ngăn nghỉ.
+3. Trong bản trình diễn, chọn **Xác nhận nạp đủ 7 ô** của đúng khay. Bộ đếm hiển thị 7 ngăn còn lại và ngăn kế tiếp là 1.
+4. Sau khi khay hết vật mẫu, kiểm tra và căn lại vị trí nghỉ trước khi nạp. Nếu mất điện giữa lúc quay hoặc khay bị kẹt, đối chiếu vị trí và số vật thực tế trước khi tiếp tục.
 
-[Xem bản vẽ 3D của hai khay và thân tủ](#125-mô-hình-3d-stl)
+</details>
 
-| | Theo lịch | Nhả thủ công trên Dashboard |
+<details>
+<summary><strong>So sánh hai chế độ và sơ đồ máy trạng thái</strong></summary>
+
+| Tiêu chí | Theo lịch | Nhả thủ công trên Dashboard |
 |---|---|---|
 | Bắt đầu | Đến giờ đã bật nhắc, còi báo và chờ đúng nút vật lý | Bấm **Nhả thuốc 1** hoặc **Nhả thuốc 2** |
 | Điều kiện | Kiểm tra khóa, số ô còn lại, mốc cân và đĩa trống | Ưu tiên lệnh tay, bỏ qua cân, khóa theo lịch và bộ đếm |
 | Chuyển động | Tiến một ô rồi dừng | Tiến một ô rồi dừng, không tự quay về |
 | Kết quả | Theo dõi vật rơi và việc lấy vật khỏi đĩa | Báo hoàn tất chuỗi bước. Không ghi nhận sự kiện đã lấy |
-
-**Chia góc.** Firmware đặt 4.076 nửa bước cho một vòng. Một ô tương ứng 509,5 nửa bước. Hai lệnh liên tiếp lần lượt đi 510 và 509 nửa bước. Sau tám lệnh, tổng bằng 4.076. Không có cảm biến đo góc nên cần kiểm tra sai số trên khay thực tế.
-
-### 5.2. Máy trạng thái
 
 Firmware `PB1-45P` dùng chung một máy trạng thái cho hai khay. Biến `active` chọn khay đang xử lý. Nếu hai người cùng đến giờ, ESP32 giữ lượt còn lại trong `due` và xử lý khi trở về `IDLE`.
 
@@ -216,18 +272,10 @@ stateDiagram-v2
 
 **Lệnh ưu tiên.** Ngoài các đường chuyển chính trong sơ đồ, lệnh nhả thủ công hợp lệ có thể chuyển từ `WAIT`, `SETTLE`, `CHECK` hoặc `PICK` sang `INDEX_ONE`. Nếu đang chờ bấm, lệnh tay xóa lượt chờ của khay được chọn. Nếu lượt theo lịch đã quay nhưng chưa kiểm tra xong, firmware tính ô đã quay một lần và ghi `UNCONFIRMED`. Nếu đang chờ lấy vật, firmware ghi `UNCONFIRMED` mà không trừ thêm ô cho lượt cũ. Trong `MOVE`, `INDEX_ONE` và `JOG`, máy từ chối lệnh quay chồng.
 
-| Sự kiện | Khi nào phát sinh |
-|---|---|
-| `OK / indexed_one` | Hoàn tất chuỗi bước thủ công và lưu bộ đếm thành công |
-| `TAKEN` | Cân trở về vùng đĩa trống trong lúc chờ lấy vật |
-| `MISSED / no_press` | Hết 5 phút chờ nút vật lý |
-| `MISSED / not_picked` | Hết 5 phút mà cân chưa trở về vùng trống |
-| `DISPENSE_FAIL` | Hết 8 giây kiểm tra mà tín hiệu chưa đạt ngưỡng. Máy chuyển sang ô kế tiếp và không tự thử lại |
-| `DENIED` | Lệnh bị từ chối, chẳng hạn do trùng thời điểm, quá hạn hoặc động cơ đang bận |
+</details>
 
-Các mã sự kiện là kết quả gửi qua MQTT. Ví dụ, khi cân trở về vùng trống, ESP32 phát `TAKEN` rồi chuyển thẳng từ `PICK` về `IDLE`.
-
-### 5.3. Xác nhận bằng load cell
+<details>
+<summary><strong>Cách đọc tín hiệu cân và xác định ngưỡng</strong></summary>
 
 HX711 gửi dữ liệu thô tới ESP32. Firmware lấy trung bình 10 mẫu, theo dõi độ dao động và chỉ xét tín hiệu khi ổn định. Sau khi động cơ dừng, lượt theo lịch chờ 600 ms để giảm ảnh hưởng rung cơ khí rồi mới lấy mẫu lại.
 
@@ -241,37 +289,44 @@ HX711 gửi dữ liệu thô tới ESP32. Firmware lấy trung bình 10 mẫu, t
 
 Ví dụ, nếu mốc là 144.000 và vùng trống là ±130 đơn vị ADC thì ngưỡng rơi là 325. Khi số đọc ổn định ở 144.400, độ lệch 400 vượt ngưỡng. Khi số đọc trở lại 144.050, độ lệch còn 50 và máy ghi nhận đĩa trống.
 
-### 5.4. Nạp thuốc và đặt lại khay
+</details>
 
-1. Khi khay trống, căn ngăn nghỉ tại cửa ra và đánh dấu vị trí. Dùng nút vi chỉnh ±20 nửa bước nếu cần.
-2. Nạp vật mẫu vào các ngăn từ 1 đến 7. Giữ trống ngăn nghỉ.
-3. Trong bản trình diễn, chọn **Xác nhận nạp đủ 7 ô** của đúng khay. Bộ đếm hiển thị 7 ngăn còn lại và ngăn kế tiếp là 1.
-4. Sau khi khay hết vật mẫu, kiểm tra và căn lại vị trí nghỉ trước khi nạp. Nếu mất điện giữa lúc quay hoặc khay bị kẹt, đối chiếu vị trí và số vật thực tế trước khi tiếp tục.
+<details>
+<summary><strong>Mã sự kiện gửi lên Dashboard</strong></summary>
 
-## 6. Giao tiếp MQTT
+| Sự kiện | Khi nào phát sinh |
+|---|---|
+| `OK / indexed_one` | Hoàn tất chuỗi bước thủ công và lưu bộ đếm thành công |
+| `TAKEN` | Cân trở về vùng đĩa trống trong lúc chờ lấy vật |
+| `MISSED / no_press` | Hết 5 phút chờ nút vật lý |
+| `MISSED / not_picked` | Hết 5 phút mà cân chưa trở về vùng trống |
+| `DISPENSE_FAIL` | Hết 8 giây kiểm tra mà tín hiệu chưa đạt ngưỡng. Máy chuyển sang ô kế tiếp và không tự thử lại |
+| `DENIED` | Lệnh bị từ chối, chẳng hạn do trùng thời điểm, quá hạn hoặc động cơ đang bận |
 
-Các chủ đề dùng chung tiền tố `pillbox/pb01/`. Node-RED và ESP32 dùng hai tài khoản riêng trên broker nội bộ. Lệnh tức thời không lưu tại broker để tránh phát lại khi kết nối lại.
+Các mã sự kiện là kết quả gửi qua MQTT. Ví dụ, khi cân trở về vùng trống, ESP32 phát `TAKEN` rồi chuyển thẳng từ `PICK` về `IDLE`.
 
-| Phần sau tiền tố | Chiều dữ liệu | Nội dung |
-|---|---|---|
-| `status`, `state` | ESP32 → Dashboard | Kết nối, RSSI, firmware, chế độ, mốc cân |
-| `tray/1`, `tray/2` | ESP32 → Dashboard | Số ô còn lại, ô kế tiếp, trạng thái khóa |
-| `sensor/weight` | ESP32 → Dashboard | Số đọc ADC, độ lệch, mức ổn định và tín hiệu sẵn sàng |
-| `event` | ESP32 → Dashboard | Phản hồi lệnh, quá hạn, lỗi nhả, vật đã rời đĩa |
-| `config/persons`, `schedule/set` | Dashboard → ESP32 | Hồ sơ và giờ nhắc của hai người |
-| `schedule/active` | ESP32 → Dashboard | Lịch mà thiết bị đã nhận |
-| `cmd/dispense`, `cmd/jog` | Dashboard → ESP32 | Tiến một ô hoặc vi chỉnh |
-| `cmd/tray_reset`, `cmd/silence` | Dashboard → ESP32 | Cập nhật bộ đếm hoặc tắt còi |
+</details>
 
-Mỗi lệnh tức thời mang số khay và dấu thời gian mili giây. Firmware loại lệnh trùng, lệnh lệch giờ quá 20 giây và lệnh quay chồng khi động cơ đang chạy.
+## 5. Dashboard Node-RED
 
-ESP32 dùng bản tin cuối (LWT) để báo mất kết nối. Hồ sơ và lịch được giữ trên broker để thiết bị nhận lại khi kết nối. Firmware lưu cấu hình trong NVS và dùng DS3231 cùng NTP để duy trì thời gian. Lịch hiển thị theo UTC+7.
+FlowFuse Dashboard 2.0 có sáu trang để theo dõi lịch sử, kiểm tra thiết bị và điều khiển tủ. Chọn ảnh để xem ở kích thước đầy đủ.
 
-## 7. Dashboard Node-RED
+**Bản trình diễn sử dụng dữ liệu mô phỏng.** Chỉ báo MQTT Connected cho biết Node-RED đã kết nối với máy chủ MQTT. Khi thử thiết bị thật, cần kiểm tra thời điểm ESP32 gửi bản tin `status` gần nhất.
 
-Giao diện sử dụng FlowFuse Dashboard 2.0. Trên máy chạy bản trình diễn, mở [trang chủ](http://127.0.0.1:1881/dashboard/page1) để xem sáu trang chức năng.
+| Trang chủ | Lịch sử lấy thuốc |
+|:---:|:---:|
+| <a href="images/home.png"><img src="images/home.png" width="400" alt="Trang chủ"></a> | <a href="images/history-demo.png"><img src="images/history-demo.png" width="400" alt="Lịch sử lấy thuốc"></a> |
 
-> [Flow trình diễn](demo/flows.json) sử dụng dữ liệu mô phỏng. Để kiểm tra kết nối với tủ thật, cần đối chiếu bản tin MQTT do ESP32 gửi với thao tác trên thiết bị.
+| Khay thuốc | Cân |
+|:---:|:---:|
+| <a href="images/trays-demo.png"><img src="images/trays-demo.png" width="400" alt="Khay thuốc"></a> | <a href="images/scale-demo.png"><img src="images/scale-demo.png" width="400" alt="Cân"></a> |
+
+| Lịch và người dùng | Điều khiển |
+|:---:|:---:|
+| <a href="images/schedule.png"><img src="images/schedule.png" width="400" alt="Lịch và người dùng"></a> | <a href="images/controls.png"><img src="images/controls.png" width="400" alt="Điều khiển"></a> |
+
+<details>
+<summary><strong>Chức năng từng trang và cách đọc dữ liệu mẫu</strong></summary>
 
 | Trang | Chức năng |
 |---|---|
@@ -282,9 +337,25 @@ Giao diện sử dụng FlowFuse Dashboard 2.0. Trên máy chạy bản trình d
 | Điều khiển | Tắt còi, nhả thủ công, xác nhận nạp đủ 7 ngăn và vi chỉnh ±20 nửa bước |
 | Lịch sử lấy thuốc | Bảy lượt gần nhất của mỗi người và các sự kiện thử được đánh dấu |
 
-[Xem hình ảnh từng trang Dashboard](#13-phụ-lục-c--kết-quả-giao-diện-dashboard)
+Trong ảnh minh họa, khay 1 còn 4/7 ngăn và khay 2 còn 6/7 ngăn. Mức 15 g trên giao diện là ngưỡng minh họa. Thuật toán ở mục 4 dùng độ lệch ADC so với mốc đĩa trống.
 
-## 8. Công cụ và môi trường phát triển
+</details>
+
+## 6. Triển khai và kiểm thử
+
+**Xem bản trình diễn.** Kho mã có [tệp khởi động PowerShell](Start-PB01-Demo.ps1) và [flow Node-RED](demo/flows.json). Sau khi dịch vụ chạy, mở [Dashboard trên máy chủ](http://127.0.0.1:1881/dashboard/page1).
+
+**Thử trên mô hình.** Kiểm tra từng khay với vật mẫu, sau đó thử hai lịch trùng nhau, mất kết nối và mất điện giữa lúc quay. Bảng dưới đây mô tả các phép thử dự kiến.
+
+| Hạng mục | Cách kiểm tra |
+|---|---|
+| Động cơ | Đo góc sau từng bước 45° và độ lệch so với mốc ban đầu sau 8 bước. |
+| Cân | Ghi số đọc ADC khi đĩa trống, khi vật rơi và sau khi lấy vật. Đo thời gian tín hiệu ổn định. |
+| Kết nối | Đo độ trễ phản hồi của thiết bị. Kiểm tra lịch sau khi khởi động lại hoặc mất mạng. |
+| Toàn hệ thống | Thử bấm sai nút, bỏ lỡ lịch, hai lịch trùng nhau, hết 7 ngăn, kẹt khay và mất điện khi quay. |
+
+<details>
+<summary><strong>Môi trường phát triển và lắp ráp</strong></summary>
 
 | Thành phần | Chức năng trong bản PB1-45P |
 |---|---|
@@ -296,14 +367,15 @@ Giao diện sử dụng FlowFuse Dashboard 2.0. Trên máy chạy bản trình d
 | Node-RED và FlowFuse Dashboard 2.0 | Hiển thị sáu trang vận hành và gửi lệnh |
 | KiCad 10 | Thiết kế schematic, PCB, kiểm tra ERC và DRC |
 
-### 8.1. Lắp ráp và triển khai
-
-- Lắp các mô-đun, đấu dây theo [bảng chân ESP32](#42-bảng-chân-esp32) và kiểm tra đường nguồn trước khi cấp điện.
+- Lắp các mô-đun, đấu dây theo bảng chân ESP32 ở mục 3 và kiểm tra đường nguồn trước khi cấp điện.
 - Gắn hai động cơ, hai khay và đĩa cân vào thân tủ. Kiểm tra vị trí nghỉ từng khay khi chưa nạp vật mẫu.
-- Để xem giao diện, dùng [tệp khởi động bản trình diễn](Start-PB01-Demo.ps1) và [flow Node-RED](demo/flows.json).
+
 - Khi thử trên phần cứng, kiểm tra đồng hồ, cấu hình MQTT/TLS và đối chiếu lịch đã lưu với lịch gửi từ Dashboard.
 
-## 9. Kế hoạch thực hiện
+</details>
+
+<details>
+<summary><strong>Kế hoạch thực hiện và nhóm chi phí</strong></summary>
 
 | Giai đoạn | Công việc | Cách đối chiếu |
 |---|---|---|
@@ -312,128 +384,38 @@ Giao diện sử dụng FlowFuse Dashboard 2.0. Trên máy chạy bản trình d
 | 3. Kết nối | Kết nối broker, thiết lập Dashboard và lịch | So sánh lịch gửi đi với lịch thiết bị phản hồi |
 | 4. Kiểm thử | Thử mất mạng, nhiễu cân và kẹt khay bằng vật mẫu | Ghi lại lỗi và kiểm tra vị trí thực sau mỗi lần thử |
 
-### 9.1. Nội dung kiểm thử
-
-| Hạng mục | Cách kiểm tra |
+| Nhóm | Nội dung chi phí |
 |---|---|
-| Động cơ | Đo góc sau từng bước 45° và độ lệch so với mốc ban đầu sau 8 bước. |
-| Cân | Ghi số đọc ADC khi đĩa trống, khi vật rơi và sau khi lấy vật. Đo thời gian tín hiệu ổn định. |
-| Kết nối | Đo độ trễ phản hồi của thiết bị. Kiểm tra lịch sau khi khởi động lại hoặc mất mạng. |
-| Toàn hệ thống | Thử bấm sai nút, bỏ lỡ lịch, hai lịch trùng nhau, hết 7 ngăn, kẹt khay và mất điện khi quay. |
+| Vi điều khiển và truyền thông | ESP32, nguồn và cấu hình mạng |
+| Phần cứng điều khiển | Động cơ bước, ULN2003, DS3231, HX711, load cell, còi, nút nhấn |
+| PCB và linh kiện | Gia công PCB, ổn áp, tụ điện, jack và dây nối |
+| Cơ khí | Nhựa in 3D, bánh chia thuốc, thân khay và thân tủ |
+| Phần mềm và triển khai | Máy chủ Node-RED, MQTT Broker và công cụ thiết kế/lập trình |
 
-## Kết luận và hướng phát triển
+</details>
 
-### Kết luận
+## 7. Kết luận và hướng phát triển
 
-Em đã thiết kế và chế tạo mô hình tủ thuốc hai tầng PB01 và giao diện Node-RED cho hai người dùng. Mỗi người có lịch nhắc và khay riêng. Cảm biến khối lượng giúp theo dõi việc lấy vật khỏi đĩa. Dữ liệu này chưa đủ để xác nhận người dùng đã uống thuốc.
+Mô hình PB01 kết hợp hai khay độc lập với một đĩa cân chung. Người chăm sóc có thể đối chiếu giờ nhắc với lịch sử lấy vật của từng người trên Dashboard. Độ chính xác của khay và độ ổn định của cân cần được đánh giá qua nhiều lần thử.
 
-### Hạn chế
+| Hạn chế | Hướng phát triển |
+|---|---|
+| Khay có thể lệch vị trí khi động cơ trượt bước | Thêm cảm biến vị trí gốc và kiểm tra lại vị trí sau khi mất điện |
+| Rung động ảnh hưởng đến số đọc của cân | Giảm rung, hiệu chuẩn cân và kiểm tra sai số với nhiều vật mẫu |
+| Lệnh tay có thể nhả thêm khi đĩa còn vật | Khóa lệnh khi đĩa chưa trống hoặc cảm biến gặp lỗi |
+| Tủ dừng khi mất nguồn, giao diện giới hạn trong mạng nội bộ | Bổ sung nguồn dự phòng và gửi thông báo cho người thân khi bỏ lỡ lượt |
 
-Khay chưa có cảm biến vị trí gốc nên bộ đếm có thể lệch khi động cơ trượt bước. Rung động cũng ảnh hưởng đến tín hiệu cân. Hệ thống hiện hoạt động trong mạng nội bộ và chưa có nguồn dự phòng cho toàn bộ thiết bị.
+Về lâu dài, có thể mở rộng số khay và giờ nhắc, bổ sung nhắc bằng giọng nói và nghiên cứu dùng AI để nhận biết thay đổi trong thói quen lấy thuốc.
 
-### Hướng phát triển
+## 8. Tài liệu tham khảo
 
-- Ưu tiên bổ sung cảm biến vị trí gốc và khóa lệnh nhả khi đĩa còn vật để hạn chế cấp phát trùng.
-- Giảm rung cơ khí, hiệu chuẩn cân và đánh giá sai số với nhiều khối lượng mẫu.
-- Bổ sung nguồn dự phòng và kiểm tra khả năng khôi phục sau khi mất điện.
-- Phát triển ứng dụng di động, nhắc bằng giọng nói và gửi thông báo cho người thân khi người dùng bỏ lỡ lượt.
-- Mở rộng số khay và khung giờ nhắc. Nghiên cứu dùng AI để nhận biết thay đổi trong thói quen lấy thuốc.
-
-## 10. Tài liệu tham khảo
+**Phần cứng**
 
 - [Espressif · ESP32 Series Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf)
 - [Analog Devices · DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf)
 - [Texas Instruments · ULN2003A](https://www.ti.com/lit/ds/symlink/uln2003a.pdf)
 - [Avia Semiconductor · HX711](https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf)
-- [AccelStepper](https://www.airspayce.com/mikem/arduino/AccelStepper/) · [Node-RED](https://nodered.org/docs/) · [FlowFuse Dashboard](https://dashboard.flowfuse.com/) · [KiCad](https://docs.kicad.org/) · [MQTT](https://mqtt.org/)
 
-## 11. Phụ lục A – Hình ảnh linh kiện
+**Phần mềm và giao thức**
 
-| **1. ESP32 DevKit V1** | **2. Động cơ bước 28BYJ-48** | **3. Module ULN2003** |
-|:---:|:---:|:---:|
-| <img width="240" alt="ESP32 DevKit V1" src="images/linh-kien/esp32.png"> | <img width="240" alt="Động cơ bước 28BYJ-48" src="images/linh-kien/28byj-48.png"> | <img width="240" alt="Module ULN2003" src="images/linh-kien/uln2003.png"> |
-
-| **4. Đồng hồ DS3231** | **5–6. Module HX711 và load cell** | **7. Module còi** |
-|:---:|:---:|:---:|
-| <img width="240" alt="Đồng hồ DS3231" src="images/linh-kien/ds3231.png"> | <img width="240" alt="Load cell kèm module HX711" src="images/linh-kien/hx711-load-cell.png"> | <img width="240" alt="Module còi" src="images/linh-kien/buzzer.png"> |
-
-| **8. Nút nhấn SW1 và SW2** | **9. Ổn áp AMS1117-3.3** | **10. Jack nguồn DC** |
-|:---:|:---:|:---:|
-| <img width="240" alt="Nút nhấn SW1 và SW2" src="images/linh-kien/nut-nhan.png"> | <img width="240" alt="Ổn áp AMS1117-3.3" src="images/AMS1117.jpg"> | <img width="240" alt="Jack nguồn DC" src="images/linh-kien/jack-dc.png"> |
-
-## 12. Phụ lục B – Sơ đồ và thiết kế mạch
-
-### 12.1. Sơ đồ khối
-
-Xem sơ đồ khối tổng thể ở [phần mở đầu tài liệu](#sơ-đồ-khối-hệ-thống). Hai khay dùng hai bộ truyền động độc lập. Đường nét đứt mô tả vật rơi xuống đĩa chung. Load cell và HX711 đưa tín hiệu phản hồi về ESP32.
-
-### 12.2. Sơ đồ nguyên lý
-
-[![Schematic PB01 xuất trực tiếp từ KiCad](images/PB01.svg)](hardware/PB01.pdf)
-
-[Mở PDF để phóng to](hardware/PB01.pdf) · [Mở tệp KiCad](hardware/PB01.kicad_sch)
-
-### 12.3. Bản vẽ PCB
-
-[![Lớp đồng, ký hiệu và đường biên PCB PB01](images/pcb.svg)](hardware/PB01.kicad_pcb)
-
-### 12.4. Hình 3D PCB
-
-<p align="center"><img src="images/board.png" width="800" alt="PCB PB01 nhìn gần thẳng từ mặt linh kiện, jack nguồn phía trên và hai nút nhấn ở góc dưới phải"></p>
-
-### 12.5. Mô hình 3D STL
-
-Xem trực tiếp cả 4 mô hình trên [trang mô hình 3D PB01](https://23001579-cpu.github.io/iot_dev_app12/) với chức năng xoay, thu phóng và di chuyển.
-
-| Bộ phận | Tệp STL |
-|---|---|
-| Bánh chia thuốc tầng 1 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) |
-| Bánh chia thuốc tầng 2 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) |
-| Thân tủ thuốc tầng 1 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
-| Thân tủ thuốc tầng 2 | [Tải/Xem STL](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
-
-### 12.6. Mô hình in thực tế
-
-<p align="center"><img src="images/real-printed-model.png" width="800" alt="Mô hình tủ thuốc hai tầng đã in thực tế"></p>
-
-Hình trên là mô hình tủ thuốc hai tầng đã in thực tế, gồm khay chia thuốc, thân tủ và cơ cấu dẫn động.
-
-### 12.7. Hình ảnh mạch thực tế
-
-<p align="center"><img src="images/real-circuit.png" width="800" alt="Mạch điều khiển thực tế của mô hình tủ thuốc"></p>
-
-Hình trên là mạch điều khiển thực tế với ESP32, module ULN2003, HX711, động cơ bước và các kết nối dây tín hiệu.
-
-## 13. Phụ lục C – Kết quả giao diện Dashboard
-
-### 13.1. Trang chủ
-
-![Trang chủ với đồng hồ, kết nối và lịch uống của hai người](images/home.png)
-
-Trang chủ hiển thị **ONLINE**, MQTT **Connected**, tên người dùng, loại thuốc và giờ uống.
-
-### 13.2. Khay thuốc
-
-Trong bản trình diễn, khay 1 còn **4/7 ngăn** và khay 2 còn **6/7 ngăn**. Mỗi khay có thêm một ngăn nghỉ để trống.
-
-![Khay 1 còn 4/7 ô và khay 2 còn 6/7 ô](images/trays-demo.png)
-
-### 13.3. Cân
-
-Trang cân minh họa trạng thái **Đã kết nối** và ngưỡng **15 g**. Giá trị này là dữ liệu trình diễn. Mục 5.3 mô tả cách xử lý tín hiệu ADC trên thiết bị.
-
-![HX711 đã kết nối, ngưỡng 15 g](images/scale-demo.png)
-
-### 13.4. Lịch và người dùng
-
-![Hai biểu mẫu tên, loại thuốc, ngưỡng, giờ và công tắc nhắc](images/schedule.png)
-
-### 13.5. Điều khiển
-
-![Các nút tắt còi, nhả thuốc, nạp khay và vi chỉnh](images/controls.png)
-
-### 13.6. Lịch sử lấy thuốc
-
-Ba lượt mẫu gồm hai lượt đã lấy và một lượt lấy muộn.
-
-![Lịch sử ba lượt lấy thuốc của hai người](images/history-demo.png)
+[AccelStepper](https://www.airspayce.com/mikem/arduino/AccelStepper/) · [Node-RED](https://nodered.org/docs/) · [FlowFuse Dashboard](https://dashboard.flowfuse.com/) · [KiCad](https://docs.kicad.org/) · [MQTT](https://mqtt.org/)
