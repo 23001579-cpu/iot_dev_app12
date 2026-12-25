@@ -98,9 +98,7 @@ Mỗi lệnh tức thời mang số khay và dấu thời gian mili giây. Firmw
 
 ## 3. Phần cứng và cơ khí
 
-### Khay chia thuốc
-
-[Xoay và phóng to mô hình 3D](https://23001579-cpu.github.io/iot_dev_app12/)
+### Mô hình 3D các bộ phận
 
 <details>
 <summary><strong>Tệp STL của hai tầng</strong></summary>
@@ -118,7 +116,7 @@ Bo mạch dùng ESP32 DevKit V1 với mô-đun ESP32-WROOM-32. Nguồn 5 V cấp
 
 | Mô hình PCB trong KiCad | Mạch lắp thực tế |
 |:---:|:---:|
-| <a href="images/board.png"><img src="images/board.png" width="400" alt="Mô hình PCB trong KiCad"></a> | <a href="images/real-circuit.png"><img src="images/mach-ngang.svg" width="400" alt="Mạch lắp thực tế"></a> |
+| <a href="images/board.png"><img src="images/board.png" width="400" alt="Mô hình PCB trong KiCad"></a> | <a href="images/real-circuit.png"><img src="images/real-circuit.png" width="400" alt="Mạch lắp thực tế"></a> |
 
 <details>
 <summary><strong>Sơ đồ nguyên lý và bản vẽ PCB</strong></summary>
