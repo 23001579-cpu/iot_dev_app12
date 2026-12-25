@@ -143,9 +143,9 @@ Sơ đồ sử dụng nguồn DC 5 V tại J3. Đường 5 V nối tới VIN c�
 
 ### 3.5. Thiết kế cơ khí
 
-Mỗi khay có **7 ngăn chứa và 1 ngăn nghỉ**. Tám vị trí phân bố đều quanh trục, do đó góc quay danh định giữa hai vị trí liền kề là **360° / 8 = 45°**. Mỗi lần nạp đủ cho tối đa bảy lượt cấp phát trên một khay.
+Mỗi khay có **7 ngăn chứa và 1 ngăn rơi thuốc**. Tám vị trí phân bố đều quanh trục, do đó góc quay danh định giữa hai vị trí liền kề là **360° / 8 = 45°**. Mỗi lần nạp đủ cho tối đa bảy lượt cấp phát trên một khay.
 
-Khi nạp, căn ngăn nghỉ tại cửa ra, đánh dấu vị trí rồi đặt vật mẫu vào các ngăn từ 1 đến 7. Sau lượt thứ bảy, cần kiểm tra vị trí nghỉ trước khi nạp lại. Bộ đếm phần mềm chỉ phản ánh lệnh đã xử lý. Nếu khay bị kẹt hoặc động cơ trượt bước, vị trí thực tế có thể khác vị trí hiển thị.
+Khi nạp, căn ngăn rơi thuốc tại cửa ra, đánh dấu vị trí rồi đặt vật mẫu vào các ngăn từ 1 đến 7. Sau lượt thứ bảy, cần kiểm tra vị trí ngăn rơi thuốc trước khi nạp lại. Bộ đếm phần mềm chỉ phản ánh lệnh đã xử lý. Nếu khay bị kẹt hoặc động cơ trượt bước, vị trí thực tế có thể khác vị trí hiển thị.
 
 ### 3.6. Mô hình 3D
 
@@ -295,7 +295,7 @@ Giao diện được xây dựng bằng Node-RED và FlowFuse Dashboard 2.0. Đ�
 
 1. Lắp ESP32, mạch nguồn, nút nhấn và còi lên PCB.
 2. Kết nối DS3231, HX711 và hai bộ điều khiển ULN2003 theo bảng chân ở mục 3.4.
-3. Gắn động cơ và bánh chia vào từng tầng, sau đó căn ngăn nghỉ của mỗi khay tại cửa cấp phát.
+3. Gắn động cơ và bánh chia vào từng tầng, sau đó căn ngăn rơi thuốc của mỗi khay tại cửa cấp phát.
 4. Ghép hai tầng tủ, lắp load cell và đặt đĩa nhận dưới cửa cấp phát chung.
 
 ### 6.3. Danh sách linh kiện
