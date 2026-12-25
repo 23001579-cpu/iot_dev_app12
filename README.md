@@ -1,4 +1,3 @@
-<h1 align="center">Tủ thuốc thông minh hai tầng PB01</h1>
 
 <p align="center">
   <strong>Học phần</strong> · Phát triển ứng dụng IoT (IoT Apps Dev)<br>
@@ -101,19 +100,15 @@ Mỗi lệnh tức thời mang số khay và dấu thời gian mili giây. Firmw
 
 ### Khay chia thuốc
 
-Mỗi tầng dùng một động cơ bước 28BYJ-48 và một bộ điều khiển ULN2003. Khay có **7 ngăn chứa và 1 ngăn nghỉ**. Tám vị trí chia đều một vòng nên mỗi lần quay tương ứng 360° / 8 = 45°.
-
 [Xoay và phóng to mô hình 3D](https://23001579-cpu.github.io/iot_dev_app12/)
 
 <details>
-<summary><strong>Tệp STL của hai tầng và cách tính số bước</strong></summary>
+<summary><strong>Tệp STL của hai tầng</strong></summary>
 
 | Tầng | Bánh chia thuốc | Thân tủ |
 |:---:|:---:|:---:|
 | 1 | [Bánh chia tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) | [Thân tủ tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
 | 2 | [Bánh chia tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) | [Thân tủ tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
-
-**Chia góc.** Firmware đặt 4.076 nửa bước cho một vòng. Một ô tương ứng 509,5 nửa bước. Hai lệnh liên tiếp lần lượt đi 510 và 509 nửa bước. Sau tám lệnh, tổng bằng 4.076. Không có cảm biến đo góc nên cần kiểm tra sai số trên khay thực tế.
 
 </details>
 
