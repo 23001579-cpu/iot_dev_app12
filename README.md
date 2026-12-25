@@ -1,19 +1,10 @@
 <h1 align="center">Tủ thuốc thông minh hai tầng PB01</h1>
 
-<p align="center">Nhắc giờ, chia thuốc và theo dõi việc lấy thuốc cho hai người dùng</p>
-
 <p align="center">
-  <a href="https://23001579-cpu.github.io/iot_dev_app12/">Xem mô hình 3D</a> ·
-  <a href="hardware/PB01.pdf">Sơ đồ nguyên lý</a> ·
-  <a href="#5-dashboard-node-red">Dashboard</a> ·
-  <a href="#6-triển-khai-và-kiểm-thử">Kiểm thử</a>
+  <strong>Học phần</strong> · Phát triển ứng dụng IoT (IoT Apps Dev)<br>
+  <strong>Sinh viên thực hiện</strong> · Vũ Việt Anh &nbsp;·&nbsp; <strong>MSSV</strong> · 23001579<br>
+  <strong>Giảng viên hướng dẫn</strong> · Nguyễn Anh Tuấn
 </p>
-
-<p align="center">
-  <img src="images/real-printed-model.png" alt="Mô hình tủ thuốc PB01 hai tầng sau khi in 3D" width="285">
-</p>
-
-<p align="center"><strong>IoT Apps Dev</strong> · Vũ Việt Anh (23001579) · GVHD Nguyễn Anh Tuấn</p>
 
 ## 1. Giới thiệu
 
@@ -132,7 +123,7 @@ Bo mạch dùng ESP32 DevKit V1 với mô-đun ESP32-WROOM-32. Nguồn 5 V cấp
 
 | Mô hình PCB trong KiCad | Mạch lắp thực tế |
 |:---:|:---:|
-| <a href="images/board.png"><img src="images/board.png" width="400" alt="Mô hình PCB trong KiCad"></a> | <a href="images/real-circuit.png"><img src="images/real-circuit.png" width="400" alt="Mạch lắp thực tế"></a> |
+| <a href="images/board.png"><img src="images/board.png" width="400" alt="Mô hình PCB trong KiCad"></a> | <a href="images/real-circuit.png"><img src="images/mach-ngang.svg" width="400" alt="Mạch lắp thực tế"></a> |
 
 <details>
 <summary><strong>Sơ đồ nguyên lý và bản vẽ PCB</strong></summary>
@@ -419,3 +410,9 @@ Về lâu dài, có thể mở rộng số khay và giờ nhắc, bổ sung nh�
 **Phần mềm và giao thức**
 
 [AccelStepper](https://www.airspayce.com/mikem/arduino/AccelStepper/) · [Node-RED](https://nodered.org/docs/) · [FlowFuse Dashboard](https://dashboard.flowfuse.com/) · [KiCad](https://docs.kicad.org/) · [MQTT](https://mqtt.org/)
+
+## 9. Sản phẩm thực tế
+
+<p align="center">
+  <a href="images/real-printed-model.png"><img src="images/real-printed-model.png" alt="Mô hình tủ thuốc PB01 hai tầng sau khi in 3D" width="450"></a>
+</p>
