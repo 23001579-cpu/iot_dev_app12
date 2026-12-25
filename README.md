@@ -149,7 +149,7 @@ Khi nạp, căn ngăn nghỉ tại cửa ra, đánh dấu vị trí rồi đặt
 
 ### 3.6. Mô hình 3D
 
-[Xem và xoay mô hình tủ thuốc thông minh trên trình duyệt](https://23001579-cpu.github.io/iot_dev_app12/). Các tệp STL được chia theo tầng và theo bộ phận.
+Các tệp STL được chia theo tầng và theo bộ phận.
 
 | Tầng | Bánh chia thuốc | Thân tủ |
 |:---:|:---:|:---:|
