@@ -328,10 +328,10 @@ Giao diện được xây dựng bằng Node-RED và FlowFuse Dashboard 2.0. Đ�
 ### 7.1. Mạch điều khiển thực tế
 
 <p align="center">
-  <a href="images/real-circuit.png"><img src="images/mach-ngang.svg" width="660" alt="Bo điều khiển PB01 với ESP32 nằm ngang"></a>
+  <a href="images/real-circuit.png"><img src="images/real-circuit.png" width="660" alt="Bo điều khiển thực tế với ESP32 và các linh kiện nối dây"></a>
 </p>
 
-Ảnh cho thấy vị trí ESP32, jack nguồn và hai nút xác nhận. Chọn ảnh để xem toàn bộ mạch và dây nối.
+Hình ảnh mạch điều khiển thực tế. Chọn ảnh để xem toàn bộ mạch và dây nối.
 
 ### 7.2. Mô hình hoàn thiện
 
@@ -344,16 +344,6 @@ Mô hình in 3D gồm hai tầng xếp theo chiều dọc. Mỗi tầng có mộ
 ### 7.3. Video demo
 
 [Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](video/PB01-test.mp4)
-
-Video sử dụng nắp nhựa làm vật mẫu để quan sát chuyển động của từng khay và đường rơi qua cửa cấp phát.
-
-| Thời điểm | Diễn biến |
-|:---:|---|
-| 00:33–00:40 | Hai nắp trắng lần lượt rời các ngăn của khay trên. |
-| 00:45–00:47 | Khay dưới quay và nhả nắp xanh dương. |
-| 00:48–00:50 | Khay dưới tiếp tục quay và nhả nắp xanh lá. |
-
-Cuối video, một số nắp nằm ngoài đĩa nhận. Cần điều chỉnh máng dẫn để giữ vật mẫu trên đĩa cân sau khi cấp phát.
 
 ## 8. Kết luận và hướng phát triển
 
