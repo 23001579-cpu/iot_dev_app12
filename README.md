@@ -343,7 +343,7 @@ Mô hình in 3D gồm hai tầng xếp theo chiều dọc. Mỗi tầng có mộ
 
 ### 7.3. Video demo
 
-[Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](video/PB01-test.mp4)
+[Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](videodemo.mp4)
 
 ## 8. Kết luận và hướng phát triển
 
