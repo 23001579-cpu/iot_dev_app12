@@ -1,8 +1,14 @@
-$ErrorActionPreference='Stop'
+$ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-if(!(Get-NetTCPConnection -LocalPort 1882 -State Listen -ErrorAction SilentlyContinue)){
- Start-Process node.exe -ArgumentList @("$env:APPDATA\npm\node_modules\node-red\red.js",'-u','demo','-s','demo/settings.js') -WindowStyle Hidden -RedirectStandardOutput demo/server.log -RedirectStandardError demo/err.log
- Start-Sleep 5
+$url = 'http://127.0.0.1:1882/dashboard/page1'
+if (Get-NetTCPConnection -LocalPort 1882 -State Listen -ErrorAction SilentlyContinue) {
+    Write-Host "Port 1882 already in use. Check $url"
+    exit 1
 }
-(Invoke-WebRequest http://127.0.0.1:1882/dashboard/page1 -UseBasicParsing).StatusCode
-
+if (!(Test-Path 'node_modules/node-red/red.js')) {
+    npm.cmd ci --ignore-scripts
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+Write-Host "Dashboard: $url"
+node.exe demo/start.js
+exit $LASTEXITCODE
