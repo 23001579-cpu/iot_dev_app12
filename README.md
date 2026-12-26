@@ -45,7 +45,7 @@ flowchart TB
 
 ### 2.2. Kiến trúc mạng
 
-Theo thiết kế, ESP32 và máy chủ Node-RED trao đổi dữ liệu qua bộ môi giới MQTT Aedes trong mạng nội bộ. Người dùng truy cập Dashboard bằng trình duyệt. ESP32 lưu lịch trong bộ nhớ NVS, đọc giờ từ DS3231 và đồng bộ qua NTP khi có mạng. Lịch hiển thị theo múi giờ UTC+7.
+ESP32 và máy chủ Node-RED trao đổi dữ liệu qua bộ môi giới MQTT Aedes trong mạng nội bộ. Dashboard chạy trên máy chủ tại `127.0.0.1:1882`. ESP32 kết nối qua Wi-Fi tới địa chỉ IPv4 nội bộ của máy này ở cổng `8883`. ESP32 lưu lịch trong bộ nhớ NVS, đọc giờ từ DS3231 và đồng bộ qua NTP khi có mạng. Lịch hiển thị theo múi giờ UTC+7.
 
 ```mermaid
 flowchart TB
@@ -53,7 +53,7 @@ flowchart TB
         Browser["Trình duyệt • Dashboard 2.0"]
     end
     subgraph LAN["Máy chủ nội bộ"]
-        NR["Node-RED • cổng 1881"]
+        NR["Node-RED • cổng 1882"]
         Broker["Aedes • cổng 8883"]
         NR <-->|MQTT qua TLS| Broker
     end
@@ -75,20 +75,21 @@ flowchart TB
 
 ### 2.3. Giao thức MQTT
 
-MQTT cho phép Dashboard đăng ký nhận trạng thái từng khay và gửi lệnh trên các chủ đề riêng. Bảng dưới đây quy định các chủ đề dự kiến khi kết nối thiết bị, cùng dùng tiền tố `pillbox/pb01/`.
+[Flow Node-RED](demo/flows.json) và [chương trình ESP32](firmware/PB01/PB01Core.h) trao đổi bản tin JSON qua MQTT/TLS. Mọi chủ đề dùng chung tiền tố `pillbox/pb01/`.
 
 | Phần sau tiền tố | Chiều dữ liệu | Nội dung |
 |---|---|---|
-| `status`, `state` | ESP32 → Dashboard | Kết nối, RSSI, firmware, chế độ, mốc cân |
-| `tray/1`, `tray/2` | ESP32 → Dashboard | Số ô còn lại, ô kế tiếp, trạng thái khóa |
-| `sensor/weight` | ESP32 → Dashboard | Số đọc ADC, độ lệch, mức ổn định và tín hiệu sẵn sàng |
-| `event` | ESP32 → Dashboard | Phản hồi lệnh, quá hạn, lỗi cấp phát, vật mẫu đã rời đĩa |
-| `config/persons`, `schedule/set` | Dashboard → ESP32 | Hồ sơ và giờ nhắc của hai người |
-| `schedule/active` | ESP32 → Dashboard | Lịch mà thiết bị đã nhận |
-| `cmd/dispense`, `cmd/jog` | Dashboard → ESP32 | Tiến một ô hoặc vi chỉnh |
-| `cmd/tray_reset`, `cmd/silence` | Dashboard → ESP32 | Cập nhật bộ đếm hoặc tắt còi |
+| `status`, `state` | ESP32 → Dashboard | Kết nối, phiên bản, cường độ Wi-Fi, trạng thái vận hành và khay đang xử lý |
+| `tray/1`, `tray/2` | ESP32 → Dashboard | Số ngăn còn lại, vị trí tiếp theo và khóa khay |
+| `sensor/weight` | ESP32 → Dashboard | Giá trị ADC, trạng thái cân và khối lượng theo gam sau hiệu chuẩn |
+| `event` | ESP32 → Dashboard | Phản hồi lệnh, lượt lấy mẫu, quá hạn và lỗi |
+| `schedule/set` | Dashboard → ESP32 | Tên, loại mẫu, giờ nhắc, bật tắt lịch và ngưỡng `min_g` của từng người |
+| `schedule/active` | ESP32 → Dashboard | Cấu hình đã lưu và mã xác nhận `revision` |
+| `cmd/dispense`, `cmd/jog` | Dashboard → ESP32 | Cấp phát một ngăn hoặc vi chỉnh khay trống |
+| `cmd/tray_reset`, `cmd/silence` | Dashboard → ESP32 | Xác nhận nạp đủ bảy ngăn hoặc tắt còi |
+| `cmd/tare`, `cmd/calibrate` | Dashboard → ESP32 | Lấy mốc đĩa trống hoặc hiệu chuẩn với vật chuẩn |
 
-Để kiểm tra việc lưu lịch, cần so sánh bản tin gửi qua `schedule/set` với phản hồi `schedule/active` từ ESP32. Thiết kế dùng bản tin cuối (LWT) để báo mất kết nối và không lưu lệnh cấp phát trên broker. Phía nhận cần từ chối lệnh trùng, lệnh có dấu thời gian lệch quá 20 giây và lệnh quay khi động cơ đang bận.
+Lệnh được gửi ở QoS 1 và không lưu trên broker. ESP32 kiểm tra dấu thời gian `stamp` theo mili giây Unix, từ chối lệnh trùng, lệnh cũ hơn lệnh đã nhận hoặc lệch quá 20 giây so với đồng hồ thiết bị. Khi lưu lịch thành công, ESP32 trả về `revision` bằng `stamp` của yêu cầu. Bản tin cuối (LWT) trên `status` báo mất kết nối đột ngột.
 
 ## 3. Thiết kế phần cứng và cơ khí
 
@@ -169,29 +170,27 @@ Các tệp STL được chia theo tầng và theo bộ phận.
 
 ### 4.2. Các chế độ vận hành
 
-| Tiêu chí | Cấp phát theo lịch | Cấp phát thủ công |
+| Thao tác | Cách thực hiện | Điều kiện |
 |---|---|---|
-| Khởi động | Đến giờ và có xác nhận của người dùng | Chọn khay trên trang Điều khiển |
-| Điều kiện | Kiểm tra khóa, số ngăn còn lại và đĩa nhận | Theo thiết kế ban đầu, lệnh thử có thể bỏ qua các kiểm tra này |
-| Chuyển động | Tiến một ngăn | Tiến một ngăn |
-| Phản hồi | Theo dõi cấp phát và lấy vật mẫu | Báo hoàn tất lệnh quay, chưa xác nhận vật đã rời đĩa |
+| Cấp phát theo lịch | Đến giờ, nhấn SW1 hoặc SW2 theo tín hiệu còi | Đúng khay đang chờ và còn thời gian xác nhận |
+| Cấp phát thủ công | Chọn **Nhả thuốc 1** hoặc **Nhả thuốc 2** | Tủ đang rảnh và không có lượt chờ |
+| Vi chỉnh | Quay ±20 nửa bước để căn cửa ra | Khay hết mẫu, đĩa trống và cân ổn định |
 
-Chế độ thủ công dành cho việc kiểm tra cơ cấu bằng vật mẫu. Lệnh điều khiển khi đĩa còn vật có thể dẫn đến cấp phát trùng. Cần bổ sung khóa liên động trước khi mở rộng phạm vi sử dụng.
+Cả hai chế độ cấp phát đều yêu cầu cấu hình hợp lệ, khay còn ngăn và không bị khóa, đĩa trống, cân đã lấy mốc, hiệu chuẩn và ổn định. Mỗi lần cấp phát chỉ tiến một vị trí.
 
 ### 4.3. Máy trạng thái hữu hạn (FSM)
 
-ESP32 quản lý một lượt cấp phát tại một thời điểm. Biến `active` chỉ khay đang xử lý. Nếu hai lịch trùng nhau, lượt còn lại được lưu trong `due` cho đến khi hệ thống trở về `IDLE`. Trước lượt tiếp theo, bộ điều khiển phải kiểm tra lại đĩa nhận.
+ESP32 quản lý một lượt cấp phát tại một thời điểm. Biến `selected` chỉ khay đang xử lý. Nếu hai lịch trùng nhau, lượt còn lại được lưu trong `due` cho đến khi hệ thống trở về `IDLE`. Trước lượt tiếp theo, bộ điều khiển phải kiểm tra lại đĩa nhận.
 
 ```mermaid
 stateDiagram-v2
     direction TB
     state "IDLE • Rảnh" as IDLE
     state "WAIT • Chờ xác nhận" as WAIT
-    state "MOVE • Quay theo lịch" as MOVE
+    state "MOVE • Tiến một ngăn" as MOVE
     state "SETTLE • Chờ ổn định tín hiệu" as SETTLE
     state "CHECK • Kiểm tra cân" as CHECK
     state "PICK • Chờ lấy vật mẫu" as PICK
-    state "INDEX_ONE • Cấp phát thủ công" as INDEX_ONE
     state "JOG • Vi chỉnh" as JOG
 
     [*] --> IDLE
@@ -204,92 +203,98 @@ stateDiagram-v2
     CHECK --> PICK : Cân ổn định và đạt ngưỡng
     CHECK --> IDLE : Hết 8 giây chưa phát hiện vật
     PICK --> IDLE : Đĩa trống hoặc hết 5 phút
-    IDLE --> INDEX_ONE : Cấp phát thủ công
-    INDEX_ONE --> IDLE : Cập nhật ô kế tiếp
+    IDLE --> MOVE : Lệnh thủ công hợp lệ
     IDLE --> JOG : Vi chỉnh
-    JOG --> IDLE : Khôi phục trạng thái khóa
+    JOG --> IDLE : Giữ nguyên bộ đếm
 ```
 
-Sơ đồ thể hiện các chuyển trạng thái chính. Theo thiết kế, lệnh thủ công có thể thay thế một lượt đang chờ. Nếu khay đã quay nhưng việc lấy chưa được xác nhận, hệ thống ghi `UNCONFIRMED` để tránh trừ số ngăn hai lần. Trong các trạng thái `MOVE`, `INDEX_ONE` và `JOG`, bộ điều khiển từ chối lệnh quay chồng.
+ESP32 lưu khóa khay trước khi quay và trừ đúng một ngăn khi hoàn tất chuỗi bước. Khi cân xác nhận có vật mẫu, ESP32 mở khóa khay và chờ lấy mẫu. Nếu hết thời gian kiểm tra, khay vẫn bị khóa để người vận hành kiểm tra. Khi đã cấp phát hết bảy ngăn, tủ từ chối lượt thứ tám cho đến khi nạp lại.
 
 ### 4.4. Xử lý tín hiệu cảm biến
 
-**Phương pháp xử lý tín hiệu cảm biến khối lượng** dựa trên độ lệch của số đọc HX711 so với mốc đĩa trống. Thuật toán lấy trung bình 10 mẫu và kiểm tra độ dao động trước khi phân loại trạng thái.
+**Phương pháp xử lý tín hiệu cảm biến khối lượng** sử dụng trung bình 10 mẫu HX711. Khi đĩa trống, người vận hành lưu giá trị trung bình làm mốc. Sau đó đặt vật có khối lượng đã biết để tính hệ số quy đổi.
 
-| Đại lượng | Cách xác định theo thiết kế |
+| Đại lượng | Cách tính hoặc điều kiện |
 |---|---|
-| Mốc không tải | Trung bình 10 mẫu khi đĩa trống |
-| Độ lệch | Trung bình hiện tại trừ mốc không tải |
-| Biên không tải | Giá trị lớn hơn giữa 100 đơn vị ADC và hai lần chênh lệch giữa mẫu lớn nhất và nhỏ nhất lúc lấy mốc |
-| Ngưỡng nhận biết cấp phát | 2,5 lần biên không tải |
-| Điều kiện ghi nhận đã lấy | Tín hiệu ổn định và giá trị tuyệt đối của độ lệch trở về trong biên không tải |
+| Hệ số quy đổi | (ADC khi đặt vật chuẩn − ADC khi đĩa trống) / khối lượng chuẩn tính bằng gam |
+| Khối lượng hiện tại | (ADC trung bình − mốc đĩa trống) / hệ số quy đổi |
+| Có vật mẫu sau cấp phát | Tín hiệu ổn định và khối lượng đạt ngưỡng `min_g` của khay đang xử lý |
+| Đĩa trống | Tín hiệu ổn định, đã hiệu chuẩn và trị tuyệt đối của khối lượng dưới 0,06 g |
 
-Các ngưỡng trên dùng đơn vị ADC. Muốn báo cáo khối lượng theo gam, cần hiệu chuẩn bằng vật chuẩn và ghi lại sai số của từng phép đo.
+Dải cài đặt ngưỡng là 0,15–500 g. Đây là giới hạn phần mềm. Khi lắp mô hình cần chọn ngưỡng theo tải trọng cảm biến, độ nhiễu và khối lượng vật mẫu thực tế.
 
 ### 4.5. Xử lý sự cố
 
-**Phân loại và truyền sự kiện qua MQTT** giúp phân biệt lỗi cơ cấu, quá hạn và trạng thái khay. Theo thiết kế, chủ đề `pillbox/pb01/event` mang các mã sau.
+**Phân loại và truyền sự kiện qua MQTT** giúp người vận hành theo dõi từng lượt qua chủ đề `pillbox/pb01/event`.
 
-| Mã | Điều kiện và phản hồi dự kiến |
+| Mã | Điều kiện và phản hồi |
 |---|---|
 | `MISSED / no_press` | Hết thời gian xác nhận, giữ nguyên vị trí khay |
-| `DISPENSE_FAIL` | Hết thời gian kiểm tra mà tải chưa đạt ngưỡng, dừng và không tự cấp phát lại |
-| `MISSED / not_picked` | Đĩa vẫn còn tải khi hết thời gian chờ lấy |
-| `UNCONFIRMED` | Lượt đã quay nhưng bị gián đoạn trước khi xác nhận |
-| `DENIED` | Lệnh trùng, quá hạn hoặc động cơ đang bận |
+| `OK / indexed_one` | Hoàn tất một vị trí và cân đã phát hiện mẫu |
+| `DISPENSE_FAIL` | Hết thời gian kiểm tra nhưng tải chưa đạt ngưỡng, khóa khay và không tự cấp phát lại |
+| `MISSED / not_picked` | Chưa xác nhận được đĩa trống sau 5 phút |
+| `DENIED` | Lệnh trùng, quá hạn, sai nút hoặc chưa đủ điều kiện |
+| `ERROR / NVS` | Không lưu được dữ liệu vào bộ nhớ |
 | `TAKEN` | Khối lượng trở về ngưỡng không tải trong thời gian chờ lấy |
-| `OK / indexed_one` | Hoàn tất chuỗi bước thủ công và lưu bộ đếm |
 
-Nếu mất điện giữa lúc quay hoặc khay bị kẹt, cần đối chiếu dấu vị trí với số ngăn còn lại trước khi tiếp tục.
+Nếu mất điện giữa lúc quay hoặc nghi ngờ trượt bước, cần kiểm tra vị trí, lấy hết vật mẫu, căn lại khay và nạp đủ bảy ngăn trước khi xác nhận nạp.
 
 ## 5. Dashboard Node-RED
 
 ### 5.1. Flow Node-RED
 
-Trong [flow của dự án](demo/flows.json), các nút chức năng xử lý lịch, bộ đếm khay và lịch sử tại Node-RED. Sơ đồ dưới đây tóm tắt đường đi của dữ liệu trong tệp này.
+[Flow Node-RED](demo/flows.json) gồm bảy nút nhận MQTT và một nút gửi lệnh. Dashboard cập nhật bộ đếm từ bản tin khay và cập nhật ngưỡng từ lịch đã được ESP32 xác nhận. Khi mất kết nối hoặc quá 15 giây không có trạng thái hợp lệ, giao diện khóa các lệnh điều khiển. Dữ liệu cân quá 4,5 giây không được dùng để cho phép cấp phát.
 
 ```mermaid
 flowchart TB
-    Init["Khởi tạo dữ liệu"] --> S["Cập nhật lịch"]
-    Init --> T["Cập nhật khay"]
-    Save["Lưu thay đổi"] --> S
-    Cmd["Nút điều khiển"] --> T
-    S --> Cards["Hồ sơ và giờ nhắc"]
-    T --> Tray["Bộ đếm và thông báo"]
-    S --> View["Tổng hợp lịch sử"]
-    E["Sự kiện mẫu"] --> Class["Phân loại lượt lấy"]
-    Class --> View
-    View --> History["Lịch sử theo người dùng"]
+    UI["Lịch và nút điều khiển"] --> C["Kiểm tra điều kiện"]
+    C --> TX["MQTT Out"]
+    TX --> ESP["ESP32"]
+    ESP --> RX["MQTT In"]
+    RX --> S["Đồng bộ trạng thái"]
+    S --> D["Khay, cân và lịch"]
+    S --> H["Lịch sử từng khay"]
+    S --> C
 ```
-
-Bản flow trong kho mã khởi tạo dữ liệu tại Node-RED và chưa có nút MQTT In/Out. Trên trang Cân, giá trị **15 g** là ngưỡng hiển thị cố định.
 
 ### 5.2. Giao diện giám sát
 
-FlowFuse Dashboard 2.0 gồm sáu trang. Các liên kết dưới đây dẫn tới ảnh minh họa giao diện với dữ liệu khởi tạo.
+Sáu ảnh dưới đây được chụp trực tiếp trên FlowFuse Dashboard 2.0. Nhãn **MQTT thử** cho biết dữ liệu do chương trình thử kết nối gửi tới. Các giá trị trên ảnh chỉ minh họa giao diện.
+
+[![Trang chủ tủ thuốc thông minh](images/home.png)](images/home.png)
 
 | Trang | Chức năng |
 |---|---|
-| [Trang chủ](images/home.png) | Tổng hợp hồ sơ, lịch nhắc và trạng thái kết nối |
-| [Khay thuốc](images/trays-demo.png) | Theo dõi bộ đếm và vị trí kế tiếp của từng khay |
-| [Cân](images/scale-demo.png) | Hiển thị ngưỡng khối lượng và trạng thái kết nối |
-| [Lịch và người dùng](images/schedule.png) | Cài tên, loại thuốc, giờ nhắc và trạng thái bật lịch |
-| [Điều khiển](images/controls.png) | Chọn khay, xác nhận nạp, vi chỉnh và tắt còi |
-| [Lịch sử lấy thuốc](images/history-demo.png) | Tổng hợp các lượt theo người dùng và thời điểm |
+| [Trang chủ](images/home.png) | Tổng hợp hồ sơ, giờ nhắc và kết nối thiết bị |
+| [Khay thuốc](images/trays-demo.png) | Theo dõi số ngăn còn lại, vị trí kế tiếp và khóa khay |
+| [Cân](images/scale-demo.png) | Xem tín hiệu, hai ngưỡng, lấy mốc đĩa trống và hiệu chuẩn |
+| [Lịch & Người dùng](images/schedule.png) | Cài tên, loại mẫu, giờ nhắc, ngưỡng từng khay và bật tắt lịch |
+| [Điều khiển](images/controls.png) | Cấp phát thủ công, xác nhận nạp, vi chỉnh và tắt còi |
+| [Lịch sử lấy thuốc](images/history-demo.png) | Xem bảy sự kiện lấy mẫu, bỏ lỡ hoặc cấp phát lỗi gần nhất của mỗi khay |
 
 ### 5.3. Chức năng điều khiển
 
 ![Các nhóm lệnh điều khiển hai khay](images/controls.png)
 
-Hai nút **Nhả thuốc 1** và **Nhả thuốc 2** gọi chức năng cấp phát thủ công của khay tương ứng. Lệnh xác nhận nạp đặt bộ đếm về 7 và ngăn kế tiếp về 1. Các nút vi chỉnh gửi giá trị ±20 nửa bước cho hàm xử lý. Trong flow hiện tại, phản hồi quan sát được là thay đổi trên giao diện.
+Sau khi căn khay và nạp đủ, chọn **Xác nhận nạp đủ 7 ngăn**. Khi ESP32 phản hồi, bộ đếm hiển thị 7/7 và ngăn kế tiếp là 1. Lệnh vi chỉnh không thay đổi bộ đếm. Khi khay hết mẫu, giao diện hiện 0/7, ẩn số ngăn kế tiếp và khóa nút nhả.
+
+Để đổi ngưỡng, mở **Lịch & Người dùng**, nhập khối lượng theo gam rồi chọn **Lưu thay đổi**. Sau khi tủ xác nhận, mở trang **Cân** để đối chiếu ngưỡng của từng khay.
 
 ## 6. Triển khai hệ thống
 
 ### 6.1. Môi trường phát triển
 
-Sơ đồ nguyên lý và PCB được thiết kế bằng KiCad. Môi trường lập trình ESP32 gồm Arduino IDE và ESP32 Arduino Core. Các thư viện AccelStepper, RTClib và HX711 lần lượt hỗ trợ điều khiển động cơ, đọc thời gian và xử lý tín hiệu cân.
+Sơ đồ và PCB được thiết kế bằng KiCad. [Mã nguồn ESP32](firmware/PB01/PB01.ino) dùng Arduino Core và PlatformIO. Máy tính chạy Node.js, Node-RED, FlowFuse Dashboard 2.0 và broker Aedes.
 
-Giao diện được xây dựng bằng Node-RED và FlowFuse Dashboard 2.0. Để mở giao diện trên máy tính, chạy [tệp khởi động PowerShell](Start-PB01-Demo.ps1) rồi truy cập [Dashboard nội bộ](http://127.0.0.1:1881/dashboard/page1).
+Từ thư mục gốc của dự án, chạy các lệnh sau. Thay `192.168.1.20` bằng IPv4 nội bộ của máy tính chạy Node-RED.
+
+```sh
+npm ci --ignore-scripts
+npm run setup -- 192.168.1.20
+npm start
+```
+
+Mở [Dashboard tại cổng 1882](http://127.0.0.1:1882/dashboard/page1) trên máy chạy Node-RED. Trên Windows có thể dùng [tệp PowerShell](Start-PB01-Demo.ps1) thay cho `npm start`. Xem [hướng dẫn cấu hình Wi-Fi, nạp ESP32 và hiệu chuẩn cân](firmware/README.md).
 
 ### 6.2. Quá trình lắp ráp
 
@@ -345,11 +350,13 @@ Mô hình in 3D gồm hai tầng xếp theo chiều dọc. Mỗi tầng có mộ
 
 [Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](videodemo.mp4)
 
+Video ghi lại cơ cấu cấp phát vật mẫu trên mô hình đã lắp ráp.
+
 ## 8. Kết luận và hướng phát triển
 
-Tủ thuốc thông minh đã nhắc đúng giờ, cấp phát từ khay tương ứng sau khi người dùng xác nhận và cho phép điều khiển thủ công từng khay. Load cell kết hợp với HX711 giúp nhận biết khi có vật mẫu trên đĩa và khi người dùng lấy mẫu ra. Dashboard hỗ trợ cài lịch riêng cho hai người và theo dõi lịch sử.
+Ở mô hình ban đầu, còi báo đúng giờ, khay nhả mẫu khi nhấn đúng nút và các lệnh thủ công hoạt động. Load cell phân biệt được ba tình huống gồm đĩa trống, có mẫu và mẫu đã được lấy. Chưa ghi lại số đo khối lượng để đánh giá sai số.
 
-Hướng phát triển tiếp theo là điều chỉnh máng dẫn để vật mẫu nằm gọn trên đĩa nhận, bổ sung khóa cấp phát khi khay trống và hiệu chuẩn cân bằng vật chuẩn. Về lâu dài, có thể bổ sung nguồn dự phòng và gửi thông báo cho người thân khi người dùng bỏ lỡ lượt.
+Mã ESP32 trong phiên bản này đã biên dịch thành công. Dashboard đã được kiểm tra qua MQTT/TLS bằng chương trình đóng vai thiết bị. Bước tiếp theo là nạp phiên bản này lên tủ, đối chiếu số ngăn với vị trí thực, hiệu chuẩn cân bằng vật chuẩn và đo sai số qua nhiều lượt. Có thể bổ sung cảm biến vị trí khay và nguồn dự phòng.
 
 ## 9. Tài liệu tham khảo
 

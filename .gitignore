@@ -1,0 +1,10 @@
+node_modules/
+.runtime/
+firmware/.pio/
+firmware/.vscode/
+firmware/PB01/Network.h
+firmware/PB01/WifiPrivate.h
+*.log
+demo/.config*
+demo/*_cred.json
+.env*
