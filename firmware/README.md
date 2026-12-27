@@ -35,11 +35,11 @@ Thay `COM5` bằng cổng của bo mạch. [platformio.ini](platformio.ini) khai
 
 ## 3. Chuẩn bị cân và khay
 
-1. Để trống đĩa nhận sau mỗi lần bật nguồn. Vào **Cân**, chờ tín hiệu ổn định và chọn **Lấy mốc đĩa trống**.
-2. Lần đầu hoặc sau khi thay đổi kết cấu, đặt vật chuẩn lên đĩa. Nhập khối lượng đã biết theo gam trong khoảng 1–1.000 g và trong giới hạn tải của cảm biến. Chờ ổn định rồi chọn **Hiệu chuẩn với vật chuẩn**. Lấy vật ra, kiểm tra số đọc trở về gần 0 g. Hệ số hiệu chuẩn được lưu trong NVS.
+1. Để trống đĩa nhận sau mỗi lần bật nguồn. Vào **Cân**, mở dòng **Khối lượng hiện tại** trong phần **Hiệu chuẩn**, chờ tín hiệu ổn định và chọn **Lấy mốc đĩa trống**.
+2. Lần đầu hoặc sau khi thay đổi kết cấu, đặt vật chuẩn lên đĩa. Nhập khối lượng đã biết theo gam trong khoảng 1–1.000 g và trong giới hạn tải của cảm biến. Chờ ổn định rồi chọn **Hiệu chuẩn**. Lấy vật ra, kiểm tra số đọc trở về gần 0 g. Hệ số hiệu chuẩn được lưu trong NVS.
 3. Khi bộ đếm bằng 0 và khay trống, dùng **Vi chỉnh −20** hoặc **Vi chỉnh +20** để căn ngăn rơi tại cửa ra. Kiểm tra chiều quay, vị trí thực và độ lệch sau mỗi lần chỉnh. Tủ chưa có cảm biến vị trí gốc.
-4. Nạp đủ bảy vật mẫu rồi chọn **Xác nhận nạp đủ 7 ngăn** cho đúng khay. Thao tác này đặt lại bộ đếm và mở khóa khay, không quay động cơ.
-5. Trong **Lịch & Người dùng**, điền tên, giờ, ngưỡng của cả hai khay và chọn **Lưu thay đổi**. Có thể tắt nhắc cho khay chưa dùng. Đối chiếu hai ngưỡng ở trang **Cân** sau khi ESP32 xác nhận.
+4. Nạp đủ bảy vật mẫu rồi chọn **Xác nhận nạp đủ 7 ô** cho đúng khay. Thao tác này đặt lại bộ đếm và mở khóa khay, không quay động cơ.
+5. Trong **Lịch & Người dùng**, điền tên, giờ, ngưỡng của cả hai khay và chọn **Lưu thay đổi**. Có thể tắt nhắc cho khay chưa dùng. Chọn lần lượt **Khay 1** và **Khay 2** ở trang **Cân** để đối chiếu ngưỡng sau khi ESP32 xác nhận.
 6. Chọn **Nhả thuốc 1** hoặc **Nhả thuốc 2** để thử với vật mẫu. Theo lịch, còi kêu một hoặc hai tiếng theo khay. Nhấn SW1 hoặc SW2 tương ứng rồi lấy mẫu khỏi đĩa khi cân đã nhận biết mẫu.
 
 ## 4. Khi có bất thường
