@@ -259,15 +259,15 @@ flowchart TB
 
 ### 5.2. Giao diện giám sát
 
-Sáu ảnh dưới đây được chụp trực tiếp trên FlowFuse Dashboard 2.0. Nhãn **MQTT thử** cho biết dữ liệu do chương trình thử kết nối gửi tới. Các giá trị trên ảnh chỉ minh họa giao diện.
+Dashboard dùng bố cục cũ với đồng hồ trên trang Home, bảy ô tròn trên mỗi khay và đồng hồ bán nguyệt ở trang Cân. Sáu ảnh dưới đây được chụp trên FlowFuse Dashboard 2.0 với dữ liệu minh họa do chương trình thử MQTT gửi đến.
 
 [![Trang chủ tủ thuốc thông minh](images/home.png)](images/home.png)
 
 | Trang | Chức năng |
 |---|---|
-| [Trang chủ](images/home.png) | Tổng hợp hồ sơ, giờ nhắc và kết nối thiết bị |
+| [Home](images/home.png) | Xem đồng hồ, thông tin đề tài, lịch nhắc, trạng thái thiết bị và MQTT |
 | [Khay thuốc](images/trays-demo.png) | Theo dõi số ngăn còn lại, vị trí kế tiếp và khóa khay |
-| [Cân](images/scale-demo.png) | Xem tín hiệu, hai ngưỡng, lấy mốc đĩa trống và hiệu chuẩn |
+| [Cân](images/scale-demo.png) | Chọn khay để xem ngưỡng, kiểm tra kết nối và mở phần hiệu chuẩn |
 | [Lịch & Người dùng](images/schedule.png) | Cài tên, loại mẫu, giờ nhắc, ngưỡng từng khay và bật tắt lịch |
 | [Điều khiển](images/controls.png) | Cấp phát thủ công, xác nhận nạp, vi chỉnh và tắt còi |
 | [Lịch sử lấy thuốc](images/history-demo.png) | Xem bảy sự kiện lấy mẫu, bỏ lỡ hoặc cấp phát lỗi gần nhất của mỗi khay |
@@ -276,9 +276,9 @@ Sáu ảnh dưới đây được chụp trực tiếp trên FlowFuse Dashboard 
 
 ![Các nhóm lệnh điều khiển hai khay](images/controls.png)
 
-Sau khi căn khay và nạp đủ, chọn **Xác nhận nạp đủ 7 ngăn**. Khi ESP32 phản hồi, bộ đếm hiển thị 7/7 và ngăn kế tiếp là 1. Lệnh vi chỉnh không thay đổi bộ đếm. Khi khay hết mẫu, giao diện hiện 0/7, ẩn số ngăn kế tiếp và khóa nút nhả.
+Trên [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5), sau khi căn khay và nạp đủ, chọn **Xác nhận nạp đủ 7 ô**. Khi ESP32 phản hồi, bộ đếm hiển thị 7/7 và ngăn kế tiếp là 1. Lệnh vi chỉnh không thay đổi bộ đếm. Khi khay hết mẫu, giao diện hiện 0/7, ẩn số ngăn kế tiếp và khóa nút nhả.
 
-Để đổi ngưỡng, mở **Lịch & Người dùng**, nhập khối lượng theo gam rồi chọn **Lưu thay đổi**. Sau khi tủ xác nhận, mở trang **Cân** để đối chiếu ngưỡng của từng khay.
+Để đổi ngưỡng, mở **Lịch & Người dùng**, nhập khối lượng theo gam rồi chọn **Lưu thay đổi**. Sau khi tủ xác nhận, mở trang **Cân** và chọn **Khay 1** hoặc **Khay 2** bên dưới đồng hồ để xem ngưỡng tương ứng. Ô **Trạng thái cân** chỉ hiển thị tình trạng kết nối.
 
 ## 6. Triển khai hệ thống
 
