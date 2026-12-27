@@ -246,46 +246,59 @@ Nếu mất điện giữa lúc quay hoặc nghi ngờ trượt bước, cần k
 
 ## 5. Dashboard Node-RED
 
-[Mở ngay trang Điều khiển](https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/) và chọn **Nhả thuốc 1** rồi **Lấy mẫu khỏi đĩa**. Mở **Lịch sử lấy thuốc** để xem kết quả. Dữ liệu minh họa chỉ tồn tại trong tab và được đặt lại khi tải lại trang. Có thể mở [index.html](index.html) sau khi tải dự án về để trải nghiệm ngoại tuyến.
-
 ### 5.1. Flow Node-RED
 
-[Flow Node-RED](demo/flows.json) gồm bảy nút nhận MQTT và một nút gửi lệnh. Dashboard cập nhật bộ đếm từ bản tin khay và cập nhật ngưỡng từ lịch đã được ESP32 xác nhận. Khi mất kết nối hoặc quá 15 giây không có trạng thái hợp lệ, giao diện khóa các lệnh điều khiển. Dữ liệu cân quá 4,5 giây không được dùng để cho phép cấp phát.
+[**Tải dashboard.json**](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/dashboard.json) · [Xem mã nguồn](dashboard.json)
 
-```mermaid
-flowchart TB
-    UI["Lịch và nút điều khiển"] --> C["Kiểm tra điều kiện"]
-    C --> TX["MQTT Out"]
-    TX --> ESP["ESP32"]
-    ESP --> RX["MQTT In"]
-    RX --> S["Đồng bộ trạng thái"]
-    S --> D["Khay, cân và lịch"]
-    S --> H["Lịch sử từng khay"]
-    S --> C
-```
+Dashboard gồm sáu trang trên FlowFuse Dashboard 2.0. Node-RED nhận trạng thái tủ, số liều còn lại và tín hiệu cân qua MQTT. Khi người dùng lưu lịch, Dashboard gửi cấu hình và hiển thị lịch thiết bị phản hồi.
 
-### 5.2. Giao diện giám sát
+Để mở giao diện trong ảnh, cài `@flowfuse/node-red-dashboard`, nhập [dashboard.json](dashboard.json) vào một phiên Node-RED riêng và chọn **Deploy**. Flow dùng HiveMQ tại `localhost:1883`. Nếu Node-RED chạy ở cổng mặc định, mở [trang Home](http://localhost:1880/dashboard/page1).
 
-Dashboard dùng bố cục cũ với đồng hồ trên trang Home, bảy ô tròn trên mỗi khay và đồng hồ bán nguyệt ở trang Cân. Sáu ảnh dưới đây được chụp trên FlowFuse Dashboard 2.0 với dữ liệu minh họa do chương trình thử MQTT gửi đến.
+### 5.2. Giao diện giám sát và điều khiển
 
-[![Trang chủ tủ thuốc thông minh](images/home.png)](images/home.png)
+Các ảnh dưới đây được chụp trực tiếp từ Dashboard với dữ liệu MQTT minh họa. Nhấn vào ảnh để xem kích thước đầy đủ.
 
-| Trang | Chức năng |
-|---|---|
-| [Home](images/home.png) | Xem đồng hồ, thông tin đề tài, lịch nhắc, trạng thái thiết bị và MQTT |
-| [Khay thuốc](images/trays-demo.png) | Theo dõi số ngăn còn lại, vị trí kế tiếp và khóa khay |
-| [Cân](images/scale-demo.png) | Chọn khay để xem ngưỡng, kiểm tra kết nối và mở phần hiệu chuẩn |
-| [Lịch & Người dùng](images/schedule.png) | Cài tên, loại mẫu, giờ nhắc, ngưỡng từng khay và bật tắt lịch |
-| [Điều khiển](images/controls.png) | Cấp phát thủ công, xác nhận nạp, vi chỉnh và tắt còi |
-| [Lịch sử lấy thuốc](images/history-demo.png) | Xem bảy sự kiện lấy mẫu, bỏ lỡ hoặc cấp phát lỗi gần nhất của mỗi khay |
+#### 1. Home
 
-### 5.3. Chức năng điều khiển
+[![Home](images/dashboard-1.png)](images/dashboard-1.png)
 
-![Các nhóm lệnh điều khiển hai khay](images/controls.png)
+*Hình 5.1. Trang chủ tổng hợp giờ hiện tại, kết nối MQTT, trạng thái thiết bị và lịch nhắc của hai người.*
 
-Trên [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5), sau khi căn khay và nạp đủ, chọn **Xác nhận nạp đủ 7 ô**. Khi ESP32 phản hồi, bộ đếm hiển thị 7/7 và ngăn kế tiếp là 1. Lệnh vi chỉnh không thay đổi bộ đếm. Khi khay hết mẫu, giao diện hiện 0/7, ẩn số ngăn kế tiếp và khóa nút nhả.
+#### 2. Khay thuốc
 
-Để đổi ngưỡng, mở **Lịch & Người dùng**, nhập khối lượng theo gam rồi chọn **Lưu thay đổi**. Sau khi tủ xác nhận, mở trang **Cân** và chọn **Khay 1** hoặc **Khay 2** bên dưới đồng hồ để xem ngưỡng tương ứng. Ô **Trạng thái cân** chỉ hiển thị tình trạng kết nối.
+[![Khay thuốc](images/dashboard-2.png)](images/dashboard-2.png)
+
+*Hình 5.2. Mỗi khay có bảy ô và hiển thị cảnh báo khi chỉ còn từ hai liều trở xuống.*
+
+#### 3. Cân
+
+[![Cân](images/dashboard-3.png)](images/dashboard-3.png)
+
+*Hình 5.3. Một cân dùng chung cho hai khay hiển thị khối lượng hiện tại, độ ổn định và biến thiên theo thời gian.*
+
+#### 4. Lịch & Người dùng
+
+[![Lịch & Người dùng](images/dashboard-4.png)](images/dashboard-4.png)
+
+*Hình 5.4. Người dùng cài tên, loại thuốc, ngưỡng khối lượng và giờ nhắc riêng cho từng khay.*
+
+#### 5. Điều khiển
+
+[![Điều khiển](images/dashboard-5.png)](images/dashboard-5.png)
+
+*Hình 5.5. Các nút cho phép nhả thuốc thủ công, đặt lại số liều sau khi nạp, vi chỉnh khay và tắt còi.*
+
+#### 6. Lịch sử uống thuốc
+
+[![Lịch sử uống thuốc](images/dashboard-6.png)](images/dashboard-6.png)
+
+*Hình 5.6. Lịch sử từng người phân loại các lượt lấy thuốc theo giờ hẹn và đánh dấu những lượt bị bỏ lỡ.*
+
+### 5.3. Kết nối với tủ thuốc
+
+Bộ khởi động Windows ở mục 6 sử dụng [flow dành cho ESP32](demo/flows.json) với MQTT/TLS trên cổng 8883. Bản này kiểm tra trạng thái thiết bị trước khi gửi lệnh và có giao diện khác với sáu ảnh trên. Khi sử dụng tủ thật, mở [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5) sau khi khởi động.
+
+[Bản demo trực tuyến](https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/) chạy độc lập trong trình duyệt. Các thao tác chỉ có hiệu lực trong phiên demo.
 
 ## 6. Triển khai hệ thống
 
