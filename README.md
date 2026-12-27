@@ -6,6 +6,11 @@
   <strong>Giảng viên hướng dẫn</strong> · Nguyễn Anh Tuấn
 </p>
 
+<p align="center">
+  <a href="https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/"><strong>▶ MỞ DASHBOARD TRỰC TUYẾN</strong></a><br>
+  <sub>Bản demo tương tác · Không cần đăng nhập hay cài đặt · Không điều khiển tủ thật</sub>
+</p>
+
 ## 1. Giới thiệu
 
 ### 1.1. Lý do lựa chọn đề tài
@@ -241,6 +246,8 @@ Nếu mất điện giữa lúc quay hoặc nghi ngờ trượt bước, cần k
 
 ## 5. Dashboard Node-RED
 
+[Mở ngay trang Điều khiển](https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/) và chọn **Nhả thuốc 1** rồi **Lấy mẫu khỏi đĩa**. Mở **Lịch sử lấy thuốc** để xem kết quả. Dữ liệu minh họa chỉ tồn tại trong tab và được đặt lại khi tải lại trang. Có thể mở [index.html](index.html) sau khi tải dự án về để trải nghiệm ngoại tuyến.
+
 ### 5.1. Flow Node-RED
 
 [Flow Node-RED](demo/flows.json) gồm bảy nút nhận MQTT và một nút gửi lệnh. Dashboard cập nhật bộ đếm từ bản tin khay và cập nhật ngưỡng từ lịch đã được ESP32 xác nhận. Khi mất kết nối hoặc quá 15 giây không có trạng thái hợp lệ, giao diện khóa các lệnh điều khiển. Dữ liệu cân quá 4,5 giây không được dùng để cho phép cấp phát.
@@ -286,7 +293,9 @@ Trên [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5), sau khi c�
 
 Sơ đồ và PCB được thiết kế bằng KiCad. [Mã nguồn ESP32](firmware/PB01/PB01.ino) dùng Arduino Core và PlatformIO. Máy tính chạy Node.js, Node-RED, FlowFuse Dashboard 2.0 và broker Aedes.
 
-Từ thư mục gốc của dự án, chạy các lệnh sau. Thay `192.168.1.20` bằng IPv4 nội bộ của máy tính chạy Node-RED.
+**Mở tủ thật trên Windows.** Sau khi cài Node.js và [cấu hình kết nối ESP32](firmware/README.md), nhấp đúp [Mo-Dashboard.cmd](Mo-Dashboard.cmd) trong thư mục đã giải nén. Tệp này cài thư viện nếu cần, khởi động MQTT và Node-RED rồi mở trình duyệt tại trang Điều khiển. Giữ cửa sổ lệnh mở khi sử dụng.
+
+Để cấu hình lần đầu hoặc chạy thủ công, từ thư mục gốc của dự án, chạy các lệnh sau. Thay `192.168.1.20` bằng IPv4 nội bộ của máy tính chạy Node-RED.
 
 ```sh
 npm ci --ignore-scripts
