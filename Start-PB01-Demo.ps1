@@ -10,5 +10,5 @@ if (!(Test-Path 'node_modules/node-red/red.js')) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 Write-Host "Dashboard: $url"
-node.exe demo/start.js
+node.exe node-red/start.js
 exit $LASTEXITCODE

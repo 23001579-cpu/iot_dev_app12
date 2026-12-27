@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "engines": {"node": ">=20"},
   "scripts": {
-    "setup": "node demo/setup.js",
-    "start": "node demo/start.js",
+    "setup": "node node-red/setup.js",
+    "start": "node node-red/start.js",
     "test": "node --test tests/dashboard.test.js"
   },
   "dependencies": {

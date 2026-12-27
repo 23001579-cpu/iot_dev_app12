@@ -80,7 +80,7 @@ flowchart TB
 
 ### 2.3. Giao thức MQTT
 
-[Flow Node-RED](demo/flows.json) và [chương trình ESP32](firmware/PB01/PB01Core.h) trao đổi bản tin JSON qua MQTT/TLS. Mọi chủ đề dùng chung tiền tố `pillbox/pb01/`.
+[Flow Node-RED](node-red/flows.json) và [chương trình ESP32](firmware/PB01/PB01Core.h) trao đổi bản tin JSON qua MQTT/TLS. Mọi chủ đề dùng chung tiền tố `pillbox/pb01/`.
 
 | Phần sau tiền tố | Chiều dữ liệu | Nội dung |
 |---|---|---|
@@ -159,8 +159,8 @@ Các tệp STL được chia theo tầng và theo bộ phận.
 
 | Tầng | Bánh chia thuốc | Thân tủ |
 |:---:|:---:|:---:|
-| 1 | [Bánh chia tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%201.stl) | [Thân tủ tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%201.stl) |
-| 2 | [Bánh chia tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/bánh%20chia%20thuốc%20tầng%202.stl) | [Thân tủ tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/fingure%203d/thân%20tủ%20thuốc%20tầng%202.stl) |
+| 1 | [Bánh chia tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/bánh%20chia%20thuốc%20tầng%201.stl) | [Thân tủ tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/thân%20tủ%20thuốc%20tầng%201.stl) |
+| 2 | [Bánh chia tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/bánh%20chia%20thuốc%20tầng%202.stl) | [Thân tủ tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/thân%20tủ%20thuốc%20tầng%202.stl) |
 
 ## 4. Nguyên lý hoạt động
 
@@ -248,15 +248,15 @@ Nếu mất điện giữa lúc quay hoặc nghi ngờ trượt bước, cần k
 
 ### 5.1. Flow Node-RED
 
-[**Tải dashboard.json**](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/dashboard.json) · [Xem mã nguồn](dashboard.json)
+[Flow Node-RED dùng với ESP32](node-red/flows.json) · [Tải JSON](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/node-red/flows.json)
 
-Dashboard gồm sáu trang trên FlowFuse Dashboard 2.0. Node-RED nhận trạng thái tủ, số liều còn lại và tín hiệu cân qua MQTT. Khi người dùng lưu lịch, Dashboard gửi cấu hình và hiển thị lịch thiết bị phản hồi.
+Dashboard gồm sáu trang trên FlowFuse Dashboard 2.0. Node-RED nhận trạng thái tủ, số ngăn còn lại và tín hiệu cân qua MQTT/TLS. Khi lưu lịch, giao diện cập nhật theo cấu hình được ESP32 xác nhận.
 
-Để mở giao diện trong ảnh, cài `@flowfuse/node-red-dashboard`, nhập [dashboard.json](dashboard.json) vào một phiên Node-RED riêng và chọn **Deploy**. Flow dùng HiveMQ tại `localhost:1883`. Nếu Node-RED chạy ở cổng mặc định, mở [trang Home](http://localhost:1880/dashboard/page1).
+Khởi động theo mục 6 để mở [Dashboard tại cổng 1882](http://127.0.0.1:1882/dashboard/page1). Broker Aedes dùng MQTT/TLS trên cổng 8883. Tệp [dashboard.json](dashboard.json) là bản sao flow để tham khảo hoặc nhập trong Node-RED; cần cấu hình chứng chỉ, tài khoản MQTT và context `disk` tương ứng.
 
 ### 5.2. Giao diện giám sát và điều khiển
 
-Các ảnh dưới đây được chụp trực tiếp từ Dashboard với dữ liệu MQTT minh họa. Nhấn vào ảnh để xem kích thước đầy đủ.
+Các ảnh dưới đây được chụp trực tiếp từ flow MQTT/TLS dùng với ESP32; dữ liệu minh họa do chương trình kiểm thử gửi qua broker nội bộ, chưa phải số liệu đo trên tủ thật. Nhấn vào ảnh để xem kích thước đầy đủ.
 
 #### 1. Home
 
@@ -274,7 +274,7 @@ Các ảnh dưới đây được chụp trực tiếp từ Dashboard với dữ
 
 [![Cân](images/dashboard-3.png)](images/dashboard-3.png)
 
-*Hình 5.3. Một cân dùng chung cho hai khay hiển thị khối lượng hiện tại, độ ổn định và biến thiên theo thời gian.*
+*Hình 5.3. Một cân dùng chung cho hai khay; trang Cân hiển thị ngưỡng theo khay và tình trạng kết nối, có chức năng hiệu chuẩn.*
 
 #### 4. Lịch & Người dùng
 
@@ -288,15 +288,15 @@ Các ảnh dưới đây được chụp trực tiếp từ Dashboard với dữ
 
 *Hình 5.5. Các nút cho phép nhả thuốc thủ công, đặt lại số liều sau khi nạp, vi chỉnh khay và tắt còi.*
 
-#### 6. Lịch sử uống thuốc
+#### 6. Lịch sử lấy thuốc
 
-[![Lịch sử uống thuốc](images/dashboard-6.png)](images/dashboard-6.png)
+[![Lịch sử lấy thuốc](images/dashboard-6.png)](images/dashboard-6.png)
 
-*Hình 5.6. Lịch sử từng người phân loại các lượt lấy thuốc theo giờ hẹn và đánh dấu những lượt bị bỏ lỡ.*
+*Hình 5.6. Lịch sử từng người thống kê đã lấy thuốc, lỗi cấp phát và bỏ lỡ lượt lấy thuốc. Phiên bản hiện tại chưa phân loại riêng lượt lấy thuốc muộn.*
 
 ### 5.3. Kết nối với tủ thuốc
 
-Bộ khởi động Windows ở mục 6 sử dụng [flow dành cho ESP32](demo/flows.json) với MQTT/TLS trên cổng 8883. Bản này kiểm tra trạng thái thiết bị trước khi gửi lệnh và có giao diện khác với sáu ảnh trên. Khi sử dụng tủ thật, mở [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5) sau khi khởi động.
+Bộ khởi động Windows ở mục 6 sử dụng [flow dành cho ESP32](node-red/flows.json) với MQTT/TLS trên cổng 8883. Bản này kiểm tra trạng thái thiết bị trước khi gửi lệnh và sử dụng đúng giao diện trong sáu ảnh trên. Khi sử dụng tủ thật, mở [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5) sau khi khởi động.
 
 [Bản demo trực tuyến](https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/) chạy độc lập trong trình duyệt. Các thao tác chỉ có hiệu lực trong phiên demo.
 
@@ -370,7 +370,7 @@ Mô hình in 3D gồm hai tầng xếp theo chiều dọc. Mỗi tầng có mộ
 
 ### 7.3. Video demo
 
-[Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](videodemo.mp4)
+[Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](video-demo.mp4)
 
 Video ghi lại cơ cấu cấp phát vật mẫu trên mô hình đã lắp ráp.
 

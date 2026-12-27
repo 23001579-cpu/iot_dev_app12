@@ -5,6 +5,6 @@ firmware/.vscode/
 firmware/PB01/Network.h
 firmware/PB01/WifiPrivate.h
 *.log
-demo/.config*
-demo/*_cred.json
+node-red/.config*
+node-red/*_cred.json
 .env*

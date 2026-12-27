@@ -1,7 +1,7 @@
 // Thử logic trong bộ nhớ. Không gửi lệnh ra mạng hoặc tới động cơ.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const nodes = require('../demo/flows.json');
+const nodes = require('../node-red/flows.json');
 const code = new Function('msg', 'context', nodes.find(n => n.id === 'model').func);
 const prefix = 'pillbox/pb01/';
 const slots = [1,2].map(person=>({person,enabled:true,name:'Người '+person,drug:'Mẫu',time:'07:30',min_g:5}));
