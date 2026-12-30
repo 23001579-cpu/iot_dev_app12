@@ -6,10 +6,9 @@
   <strong>Giảng viên hướng dẫn</strong> · Nguyễn Anh Tuấn
 </p>
 
-**PB01 V2 · Aedes nội bộ** · [Hướng dẫn kết nối ESP32](firmware/README.md) · [Mở Dashboard điều khiển trên máy chạy Node-RED](http://127.0.0.1:1882/dashboard/page5)
+**Dashboard V7 cho ESP32** · [Tải JSON gốc](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/node-red/Dashboard.json) · [Mở trên Windows](Mo-Dashboard-V7.cmd) · [Trang điều khiển](http://127.0.0.1:1882/dashboard/page5)
 
-Chạy `Mo-Dashboard.cmd` trên Windows và chọn IPv4 của máy tính cùng mạng với ESP32. Lần đầu cần điền Wi-Fi và nạp firmware theo hướng dẫn. Khi cửa sổ máy chủ báo cả `pb01-device` và `pb01-dashboard` đã kết nối, kiểm tra trạng thái ESP32 trên Dashboard.
-
+V7 dùng flow thật từ `PB01-v7-GitHub.zip`. Xem mục 5.1 để kết nối với broker đang chạy. Tệp khởi động V7 chỉ chạy Node-RED. Firmware và máy chủ Aedes V2 trong kho vẫn được giữ riêng.
 
 ## 1. Giới thiệu
 
@@ -78,7 +77,7 @@ flowchart TB
     NTP["Máy chủ thời gian NTP"] -.->|Đồng bộ giờ khi có mạng| ESP
 ```
 
-### 2.3. Giao thức MQTT
+### 2.3. Giao thức MQTT của bộ V2
 
 [Flow Node-RED](node-red/flows.json) và [chương trình ESP32](firmware/PB01/PB01Core.h) trao đổi bản tin JSON qua MQTT/TLS. Mọi chủ đề dùng chung tiền tố `pillbox/pb01/`.
 
@@ -162,7 +161,7 @@ Các tệp STL được chia theo tầng và theo bộ phận.
 | 1 | [Bánh chia tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/bánh%20chia%20thuốc%20tầng%201.stl) | [Thân tủ tầng 1](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/thân%20tủ%20thuốc%20tầng%201.stl) |
 | 2 | [Bánh chia tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/bánh%20chia%20thuốc%20tầng%202.stl) | [Thân tủ tầng 2](https://github.com/23001579-cpu/iot_dev_app12/blob/main/mechanical/thân%20tủ%20thuốc%20tầng%202.stl) |
 
-## 4. Nguyên lý hoạt động
+## 4. Nguyên lý hoạt động của firmware V2
 
 ### 4.1. Nguyên lý hoạt động tổng thể
 
@@ -249,15 +248,20 @@ Nếu mất điện giữa lúc quay hoặc nghi ngờ trượt bước, cần k
 
 ## 5. Dashboard Node-RED
 
-### 5.1. Flow Node-RED
+### 5.1. Dashboard V7
 
-[Flow Node-RED dùng với ESP32](node-red/flows.json) · [Tải JSON](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/node-red/flows.json)
+[Flow V7](node-red/Dashboard.json) và [dashboard.json](dashboard.json) có cùng nội dung. Chọn một trong hai cách sau.
 
-Dashboard gồm sáu trang trên FlowFuse Dashboard 2.0. Node-RED nhận trạng thái tủ, số ngăn còn lại và tín hiệu cân qua MQTT/TLS. Khi lưu lịch, giao diện cập nhật theo cấu hình được ESP32 xác nhận.
+- **Đã có Node-RED** — Cài `@flowfuse/node-red-dashboard` nếu cần. Sao lưu flow đang dùng và tránh chạy hai flow điều khiển cùng một tủ. Chọn **Import → select a file**, chọn một tệp JSON V7 rồi kiểm tra cấu hình trước khi Deploy.
+- **Mở riêng trên Windows** — Giải nén toàn bộ kho, cài Node.js 22 và chạy [Mo-Dashboard-V7.cmd](Mo-Dashboard-V7.cmd) khi cổng 1882 còn trống. Mở [trình chỉnh sửa Node-RED](http://127.0.0.1:1882/). Lần đầu chương trình sao chép flow vào `.runtime/v7`. Những lần sau dùng lại cấu hình đã lưu tại đó. Không nhập thêm lần nữa.
 
-Khởi động theo mục 6 để mở [Dashboard tại cổng 1882](http://127.0.0.1:1882/dashboard/page1). Broker Aedes dùng MQTT/TLS trên cổng 8883. Tệp [dashboard.json](dashboard.json) là bản sao flow để tham khảo hoặc nhập trong Node-RED; cần cấu hình chứng chỉ, tài khoản MQTT và context `disk` tương ứng.
+Trong **PB01 Local TLS**, kiểm tra địa chỉ MQTT, tài khoản Dashboard và CA theo broker bạn đang dùng. Flow gốc đặt `127.0.0.1:8883` và xác minh tên `pb01.local`. Nếu broker chạy trên thiết bị khác, dùng địa chỉ của thiết bị đó và tên trên chứng chỉ. Không đưa mật khẩu hoặc tệp trong `.runtime` lên GitHub.
 
-### 5.2. Giao diện giám sát và điều khiển
+V7 đăng ký `pillbox/pb01/#`, lưu hồ sơ qua `config/persons` và lịch qua `schedule/set`. Các lệnh `cmd/+` không giữ lại trên broker. Máy chủ V2 trong kho có quy tắc tài khoản và quyền truy cập khác. Không dùng cấu hình V2 thay cho cấu hình V7.
+
+Kiểm tra đường dẫn lưu lịch sử trong `fn_load`, `fn_persist` và `fn_clear_file` vì bản gốc dùng thư mục cố định trên ổ D. Chọn **Deploy**, mở [Home](http://127.0.0.1:1882/dashboard/page1) và kiểm tra riêng trạng thái MQTT và ESP32. Nếu dùng Node-RED có sẵn, thay 1882 bằng cổng của phiên đó.
+
+### 5.2. Ảnh tham khảo của Dashboard V2
 
 Các ảnh dưới đây được chụp trực tiếp từ flow MQTT/TLS dùng với ESP32; dữ liệu minh họa do chương trình kiểm thử gửi qua broker nội bộ, chưa phải số liệu đo trên tủ thật. Nhấn vào ảnh để xem kích thước đầy đủ.
 
@@ -297,13 +301,13 @@ Các ảnh dưới đây được chụp trực tiếp từ flow MQTT/TLS dùng 
 
 *Hình 5.6. Lịch sử từng người thống kê đã lấy thuốc, chưa xác nhận và bỏ lỡ lượt lấy thuốc. Phiên bản hiện tại chưa phân loại riêng lượt lấy thuốc muộn.*
 
-### 5.3. Kết nối với tủ thuốc
+### 5.3. Kết nối bằng bộ V2
 
 Bộ khởi động Windows ở mục 6 sử dụng [flow dành cho ESP32](node-red/flows.json) với MQTT/TLS trên cổng 8883. Bản này kiểm tra trạng thái thiết bị trước khi gửi lệnh và sử dụng đúng giao diện trong sáu ảnh trên. Khi sử dụng tủ thật, mở [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5) sau khi khởi động.
 
 ## 6. Triển khai hệ thống
 
-### 6.1. Môi trường phát triển
+### 6.1. Môi trường phát triển của bộ V2
 
 Sơ đồ và PCB được thiết kế bằng KiCad. [Mã nguồn ESP32](firmware/PB01/PB01.ino) dùng Arduino Core và PlatformIO. Máy tính chạy Node.js, Node-RED, FlowFuse Dashboard 2.0 và broker Aedes.
 
