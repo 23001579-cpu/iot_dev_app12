@@ -99,12 +99,18 @@ void event(const char* type, int i, const char* reason, int64_t stamp = 0) {
 // Callback MQTT chỉ xếp hàng. Vòng lặp chính thực hiện lệnh và điều khiển động cơ.
 void onMqtt(void*, esp_event_base_t, int32_t id, void* ptr) {
   auto e = (esp_mqtt_event_handle_t)ptr;
+  if (id == MQTT_EVENT_ERROR && e->error_handle) {
+    Serial.printf("[MQTT] error=%d TLS=0x%x verify=0x%x\n", int(e->error_handle->error_type),
+                  unsigned(e->error_handle->esp_tls_last_esp_err), unsigned(e->error_handle->esp_tls_cert_verify_flags));
+  }
   if (id == MQTT_EVENT_DISCONNECTED) {
+    Serial.println("[MQTT] Disconnected");
     online = false;
   }
   if (id == MQTT_EVENT_CONNECTED) {
     esp_mqtt_client_subscribe(e->client, "pillbox/pb01/cmd/+", 1);
     esp_mqtt_client_subscribe(e->client, "pillbox/pb01/schedule/set", 1);
+    Serial.println("[MQTT] Connected to local Aedes");
     online = true;
     dirty = true;
   }
@@ -232,7 +238,7 @@ void report() {
   JsonDocument d;
   d["online"] = true;
   d["ts"] = (int64_t)time(nullptr);
-  d["fw"] = "PB01-1.0";
+  d["fw"] = "PB01-2.0-LAN";
   d["rssi"] = WiFi.RSSI();
   publish("status", d, true);
   d.clear();
@@ -293,10 +299,11 @@ void schedule() {
     }
   }
 }
+bool trackPickup = false;
 void dispense(int i, int64_t stamp) {
   auto& t = trays[i];
-  if (!haveStorage || t.locked || !t.left || !emptyPlate() || !validPlan(plan)) {
-    event("DENIED", i, "check_tray_scale_schedule", stamp);
+  if (!haveStorage || t.locked || !t.left) {
+    event("DENIED", i, "check_tray", stamp);
     return;
   }
   // Nếu mất nguồn trong lúc quay, khay phải được kiểm tra trước khi dùng lại.
@@ -305,6 +312,9 @@ void dispense(int i, int64_t stamp) {
     event("ERROR", i, "NVS", stamp);
     return;
   }
+  const bool overlap = mode == CHECK || mode == PICK;
+  if (overlap) event("UNVERIFIED", selected, "next_cycle", jobStamp);
+  trackPickup = !overlap && emptyPlate() && validPlan(plan);
   selected = i;
   jobStamp = stamp;
   due[i] = false;
@@ -343,7 +353,8 @@ void receive(const Packet& pkt) {
     event("OK", i, "silence", stamp);
     return;
   }
-  if (mode != IDLE || due[0] || due[1] || pkt.busy) {
+  const bool nextCycle = path == "cmd/dispense" && (mode == CHECK || mode == PICK);
+  if ((mode != IDLE && !nextCycle) || due[0] || due[1] || pkt.busy) {
     event("DENIED", i, "busy", stamp);
     return;
   }
@@ -382,13 +393,13 @@ void receive(const Packet& pkt) {
     }
     factor = gain;
     clearWindow();
-  } else if (path == "cmd/tray_reset" && emptyPlate() && d["left"].as<int>() == 7) {
+  } else if (path == "cmd/tray_reset" && d["left"].as<int>() == 7) {
     trays[i] = {7, 1, false};
     if (!save(i)) {
       event("ERROR", i, "NVS", stamp);
       return;
     }
-  } else if (path == "cmd/jog" && emptyPlate() && !trays[i].left && (steps == 20 || steps == -20)) {
+  } else if (path == "cmd/jog" && !trays[i].left && (steps == 20 || steps == -20)) {
     selected = i;
     jobStamp = stamp;
     motors[i].enableOutputs();
@@ -438,7 +449,8 @@ void machine() {
           enter(IDLE);
           break;
         }
-        // Một lần quay chỉ trừ một ngăn. Giữ khóa cho tới khi cân phát hiện mẫu.
+        // Một lần quay chỉ trừ một ngăn. Cân chỉ theo dõi lượt lấy.
+        t.locked = false;
         --t.left;
         if (t.left) {
           ++t.next;
@@ -454,26 +466,31 @@ void machine() {
     case SETTLE:
       if (age >= 600) {
         clearWindow();
-        enter(CHECK);
+        if (trackPickup) {
+          event("OK", selected, "indexed_one", jobStamp);
+          enter(CHECK);
+        } else {
+          event("UNVERIFIED", selected, "no_baseline", jobStamp);
+          enter(IDLE);
+        }
       }
       break;
     case CHECK:
-      if (ready() && stable && weight >= plan["slots"][selected]["min_g"].as<float>()) {
-        t.locked = false;
-        if (!save(selected)) {
-          event("ERROR", selected, "NVS", jobStamp);
-          enter(IDLE);
-          break;
-        }
-        event("OK", selected, "indexed_one", jobStamp);
+      if (due[0] || due[1]) {
+        event("UNVERIFIED", selected, "next_schedule", jobStamp);
+        enter(IDLE);
+      } else if (ready() && stable && weight >= plan["slots"][selected]["min_g"].as<float>()) {
         enter(PICK);
       } else if (age >= 8000) {
-        event("DISPENSE_FAIL", selected, "inspect_tray", jobStamp);
+        event("UNVERIFIED", selected, "no_reading", jobStamp);
         enter(IDLE);
       }
       break;
     case PICK:
-      if (emptyPlate()) {
+      if (due[0] || due[1] || !ready()) {
+        event("UNVERIFIED", selected, ready() ? "next_schedule" : "scale_offline", jobStamp);
+        enter(IDLE);
+      } else if (emptyPlate()) {
         event("TAKEN", selected, "plate_empty", jobStamp);
         enter(IDLE);
       } else if (age >= waitMs) {
@@ -506,6 +523,7 @@ void begin() {
     plan.clear();
   }
   hx.begin(25, 26);
+  pinMode(25, INPUT_PULLUP);
   Wire.begin(21, 22);
   rtcOK = rtc.begin();
   if (rtcOK && !rtc.lostPower()) {
@@ -534,6 +552,13 @@ void tick() {
     }
     if (millis() - lastSecond >= 1000) {
       lastSecond = millis();
+      static uint32_t diag = 0;
+      if (!online && (!diag || millis() - diag >= 10000)) {
+        diag = millis();
+        Serial.printf("[PB01] WiFi=%d IP=%s UTC=%ld MQTT=%s:8883\n", int(WiFi.status()),
+                      WiFi.localIP().toString().c_str(), long(time(nullptr)), MQTT_HOST);
+        if (WiFi.isConnected() && time(nullptr) < 1700000000) Serial.println("[TIME] Waiting for NTP or RTC");
+      }
       if (WiFi.isConnected() && time(nullptr) > 1700000000) {
         if (!mqtt && strlen(MQTT_HOST)) {
           connectBroker();
