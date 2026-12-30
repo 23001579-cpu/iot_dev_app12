@@ -2,6 +2,13 @@
 
 Mô hình dùng vật mẫu. Trước khi vận hành, đối chiếu dây nối với bảng chân ở [mục 3.4 của báo cáo](../README.md) và kiểm tra chiều quay khi khay trống.
 
+## Kết nối nhanh trên Windows
+
+1. Cài Node.js 22 và PlatformIO. Giải nén dự án, chạy `Mo-Dashboard.cmd`. Khi được hỏi, nhập IPv4 của máy tính cùng mạng với ESP32. Nếu có nhiều IP, đối chiếu với `ipconfig`. Không dùng IP của ESP32 hoặc của VPN.
+2. Điền tên và mật khẩu Wi-Fi trong `WifiPrivate.h` trên máy cá nhân, lưu và nạp ESP32 theo mục 2. Dùng cùng thư mục dự án để khởi động Aedes và nạp ESP32.
+3. Xem Serial 115200 sau khi nhấn EN. IP 0.0.0.0 nghĩa là chưa có địa chỉ mạng. Nếu hiện Waiting for NTP or RTC, kiểm tra giờ RTC hoặc mạng cho NTP. Nếu có IP và giờ đúng nhưng MQTT lỗi, đối chiếu IP máy chủ, chứng chỉ và TCP 8883.
+4. Kiểm tra cửa sổ máy chủ. `pb01-dashboard` là Node-RED, `pb01-device` là ESP32. Cả hai cần kết nối. Khi đổi IP, đổi máy hoặc mất thư mục .runtime, tạo lại cấu hình và nạp lại firmware. Không chia sẻ mật khẩu hoặc khóa riêng.
+
 ## 1. Chuẩn bị máy chủ
 
 Dùng Node.js 22, npm và PlatformIO Core. Kết nối máy tính và ESP32 vào cùng mạng nội bộ. Trên Windows, chạy `ipconfig` trong Terminal để xem địa chỉ IPv4 của máy tính. Mở Terminal tại thư mục chứa `package.json`, thay địa chỉ ví dụ bên dưới bằng IPv4 vừa tìm.
@@ -34,6 +41,8 @@ Thay `COM5` bằng cổng của bo mạch. [platformio.ini](platformio.ini) khai
 Đồng hồ DS3231 lưu giờ UTC. ESP32 dùng NTP để cập nhật giờ, hiển thị lịch theo UTC+7. Nếu RTC chưa có giờ hợp lệ, lần đầu cần có Internet để đồng bộ trước khi kết nối MQTT/TLS. Đồng hồ máy tính cũng cần đúng giờ để thiết bị chấp nhận lệnh.
 
 ## 3. Chuẩn bị cân và khay
+
+Bước 1–2 chỉ cần khi theo dõi bằng cân. Để thử nhả thủ công, có thể thực hiện bước 3, 4 và 6 khi chưa kết nối cân. Mỗi lần nhả có thể cấp thêm một ngăn.
 
 1. Để trống đĩa nhận sau mỗi lần bật nguồn. Vào **Cân**, mở dòng **Khối lượng hiện tại** trong phần **Hiệu chuẩn**, chờ tín hiệu ổn định và chọn **Lấy mốc đĩa trống**.
 2. Lần đầu hoặc sau khi thay đổi kết cấu, đặt vật chuẩn lên đĩa. Nhập khối lượng đã biết theo gam trong khoảng 1–1.000 g và trong giới hạn tải của cảm biến. Chờ ổn định rồi chọn **Hiệu chuẩn**. Lấy vật ra, kiểm tra số đọc trở về gần 0 g. Hệ số hiệu chuẩn được lưu trong NVS.
