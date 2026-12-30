@@ -6,10 +6,10 @@
   <strong>Giảng viên hướng dẫn</strong> · Nguyễn Anh Tuấn
 </p>
 
-<p align="center">
-  <a href="https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/"><strong>▶ MỞ DASHBOARD TRỰC TUYẾN</strong></a><br>
-  <sub>Bản demo tương tác · Không cần đăng nhập hay cài đặt · Không điều khiển tủ thật</sub>
-</p>
+**PB01 V2 · Aedes nội bộ** · [Hướng dẫn kết nối ESP32](firmware/README.md) · [Mở Dashboard điều khiển trên máy chạy Node-RED](http://127.0.0.1:1882/dashboard/page5)
+
+Chạy `Mo-Dashboard.cmd` trên Windows và chọn IPv4 của máy tính cùng mạng với ESP32. Lần đầu cần điền Wi-Fi và nạp firmware theo hướng dẫn. Khi cửa sổ máy chủ báo cả `pb01-device` và `pb01-dashboard` đã kết nối, kiểm tra trạng thái ESP32 trên Dashboard.
+
 
 ## 1. Giới thiệu
 
@@ -169,23 +169,23 @@ Các tệp STL được chia theo tầng và theo bộ phận.
 **Quy trình cấp phát thuốc theo lịch** gồm bốn bước. Các mốc thời gian dưới đây là thông số của thuật toán thiết kế.
 
 1. **Nhắc lịch.** Còi phát một tiếng cho người thứ nhất và hai tiếng cho người thứ hai. Tín hiệu lặp lại khoảng hai giây một lần trong thời gian chờ.
-2. **Xác nhận bằng nút nhấn tương ứng.** Trong vòng 5 phút, ESP32 kiểm tra nút được nhấn, trạng thái khóa, số ngăn còn lại và tình trạng đĩa nhận.
-3. **Cấp phát.** Khi đủ điều kiện, khay tiến một vị trí. Hệ thống chờ ổn định tín hiệu trong 600 ms rồi kiểm tra sự thay đổi tải trong tối đa 8 giây.
-4. **Ghi nhận lượt lấy.** Sau khi thuốc hoặc vật mẫu được cấp phát, hệ thống chờ tối đa 5 phút. Khi khối lượng trở về ngưỡng không tải và tín hiệu ổn định, bộ điều khiển ghi nhận vật mẫu đã rời đĩa.
+2. **Xác nhận bằng nút nhấn tương ứng.** Trong vòng 5 phút, ESP32 kiểm tra nút được nhấn, trạng thái khóa và số ngăn còn lại.
+3. **Cấp phát.** Khay tiến một ngăn và chờ 600 ms. Nếu có mốc đĩa trống và ngưỡng hợp lệ, tủ theo dõi mẫu rơi trong tối đa 8 giây.
+4. **Ghi nhận lượt lấy.** Sau khi cân phát hiện vật mẫu, hệ thống chờ tối đa 5 phút. Khi khối lượng trở về ngưỡng không tải và tín hiệu ổn định, bộ điều khiển ghi nhận vật mẫu đã rời đĩa.
 
 ### 4.2. Các chế độ vận hành
 
 | Thao tác | Cách thực hiện | Điều kiện |
 |---|---|---|
 | Cấp phát theo lịch | Đến giờ, nhấn SW1 hoặc SW2 theo tín hiệu còi | Đúng khay đang chờ và còn thời gian xác nhận |
-| Cấp phát thủ công | Chọn **Nhả thuốc 1** hoặc **Nhả thuốc 2** | Tủ đang rảnh và không có lượt chờ |
-| Vi chỉnh | Quay ±20 nửa bước để căn cửa ra | Khay hết mẫu, đĩa trống và cân ổn định |
+| Cấp phát thủ công | Chọn **Nhả thuốc 1** hoặc **Nhả thuốc 2** | Khay còn ngăn, cơ cấu đã dừng và không có lịch đang chờ xác nhận |
+| Vi chỉnh | Quay ±20 nửa bước để căn cửa ra | Khay trống và bộ đếm bằng 0 |
 
-Cả hai chế độ cấp phát đều yêu cầu cấu hình hợp lệ, khay còn ngăn và không bị khóa, đĩa trống, cân đã lấy mốc, hiệu chuẩn và ổn định. Mỗi lần cấp phát chỉ tiến một vị trí.
+Cân chỉ dùng để theo dõi lượt lấy. Có thể nhả khi thiếu HX711, chưa hiệu chuẩn hoặc đĩa còn vật. Mỗi lệnh mới sau chu kỳ quay có thể cấp thêm một ngăn. Chỉ thử với vật mẫu. Bản tin MQTT cũ hoặc phát lại vẫn bị loại.
 
 ### 4.3. Máy trạng thái hữu hạn (FSM)
 
-ESP32 quản lý một lượt cấp phát tại một thời điểm. Biến `selected` chỉ khay đang xử lý. Nếu hai lịch trùng nhau, lượt còn lại được lưu trong `due` cho đến khi hệ thống trở về `IDLE`. Trước lượt tiếp theo, bộ điều khiển phải kiểm tra lại đĩa nhận.
+ESP32 quản lý một lượt cấp phát tại một thời điểm. Biến `selected` chỉ khay đang xử lý. Nếu hai lịch trùng nhau, lượt còn lại được lưu trong `due` cho đến khi hệ thống trở về `IDLE`.
 
 ```mermaid
 stateDiagram-v2
@@ -204,7 +204,10 @@ stateDiagram-v2
     WAIT --> IDLE : Hết 5 phút chưa bấm
     WAIT --> MOVE : Xác nhận hợp lệ
     MOVE --> SETTLE : Hoàn tất một ô
-    SETTLE --> CHECK : Sau 600 ms
+    SETTLE --> CHECK : Có mốc cân và ngưỡng
+    SETTLE --> IDLE : Không theo dõi được
+    CHECK --> MOVE : Lệnh nhả mới
+    PICK --> MOVE : Lệnh nhả mới
     CHECK --> PICK : Cân ổn định và đạt ngưỡng
     CHECK --> IDLE : Hết 8 giây chưa phát hiện vật
     PICK --> IDLE : Đĩa trống hoặc hết 5 phút
@@ -213,7 +216,7 @@ stateDiagram-v2
     JOG --> IDLE : Giữ nguyên bộ đếm
 ```
 
-ESP32 lưu khóa khay trước khi quay và trừ đúng một ngăn khi hoàn tất chuỗi bước. Khi cân xác nhận có vật mẫu, ESP32 mở khóa khay và chờ lấy mẫu. Nếu hết thời gian kiểm tra, khay vẫn bị khóa để người vận hành kiểm tra. Khi đã cấp phát hết bảy ngăn, tủ từ chối lượt thứ tám cho đến khi nạp lại.
+ESP32 khóa khay trong lúc quay. Khi hoàn tất chuỗi bước, bộ điều khiển trừ một ngăn và mở khóa khay nếu lưu thành công. Lệnh mới có thể kết thúc lượt theo dõi trước đó. Khi dùng hết bảy ngăn cần nạp lại.
 
 ### 4.4. Xử lý tín hiệu cảm biến
 
@@ -235,8 +238,8 @@ Dải cài đặt ngưỡng là 0,15–500 g. Đây là giới hạn phần mề
 | Mã | Điều kiện và phản hồi |
 |---|---|
 | `MISSED / no_press` | Hết thời gian xác nhận, giữ nguyên vị trí khay |
-| `OK / indexed_one` | Hoàn tất một vị trí và cân đã phát hiện mẫu |
-| `DISPENSE_FAIL` | Hết thời gian kiểm tra nhưng tải chưa đạt ngưỡng, khóa khay và không tự cấp phát lại |
+| `OK / indexed_one` | Đã tiến một ngăn và bắt đầu theo dõi tín hiệu cân |
+| `UNVERIFIED` | Thiếu mốc, chưa xác nhận mẫu rơi, mất cân hoặc chuyển lượt. Không ghi nhận đã lấy thuốc |
 | `MISSED / not_picked` | Chưa xác nhận được đĩa trống sau 5 phút |
 | `DENIED` | Lệnh trùng, quá hạn, sai nút hoặc chưa đủ điều kiện |
 | `ERROR / NVS` | Không lưu được dữ liệu vào bộ nhớ |
@@ -292,13 +295,11 @@ Các ảnh dưới đây được chụp trực tiếp từ flow MQTT/TLS dùng 
 
 [![Lịch sử lấy thuốc](images/dashboard-6.png)](images/dashboard-6.png)
 
-*Hình 5.6. Lịch sử từng người thống kê đã lấy thuốc, lỗi cấp phát và bỏ lỡ lượt lấy thuốc. Phiên bản hiện tại chưa phân loại riêng lượt lấy thuốc muộn.*
+*Hình 5.6. Lịch sử từng người thống kê đã lấy thuốc, chưa xác nhận và bỏ lỡ lượt lấy thuốc. Phiên bản hiện tại chưa phân loại riêng lượt lấy thuốc muộn.*
 
 ### 5.3. Kết nối với tủ thuốc
 
 Bộ khởi động Windows ở mục 6 sử dụng [flow dành cho ESP32](node-red/flows.json) với MQTT/TLS trên cổng 8883. Bản này kiểm tra trạng thái thiết bị trước khi gửi lệnh và sử dụng đúng giao diện trong sáu ảnh trên. Khi sử dụng tủ thật, mở [trang Điều khiển](http://127.0.0.1:1882/dashboard/page5) sau khi khởi động.
-
-[Bản demo trực tuyến](https://tu-thuoc-pb01-23001579.majesticmoose9.chatgpt.site/) chạy độc lập trong trình duyệt. Các thao tác chỉ có hiệu lực trong phiên demo.
 
 ## 6. Triển khai hệ thống
 
@@ -376,7 +377,7 @@ Video ghi lại cơ cấu cấp phát vật mẫu trên mô hình đã lắp rá
 
 ## 8. Kết luận và hướng phát triển
 
-Ở mô hình ban đầu, còi báo đúng giờ, khay nhả mẫu khi nhấn đúng nút và các lệnh thủ công hoạt động. Load cell phân biệt được ba tình huống gồm đĩa trống, có mẫu và mẫu đã được lấy. Chưa ghi lại số đo khối lượng để đánh giá sai số.
+Ở mô hình ban đầu, còi báo đúng giờ, khay nhả mẫu khi nhấn đúng nút và các lệnh thủ công hoạt động. Load cell phân biệt được ba tình huống gồm đĩa trống, có mẫu và mẫu đã được lấy. Chưa ghi lại số đo khối lượng để đánh giá sai số. Phiên bản V2 đã được kiểm tra logic Dashboard trong bộ nhớ. Cần biên dịch, nạp và kiểm tra lại trên thiết bị thật.
 
 Mã ESP32 trong phiên bản này đã biên dịch thành công. Dashboard đã được kiểm tra qua MQTT/TLS bằng chương trình đóng vai thiết bị. Bước tiếp theo là nạp phiên bản này lên tủ, đối chiếu số ngăn với vị trí thực, hiệu chuẩn cân bằng vật chuẩn và đo sai số qua nhiều lượt. Có thể bổ sung cảm biến vị trí khay và nguồn dự phòng.
 
