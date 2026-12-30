@@ -22,6 +22,8 @@ broker.authorizeSubscribe=(c,s,done)=>{
   const allowed=c.role==='dashboard'?inbound:[root+'cmd/+',root+'schedule/set'];
   done(null,allowed.includes(s.topic)?s:null);
 };
+broker.on('clientReady',c=>console.log('[MQTT] Connected:',c.id));
+broker.on('clientDisconnect',c=>console.log('[MQTT] Disconnected:',c.id));
 const ssl={cert:read('server.pem'),key:read('server.key'),minVersion:'TLSv1.2'};
 const servers=[];
 let child;
