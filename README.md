@@ -6,7 +6,7 @@
   <strong>Giảng viên hướng dẫn</strong> · Nguyễn Anh Tuấn
 </p>
 
-[Video vận hành](video-demo.mp4) · [Chương trình ESP32](firmware/PB01/Pillbox.h) · [Flow Node-RED](node-red/Dashboard.json) · [Sơ đồ nguyên lý](hardware/PB01.pdf) · [Mô hình 3D](mechanical)
+[Video thử nghiệm tủ thuốc](video-demo.mp4) · [Video Dashboard](test-dashboard.mp4) · [Chương trình ESP32](firmware/PB01/Pillbox.h) · [Flow Node-RED](node-red/Dashboard.json) · [Sơ đồ nguyên lý](hardware/PB01.pdf) · [Mô hình 3D](mechanical)
 
 Tủ có hai khay riêng và một đĩa nhận chung. Mỗi khay gồm bảy ngăn chứa và một vị trí nghỉ. Khi đến giờ, người dùng nhấn nút của mình để khay quay 45°. Cảm biến dưới đĩa giúp xác định vật mẫu đã rời đĩa.
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ### 2.2. Kiến trúc mạng
 
-ESP32 và máy chủ Node-RED trao đổi dữ liệu qua bộ môi giới MQTT Aedes trong mạng nội bộ. Dashboard chạy trên máy chủ tại `127.0.0.1:1882`. ESP32 kết nối qua Wi-Fi tới địa chỉ IPv4 nội bộ của máy này ở cổng `8883`. ESP32 lưu lịch trong bộ nhớ NVS, đọc giờ từ DS3231 và đồng bộ qua NTP khi có mạng. Lịch hiển thị theo múi giờ UTC+7.
+ESP32 và máy chủ Node-RED trao đổi dữ liệu qua bộ môi giới MQTT Aedes trong mạng nội bộ. Dashboard chạy trên máy chủ tại `127.0.0.1:1881`. ESP32 kết nối qua Wi-Fi tới địa chỉ IPv4 nội bộ của máy này ở cổng `8883`. ESP32 lưu lịch trong bộ nhớ NVS, đọc giờ từ DS3231 và đồng bộ qua NTP khi có mạng. Lịch hiển thị theo múi giờ UTC+7.
 
 ```mermaid
 flowchart TB
@@ -57,7 +57,7 @@ flowchart TB
         Browser["Trình duyệt • Dashboard 2.0"]
     end
     subgraph LAN["Máy chủ nội bộ"]
-        NR["Node-RED • cổng 1882"]
+        NR["Node-RED • cổng 1881"]
         Broker["Aedes • cổng 8883"]
         NR <-->|MQTT qua TLS| Broker
     end
@@ -244,9 +244,9 @@ Mỗi bảng hiển thị tối đa bảy lượt gần nhất. Tại thời đi
 ### 6.1. Phần mềm
 
 1. Mở [mã Arduino](firmware/PB01/PB01.ino) và cấu hình theo [hướng dẫn ESP32](firmware/README.md). Tài khoản và khóa riêng được lưu trên máy triển khai.
-2. Chuẩn bị broker Aedes có TLS trên cổng 8883. Cài Node-RED và `@flowfuse/node-red-dashboard`. Có thể chạy `node-red -p 1882` để dùng cổng giao diện của dự án.
+2. Chuẩn bị broker Aedes có TLS trên cổng 8883. Cài Node-RED và `@flowfuse/node-red-dashboard`. Có thể chạy `node-red -p 1881` để dùng cổng giao diện của dự án.
 3. Trong Node-RED, chọn **Import**, chọn [Dashboard.json](node-red/Dashboard.json) và cấu hình **PB01 Local TLS** với tài khoản và CA của broker. Flow mặc định dùng broker cùng máy tại `127.0.0.1` và xác minh tên `pb01.local`.
-4. Chọn **Deploy** rồi mở đường dẫn `/dashboard/page1` trên máy chạy Node-RED. Kiểm tra riêng tín hiệu MQTT và trạng thái ESP32 trước khi thử lệnh.
+4. Chọn **Deploy** rồi mở [trang Home](http://127.0.0.1:1881/dashboard/page1) trên máy chạy Node-RED. Kiểm tra riêng tín hiệu MQTT và trạng thái ESP32 trước khi thử lệnh.
 
 ### 6.2. Quá trình lắp ráp
 
@@ -298,11 +298,14 @@ Hình ảnh mạch điều khiển thực tế. Chọn ảnh để xem toàn b�
 
 Mô hình in 3D gồm hai tầng xếp theo chiều dọc. Mỗi tầng có một khay riêng, cùng dẫn vật mẫu xuống đĩa nhận.
 
-### 7.3. Video demo
+### 7.3. Video thử nghiệm
 
-[Xem video vận hành tủ thuốc thông minh (MP4, 51 giây)](video-demo.mp4)
+Có thể xem cả hai video mà không cần cài Node-RED. Địa chỉ `127.0.0.1` trong video Dashboard chỉ dùng trên máy đang chạy Node-RED ở cổng `1881`.
 
-Video ghi lại cơ cấu cấp phát vật mẫu trên mô hình đã lắp ráp.
+| Nội dung | Thời lượng | Tệp MP4 |
+| --- | --- | --- |
+| Thử nghiệm trên mô hình tủ thuốc | 57 giây | [Xem video sản phẩm](video-demo.mp4) · [Tải MP4](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/video-demo.mp4) |
+| Thao tác trên Dashboard và kiểm tra trạng thái kết nối ESP32, MQTT | 6 phút 24 giây | [Xem video Dashboard](test-dashboard.mp4) · [Tải MP4](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/test-dashboard.mp4) |
 
 ## 8. Kết luận và hướng phát triển
 
