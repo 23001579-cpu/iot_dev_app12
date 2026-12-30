@@ -207,23 +207,9 @@
     "type": "ui-group",
     "name": "Tín hiệu cân",
     "page": "pg_scale",
-    "width": "6",
+    "width": "12",
     "height": "1",
     "order": 1,
-    "showTitle": true,
-    "className": "",
-    "visible": "true",
-    "disabled": "false",
-    "groupType": "default"
-  },
-  {
-    "id": "g_wstat",
-    "type": "ui-group",
-    "name": "Trạng thái cân",
-    "page": "pg_scale",
-    "width": "6",
-    "height": "1",
-    "order": 2,
     "showTitle": true,
     "className": "",
     "visible": "true",
@@ -345,7 +331,7 @@
   {
     "id": "g_hsim",
     "type": "ui-group",
-    "name": "Thử nghiệm (không cần thiết bị)",
+    "name": "Thêm lịch thủ công",
     "page": "pg_log",
     "width": "12",
     "height": "1",
@@ -909,9 +895,7 @@
     "x": 420,
     "y": 120,
     "wires": [
-      [
-        "txt_stable"
-      ],
+      [],
       [
         "txt_w"
       ],
@@ -927,7 +911,7 @@
     "name": "Độ lệch so với ngưỡng ADC",
     "group": "g_wnow",
     "order": 1,
-    "width": 6,
+    "width": "12",
     "height": 3,
     "gtype": "gauge-half",
     "gstyle": "needle",
@@ -978,28 +962,6 @@
     "className": "",
     "x": 680,
     "y": 180,
-    "wires": []
-  },
-  {
-    "id": "txt_stable",
-    "type": "ui-text",
-    "z": "tab_scale",
-    "group": "g_wstat",
-    "order": 1,
-    "width": 0,
-    "height": 0,
-    "name": "Cờ ổn định",
-    "label": "Cân: ",
-    "format": "{{msg.payload}}",
-    "layout": "row-center",
-    "style": false,
-    "font": "",
-    "fontSize": 16,
-    "color": "#717171",
-    "wrapText": false,
-    "className": "",
-    "x": 680,
-    "y": 240,
     "wires": []
   },
   {
@@ -1724,7 +1686,8 @@
     "y": 300,
     "wires": [
       [
-        "fn_ack"
+        "fn_ack",
+        "pb_click"
       ]
     ]
   },
@@ -1763,7 +1726,8 @@
     "y": 360,
     "wires": [
       [
-        "fn_ack"
+        "fn_ack",
+        "pb_click"
       ]
     ]
   },
@@ -2120,7 +2084,7 @@
     "type": "function",
     "z": "tab_log",
     "name": "Ghi lịch sử (phân loại)",
-    "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') return null;\nif (p.type !== 'TAKEN' && p.type !== 'MISSED') return null;\nconst k = String(p.person);\nif (k !== '1' && k !== '2') return null;\n\nconst pad = x => String(x).padStart(2, '0');\nconst ts = typeof p.ts===\"number\"?new Date((p.ts+25200)*1000).toISOString(): String(p.ts || '');\nlet date, time;\nif (/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}/.test(ts)) {\n  date = ts.slice(0, 10); time = ts.slice(11, 16);          // giờ địa phương do thiết bị gửi\n} else {\n  const n = new Date();\n  date = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());\n  time = pad(n.getHours()) + ':' + pad(n.getMinutes());\n}\nconst toMin = s => parseInt(s.slice(0, 2), 10) * 60 + parseInt(s.slice(3, 5), 10);\nconst sched = (global.get('sched') || {})[k] || [];\n\nlet status = (p.type === 'MISSED') ? 'missed' : 'ok';\nlet slot = '', delay = null;\nif (sched.length) {\n  const tm = toMin(time);\n  let best = null;\n  for (const s of sched) {\n    // lệch (phút) so với ca hẹn, quy về [-720, 720) để xử lý qua nửa đêm\n    const d = ((tm - toMin(s) + 2160) % 1440) - 720;\n    if (best === null || Math.abs(d) < Math.abs(best.d)) best = {s: s, d: d};\n  }\n  slot = best.s;\n  if (p.type === 'TAKEN') { delay = best.d; if (best.d > 60) status = 'late'; }   // muộn: sau ca gần nhất > 1 giờ\n}\n\nconst hist = global.get('history') || {1: [], 2: []};\nhist[k] = [{sim:!!msg.sim,date: date, time: time, slot: slot, status: status, delay: delay,\n            w: (p.w_peak !== undefined ? p.w_peak : null)}].concat(hist[k] || []).slice(0, 30);\nglobal.set('history', hist);\nreturn [{payload: 'update'}, {payload: JSON.stringify(hist)}];",
+    "func": "const h=global.get('history')||{1:[],2:[]}\nconst now=Date.now(),local=t=>new Date(t+25200000).toISOString()\nconst stamp=local(now),date=stamp.slice(0,10),time=stamp.slice(11,16)\nconst add=(k,r)=>{h[k]=[r,...(h[k]||[])].slice(0,30)}\nconst p=msg.payload,k=String(p?.person)\nif(msg.topic==='pb_tick'){\n const sched=global.get('sched')||{}\n let changed=false\n for(const person of ['1','2']){\n  const id=date+'T'+time\n  if(!sched[person]?.includes(time)||context.get('last'+person)===id)continue\n  context.set('last'+person,id)\n  if(h[person]?.some(r=>r.dueId===id))continue\n  add(person,{dueId:id,date,time,status:'due'})\n  changed=true\n }\n if(!changed)return null\n}else if(!['1','2'].includes(k))return null\nelse if(msg.topic==='manual_entry'){\n add(k,{date,time:stamp.slice(11,19),status:p.status,entered:true})\n}else if(msg.topic==='pillbox/pb01/cmd/dispense'){\n add(k,{date,time:stamp.slice(11,19),status:'manual'})\n}else{\n if(!['TAKEN','MISSED'].includes(p.type))return null\n const t=typeof p.ts==='number'?p.ts*1000:Date.parse(p.ts)\n const at=Number.isFinite(t)?t:now\n const s=local(at),eventId=p.type+':'+p.ts\n if(!msg.sim&&p.ts&&h[k]?.some(r=>r.eventId===eventId))return null\n const rec={date:s.slice(0,10),time:s.slice(11,19),status:p.type==='TAKEN'?'ok':'missed',sim:!!msg.sim,eventId:msg.sim?null:eventId}\n const pending=!msg.sim&&h[k]?.find(r=>{const age=at-Date.parse(r.dueId+':00+07:00');return r.status==='due'&&age>=-30000&&age<900000})\n if(pending)Object.assign(pending,rec)\n else add(k,rec)\n}\nglobal.set('history',h)\nreturn [{payload:'update'},{payload:JSON.stringify(h)}]",
     "outputs": 2,
     "timeout": 0,
     "noerr": 0,
@@ -2168,7 +2132,7 @@
     "type": "function",
     "z": "tab_log",
     "name": "Đọc lịch sử đã lưu",
-    "func": "try {\n  const f = path.join(\"D:\\\\New download\\\\TuThuoc-PB01\\\\.pb01\", 'pillbox_history.json');\n  if (fs.existsSync(f)) {\n    const h = JSON.parse(fs.readFileSync(f, 'utf8'));\n    if (h && typeof h === 'object') global.set('history', h);\n  }\n} catch (e) { node.warn('Không đọc được lịch sử: ' + e.message); }\nreturn {payload: 'load'};",
+    "func": "try {\n  const f = path.join(os.homedir(), '.pb01', 'pillbox_history.json');\n  if (fs.existsSync(f)) {\n    const h = JSON.parse(fs.readFileSync(f, 'utf8'));\n    if (h && typeof h === 'object') global.set('history', h);\n  }\n} catch (e) { node.warn('Không đọc được lịch sử: ' + e.message); }\nreturn {payload: 'load'};",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2201,7 +2165,7 @@
     "type": "function",
     "z": "tab_log",
     "name": "Tạo dữ liệu hiển thị",
-    "func": "const hist = global.get('history') || {};\nconst names = global.get('names') || {};\nconst sched = global.get('sched') || {};\nconst view = k => {\n  const rec = (hist[k] || []).slice(0, 7);                 // chỉ tính 7 lần gần nhất\n  const counts = {ok: 0, late: 0, missed: 0};\n  for (const r of rec) { if (counts[r.status] !== undefined) counts[r.status]++; }\n  return {\n    name: names[k] || ('Người ' + k),\n    slots: (sched[k] || []).join(', ') || '--',\n    records: rec, total: rec.length, counts: counts\n  };\n};\nreturn [{payload: view('1')}, {payload: view('2')}];",
+    "func": "const hist=global.get('history')||{},names=global.get('names')||{}\nconst labels={due:'Nhắc đúng giờ',manual:'Bấm nhả',ok:'Đã lấy',late:'Uống muộn',missed:'Bỏ lỡ'}\nreturn [1,2].map(k=>({payload:{name:names[k]||'Người '+k,records:(hist[k]||[]).slice(0,7).map(r=>({...r,caption:(r.entered?'Tự ghi · ':'')+(labels[r.status]||'')+(r.dueId && r.status!=='due'?' · Hẹn '+r.dueId.slice(11):'')}))}}))",
     "outputs": 2,
     "timeout": 0,
     "noerr": 0,
@@ -2231,7 +2195,7 @@
     "width": 0,
     "height": 0,
     "head": "",
-    "format": "<template>\n  <div class=\"hist\">\n    <div class=\"head\">\n      <span class=\"name\">{{ v.name }}</span>\n      <span class=\"slots\">⏰ Giờ nhắc: {{ v.slots }}</span>\n    </div>\n    <div class=\"chips\">\n      <div class=\"chip ok\"><b>{{ v.counts.ok }}</b><span>Đã lấy</span></div>\n      <div class=\"chip late\"><b>{{ v.counts.late }}</b><span>Lấy muộn</span></div>\n      <div class=\"chip missed\"><b>{{ v.counts.missed }}</b><span>Quên thuốc</span></div>\n    </div>\n    <p class=\"sub\">Tổng hợp {{ v.total }}/7 lần gần nhất</p>\n    <table>\n      <thead>\n        <tr><th>#</th><th>Ngày</th><th>Giờ</th><th>Ca hẹn</th><th>Kết quả</th><th>Lệch</th></tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"(r, i) in rows\" :key=\"i\" :class=\"r.status\">\n          <td>{{ i + 1 }}</td>\n          <td>{{ r.date || '--' }}</td>\n          <td>{{ r.status === 'missed' ? '--' : (r.time || '--') }}</td>\n          <td>{{ r.slot || '--' }}</td>\n          <td class=\"st\">{{ r.sim ? 'Thử • ' : '' }}{{ label(r.status) }}</td>\n          <td>{{ lech(r) }}</td>\n        </tr>\n      </tbody>\n    </table>\n    <p class=\"note\">Lấy muộn: lấy sau ca hẹn gần nhất hơn 60 phút.</p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { v: { name: '', slots: '--', records: [], total: 0, counts: { ok: 0, late: 0, missed: 0 } } };\n  },\n  computed: {\n    rows() {\n      const r = (this.v.records || []).slice(0, 7);\n      while (r.length < 7) r.push({});\n      return r;\n    },\n  },\n  methods: {\n    label(s) {\n      return s === 'ok' ? '✔ Đã lấy' : s === 'late' ? '⏱ Lấy muộn' : s === 'missed' ? '✖ Quên thuốc' : '--';\n    },\n    lech(r) {\n      if (r.status === 'missed' || r.delay === null || r.delay === undefined) return '--';\n      return (r.delay > 0 ? '+' : '') + r.delay + ' phút';\n    },\n  },\n  mounted() {\n    this.$watch(\"msg\", (m) => {\n      if (m && m.payload && typeof m.payload === 'object') this.v = m.payload;\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.hist { font-family: Arial, sans-serif; }\n.head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }\n.name { font-size: 22px; font-weight: bold; color: #222; }\n.slots { font-size: 14px; color: #555; }\n.chips { display: flex; gap: 8px; }\n.chip { flex: 1; border-radius: 8px; padding: 8px 4px; text-align: center; color: #fff; display: flex; flex-direction: column; }\n.chip b { font-size: 28px; line-height: 1.1; }\n.chip span { font-size: 13px; }\n.chip.ok { background: #2e7d32; }\n.chip.late { background: #ef6c00; }\n.chip.missed { background: #c62828; }\n.sub { font-size: 13px; color: #666; margin: 6px 0; }\ntable { width: 100%; border-collapse: collapse; font-size: 14px; }\nth { text-align: left; background: #f1f1f1; padding: 6px 4px; border-bottom: 2px solid #ddd; }\ntd { padding: 6px 4px; border-bottom: 1px solid #eee; }\ntr.ok .st { color: #2e7d32; font-weight: bold; }\ntr.late .st { color: #ef6c00; font-weight: bold; }\ntr.missed .st { color: #c62828; font-weight: bold; }\n.note { font-size: 12px; color: #888; margin: 6px 0 0 0; }\n</style>",
+    "format": "<template>\n<section class=\"pb-log\">\n<h3>{{ msg?.payload?.name || 'Người 1' }}</h3>\n<div class=\"pb-chips\"><div v-for=\"(label,key) in {ok:'Đã lấy',late:'Uống muộn',missed:'Quên thuốc'}\" :key=\"key\" :class=\"key\"><b>{{ (msg?.payload?.records || []).filter(r=>r.status===key && !r.sim).length }}</b>{{ label }}</div></div>\n<p style=\"font-size:13px;margin-top:6px\">Trong 7 lượt gần nhất · Nhắc đúng giờ: {{ (msg?.payload?.records || []).filter(r=>r.dueId).length }}</p>\n<table><thead><tr><th>#</th><th>Ngày</th><th>Giờ</th></tr></thead>\n<tbody><tr v-for=\"(r,i) in msg?.payload?.records || []\" :key=\"i\">\n<td>{{ i+1 }}</td><td>{{ r.date }}</td><td><b>{{ r.time }}</b> <small>{{ r.sim ? 'Thử · ' : '' }}{{ r.caption }}</small></td>\n</tr></tbody></table>\n<p v-if=\"!msg?.payload?.records?.length\">Chưa có lịch sử</p>\n</section></template>\n<style scoped>\n.pb-chips{display:flex;gap:8px;margin-top:10px}.pb-chips>div{flex:1;padding:8px 2px;color:white;text-align:center;font-size:13px;border-radius:8px;background:#2e7d32}.pb-chips b{display:block;font-size:26px}.pb-chips .late{background:#bc5000}.pb-chips .missed{background:#c62828}\n\n.pb-log{padding:10px;color:#234540}.pb-log table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}.pb-log th{background:#e6f5f2}.pb-log td,.pb-log th{padding:10px 6px;border-bottom:1px solid #dae6e4;font-variant-numeric:tabular-nums}.pb-log small{color:#00695c;display:inline-block;margin-left:5px}\n</style>",
     "storeOutMessages": true,
     "passthru": true,
     "resendOnRefresh": true,
@@ -2255,7 +2219,7 @@
     "width": 0,
     "height": 0,
     "head": "",
-    "format": "<template>\n  <div class=\"hist\">\n    <div class=\"head\">\n      <span class=\"name\">{{ v.name }}</span>\n      <span class=\"slots\">⏰ Giờ nhắc: {{ v.slots }}</span>\n    </div>\n    <div class=\"chips\">\n      <div class=\"chip ok\"><b>{{ v.counts.ok }}</b><span>Đã lấy</span></div>\n      <div class=\"chip late\"><b>{{ v.counts.late }}</b><span>Lấy muộn</span></div>\n      <div class=\"chip missed\"><b>{{ v.counts.missed }}</b><span>Quên thuốc</span></div>\n    </div>\n    <p class=\"sub\">Tổng hợp {{ v.total }}/7 lần gần nhất</p>\n    <table>\n      <thead>\n        <tr><th>#</th><th>Ngày</th><th>Giờ</th><th>Ca hẹn</th><th>Kết quả</th><th>Lệch</th></tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"(r, i) in rows\" :key=\"i\" :class=\"r.status\">\n          <td>{{ i + 1 }}</td>\n          <td>{{ r.date || '--' }}</td>\n          <td>{{ r.status === 'missed' ? '--' : (r.time || '--') }}</td>\n          <td>{{ r.slot || '--' }}</td>\n          <td class=\"st\">{{ r.sim ? 'Thử • ' : '' }}{{ label(r.status) }}</td>\n          <td>{{ lech(r) }}</td>\n        </tr>\n      </tbody>\n    </table>\n    <p class=\"note\">Lấy muộn: lấy sau ca hẹn gần nhất hơn 60 phút.</p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { v: { name: '', slots: '--', records: [], total: 0, counts: { ok: 0, late: 0, missed: 0 } } };\n  },\n  computed: {\n    rows() {\n      const r = (this.v.records || []).slice(0, 7);\n      while (r.length < 7) r.push({});\n      return r;\n    },\n  },\n  methods: {\n    label(s) {\n      return s === 'ok' ? '✔ Đã lấy' : s === 'late' ? '⏱ Lấy muộn' : s === 'missed' ? '✖ Quên thuốc' : '--';\n    },\n    lech(r) {\n      if (r.status === 'missed' || r.delay === null || r.delay === undefined) return '--';\n      return (r.delay > 0 ? '+' : '') + r.delay + ' phút';\n    },\n  },\n  mounted() {\n    this.$watch(\"msg\", (m) => {\n      if (m && m.payload && typeof m.payload === 'object') this.v = m.payload;\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.hist { font-family: Arial, sans-serif; }\n.head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }\n.name { font-size: 22px; font-weight: bold; color: #222; }\n.slots { font-size: 14px; color: #555; }\n.chips { display: flex; gap: 8px; }\n.chip { flex: 1; border-radius: 8px; padding: 8px 4px; text-align: center; color: #fff; display: flex; flex-direction: column; }\n.chip b { font-size: 28px; line-height: 1.1; }\n.chip span { font-size: 13px; }\n.chip.ok { background: #2e7d32; }\n.chip.late { background: #ef6c00; }\n.chip.missed { background: #c62828; }\n.sub { font-size: 13px; color: #666; margin: 6px 0; }\ntable { width: 100%; border-collapse: collapse; font-size: 14px; }\nth { text-align: left; background: #f1f1f1; padding: 6px 4px; border-bottom: 2px solid #ddd; }\ntd { padding: 6px 4px; border-bottom: 1px solid #eee; }\ntr.ok .st { color: #2e7d32; font-weight: bold; }\ntr.late .st { color: #ef6c00; font-weight: bold; }\ntr.missed .st { color: #c62828; font-weight: bold; }\n.note { font-size: 12px; color: #888; margin: 6px 0 0 0; }\n</style>",
+    "format": "<template>\n<section class=\"pb-log\">\n<h3>{{ msg?.payload?.name || 'Người 2' }}</h3>\n<div class=\"pb-chips\"><div v-for=\"(label,key) in {ok:'Đã lấy',late:'Uống muộn',missed:'Quên thuốc'}\" :key=\"key\" :class=\"key\"><b>{{ (msg?.payload?.records || []).filter(r=>r.status===key && !r.sim).length }}</b>{{ label }}</div></div>\n<p style=\"font-size:13px;margin-top:6px\">Trong 7 lượt gần nhất · Nhắc đúng giờ: {{ (msg?.payload?.records || []).filter(r=>r.dueId).length }}</p>\n<table><thead><tr><th>#</th><th>Ngày</th><th>Giờ</th></tr></thead>\n<tbody><tr v-for=\"(r,i) in msg?.payload?.records || []\" :key=\"i\">\n<td>{{ i+1 }}</td><td>{{ r.date }}</td><td><b>{{ r.time }}</b> <small>{{ r.sim ? 'Thử · ' : '' }}{{ r.caption }}</small></td>\n</tr></tbody></table>\n<p v-if=\"!msg?.payload?.records?.length\">Chưa có lịch sử</p>\n</section></template>\n<style scoped>\n.pb-chips{display:flex;gap:8px;margin-top:10px}.pb-chips>div{flex:1;padding:8px 2px;color:white;text-align:center;font-size:13px;border-radius:8px;background:#2e7d32}.pb-chips b{display:block;font-size:26px}.pb-chips .late{background:#bc5000}.pb-chips .missed{background:#c62828}\n\n.pb-log{padding:10px;color:#234540}.pb-log table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}.pb-log th{background:#e6f5f2}.pb-log td,.pb-log th{padding:10px 6px;border-bottom:1px solid #dae6e4;font-variant-numeric:tabular-nums}.pb-log small{color:#00695c;display:inline-block;margin-left:5px}\n</style>",
     "storeOutMessages": true,
     "passthru": true,
     "resendOnRefresh": true,
@@ -2587,7 +2551,7 @@
     "type": "function",
     "z": "tab_log",
     "name": "Lưu lịch sử ra file",
-    "func": "try {\n  const dir = path.join(\"D:\\\\New download\\\\TuThuoc-PB01\\\\.pb01\");\n  fs.mkdirSync(dir, {recursive: true});\n  fs.writeFileSync(path.join(dir, 'pillbox_history.json'), String(msg.payload));\n} catch (e) { node.warn('Không lưu được lịch sử ra file: ' + e.message); }\nreturn null;",
+    "func": "try {\n  const dir = path.join(os.homedir(), '.pb01');\n  fs.mkdirSync(dir, {recursive: true});\n  fs.writeFileSync(path.join(dir, 'pillbox_history.json'), String(msg.payload));\n} catch (e) { node.warn('Không lưu được lịch sử ra file: ' + e.message); }\nreturn null;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2644,7 +2608,7 @@
     "type": "function",
     "z": "tab_log",
     "name": "Xóa file lịch sử",
-    "func": "try {\n  const f = path.join(\"D:\\\\New download\\\\TuThuoc-PB01\\\\.pb01\", 'pillbox_history.json');\n  if (fs.existsSync(f)) fs.unlinkSync(f);\n} catch (e) { node.warn('Không xóa được file lịch sử: ' + e.message); }\nreturn null;",
+    "func": "try {\n  const f = path.join(os.homedir(), '.pb01', 'pillbox_history.json');\n  if (fs.existsSync(f)) fs.unlinkSync(f);\n} catch (e) { node.warn('Không xóa được file lịch sử: ' + e.message); }\nreturn null;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2674,8 +2638,8 @@
     "id": "fn_sim_event",
     "type": "function",
     "z": "tab_log",
-    "name": "Tạo sự kiện thử",
-    "func": "const p = msg.payload || {};\nconst k = String(p.person);\nconst sched = (global.get('sched') || {})[k] || [];\nif (!sched.length) {\n  return [null, {payload: 'ℹ Chưa có giờ nhắc của người ' + k + ': vào trang \"Lịch & Người dùng\", chọn giờ rồi bấm Lưu trước', color: '#ef6c00'}];\n}\nconst pad = x => String(x).padStart(2, '0');\nconst base = new Date();\nbase.setHours(parseInt(sched[0].slice(0, 2), 10), parseInt(sched[0].slice(3, 5), 10), 0, 0);\nconst plus = {ok: 5, late: 90, miss: 0}[p.kind] || 0;     // phút sau ca hẹn đầu tiên\nconst t = new Date(base.getTime() + plus * 60000);\nconst off = -t.getTimezoneOffset();\nconst tz = (off >= 0 ? '+' : '-') + pad(Math.floor(Math.abs(off) / 60)) + ':' + pad(Math.abs(off) % 60);\nconst ts = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) + 'T' +\n           pad(t.getHours()) + ':' + pad(t.getMinutes()) + ':' + pad(t.getSeconds()) + tz;\nconst ev = (p.kind === 'miss')\n  ? {type: 'MISSED', person: Number(k), slot: 1, reason: 'no_press', ts: ts}\n  : {type: 'TAKEN', person: Number(k), slot: 1, w_peak: 0.5, ts: ts};\nconst label = p.kind === 'ok' ? 'uống đúng giờ' : p.kind === 'late' ? 'uống muộn' : 'quên thuốc';\nreturn [{topic: 'pillbox/pb01/event', sim:true,payload: ev},\n        {payload: '🧪 Đã ghi sự kiện thử: ' + label + ' – người ' + k, color: '#1565c0'}];",
+    "name": "Xác nhận thủ công",
+    "func": "const {person,kind}=msg.payload||{}\nif(![1,2].includes(person)||!['ok','late','miss'].includes(kind))return null\nconst status=kind==='miss'?'missed':kind\nconst name=global.get('names')?.[person]||'Người '+person\nreturn [{topic:'manual_entry',payload:{person,status}},{payload:'Đã ghi nhận cho '+name}]",
     "outputs": 2,
     "timeout": 0,
     "noerr": 0,
@@ -2686,8 +2650,7 @@
     "y": 640,
     "wires": [
       [
-        "fn_history",
-        "fn_alert"
+        "fn_history"
       ],
       [
         "notif_l"
@@ -3207,6 +3170,59 @@
     "wires": [
       [
         "fn_dev"
+      ]
+    ]
+  },
+  {
+    "id": "pb_tick",
+    "type": "inject",
+    "z": "tab_log",
+    "name": "Kiểm tra lịch UTC+7",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "pb_tick",
+    "repeat": "1",
+    "once": true,
+    "onceDelay": "3",
+    "crontab": "",
+    "x": 160,
+    "y": 1020,
+    "wires": [
+      [
+        "fn_history"
+      ]
+    ]
+  },
+  {
+    "id": "pb_click",
+    "type": "link out",
+    "z": "tab_ctrl",
+    "mode": "link",
+    "name": "Ghi lần bấm",
+    "links": [
+      "pb_receive"
+    ],
+    "x": 765,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "pb_receive",
+    "type": "link in",
+    "z": "tab_log",
+    "links": [
+      "pb_click"
+    ],
+    "name": "Nhả tay",
+    "x": 245,
+    "y": 960,
+    "wires": [
+      [
+        "fn_history"
       ]
     ]
   }
