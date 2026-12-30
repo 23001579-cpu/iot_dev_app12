@@ -53,7 +53,7 @@ test('Sửa ngưỡng riêng từng người, chỉ cập nhật theo phản h�
 for(const [name,topic,data] of [
   ['Mất kết nối','status',{online:false}],
   ['Bản tin cũ','status',{online:true,ts:1600000000}],
-  ['Trạng thái bận','state',{mode:'PICK'}],
+  ['Trạng thái bận','state',{mode:'MOVE'}],
   ['Khóa khay','tray/1',{left:2,next:6,locked:true}],
   ['Mất tín hiệu cân','sensor/weight',{ready:false}],
   ['Trên đĩa có vật','sensor/weight',{ready:true,stable:true,zeroed:true,calibrated:true,empty:false,g:3}]
@@ -62,7 +62,8 @@ for(const [name,topic,data] of [
     const {act,from}=init();
     if(name==='Bản tin cũ')from('status',{online:false});
     from(topic,data);
-    assert.equal(act('dispense'),null);
+    if(topic==='sensor/weight')assert.ok(act('dispense'));
+    else assert.equal(act('dispense'),null);
   });
 }
 test('Không tự tăng bộ đếm khi yêu cầu nạp lại',()=>{
@@ -77,4 +78,19 @@ test('Lịch sử loại sự kiện lặp, giữ 7 lượt mỗi khay',()=>{
   from('event',{type:'TAKEN',person:1,ts:1710000009});
   assert.deepEqual(view().history.map(x=>x.length),[7,0]);
   assert.equal(view().history[0][1].ts,1710000008);
+});
+
+for (const mode of ['IDLE','CHECK','PICK']) test('Nhả tiếp khi không có cân ở '+mode,()=>{
+  const {act,from,view}=init();
+  from('sensor/weight',{ready:false});
+  from('state',{mode});
+  const stamp=JSON.parse(act('dispense').payload).stamp;
+  from('event',{type:'UNVERIFIED',person:1,ts:1710000000,stamp});
+  assert.equal(view().history[0][0].type,'UNVERIFIED');
+  assert.ok(act('dispense',{person:2}));
+});
+test('Nạp khay khi chưa có cân',()=>{
+  const {act,from}=init();
+  from('sensor/weight',{ready:false});
+  assert.ok(act('tray_reset',{confirm:true}));
 });
