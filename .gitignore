@@ -8,3 +8,7 @@ firmware/PB01/WifiPrivate.h
 node-red/.config*
 node-red/*_cred.json
 .env*
+
+LocalConfig.h
+*.key
+.pb01/
