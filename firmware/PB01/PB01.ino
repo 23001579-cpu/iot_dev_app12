@@ -1,5 +1,4 @@
-// PB01 — mô hình học tập với vật mẫu. Cấu hình trong firmware/README.md.
-#include "PB01Core.h"
-
-void setup() { pb::begin(); }
-void loop() { pb::tick(); }
+// ESP32 WROOM, Arduino ESP32 3.x
+#include "Pillbox.h"
+void setup(){initBox();}
+void loop(){tickBox();}
