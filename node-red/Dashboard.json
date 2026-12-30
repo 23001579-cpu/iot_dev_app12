@@ -1,0 +1,3213 @@
+[
+  {
+    "id": "ui_base",
+    "type": "ui-base",
+    "name": "Tủ thuốc thông minh",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "showPageTitle": true,
+    "navigationStyle": "default",
+    "titleBarStyle": "default"
+  },
+  {
+    "id": "ui_theme",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#00897b",
+      "bgPage": "#eeeeee",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cccccc"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "pg_home",
+    "type": "ui-page",
+    "name": "Home",
+    "ui": "ui_base",
+    "path": "/page1",
+    "icon": "home-circle-outline",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "pg_tray",
+    "type": "ui-page",
+    "name": "Khay thuốc",
+    "ui": "ui_base",
+    "path": "/page2",
+    "icon": "pill",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "pg_scale",
+    "type": "ui-page",
+    "name": "Cân",
+    "ui": "ui_base",
+    "path": "/page3",
+    "icon": "scale-balance",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "order": 3,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "pg_sched",
+    "type": "ui-page",
+    "name": "Lịch & Người dùng",
+    "ui": "ui_base",
+    "path": "/page4",
+    "icon": "calendar-clock",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "order": 4,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "pg_ctrl",
+    "type": "ui-page",
+    "name": "Điều khiển",
+    "ui": "ui_base",
+    "path": "/page5",
+    "icon": "gamepad-variant-outline",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "order": 5,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "pg_log",
+    "type": "ui-page",
+    "name": "Lịch sử lấy thuốc",
+    "ui": "ui_base",
+    "path": "/page6",
+    "icon": "history",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "order": 6,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "g_clock",
+    "type": "ui-group",
+    "name": "Home",
+    "page": "pg_home",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_dev",
+    "type": "ui-group",
+    "name": "Thiết bị",
+    "page": "pg_home",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_mqtt",
+    "type": "ui-group",
+    "name": "Status",
+    "page": "pg_home",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_today",
+    "type": "ui-group",
+    "name": "Lịch uống thuốc",
+    "page": "pg_home",
+    "width": "12",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_tray1",
+    "type": "ui-group",
+    "name": "Khay người 1",
+    "page": "pg_tray",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_tray2",
+    "type": "ui-group",
+    "name": "Khay người 2",
+    "page": "pg_tray",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_wnow",
+    "type": "ui-group",
+    "name": "Tín hiệu cân",
+    "page": "pg_scale",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_wstat",
+    "type": "ui-group",
+    "name": "Trạng thái cân",
+    "page": "pg_scale",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_c_dev",
+    "type": "ui-group",
+    "name": "Thiết bị",
+    "page": "pg_ctrl",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_c_disp",
+    "type": "ui-group",
+    "name": "Nhả thuốc",
+    "page": "pg_ctrl",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_c_tray",
+    "type": "ui-group",
+    "name": "Nạp thuốc / đặt lại khay",
+    "page": "pg_ctrl",
+    "width": "12",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_p1",
+    "type": "ui-group",
+    "name": "Người 1",
+    "page": "pg_sched",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_p2",
+    "type": "ui-group",
+    "name": "Người 2",
+    "page": "pg_sched",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_save",
+    "type": "ui-group",
+    "name": "Lưu cài đặt",
+    "page": "pg_sched",
+    "width": "12",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_h1",
+    "type": "ui-group",
+    "name": "Người 1",
+    "page": "pg_log",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_h2",
+    "type": "ui-group",
+    "name": "Người 2",
+    "page": "pg_log",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_hsim",
+    "type": "ui-group",
+    "name": "Thử nghiệm (không cần thiết bị)",
+    "page": "pg_log",
+    "width": "12",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "tab_home",
+    "type": "tab",
+    "label": "Home",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c_home",
+    "type": "comment",
+    "z": "tab_home",
+    "name": "Trạng thái thiết bị & thẻ người dùng",
+    "info": "",
+    "x": 160,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "in_status",
+    "type": "link in",
+    "z": "tab_home",
+    "name": "pillbox/pb01/status",
+    "topic": "pillbox/pb01/status",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "fn_dev"
+      ]
+    ],
+    "links": [
+      "send_in_status"
+    ]
+  },
+  {
+    "id": "in_state",
+    "type": "link in",
+    "z": "tab_home",
+    "name": "pillbox/pb01/state",
+    "topic": "pillbox/pb01/state",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 180,
+    "wires": [
+      [
+        "fn_dev",
+        "fn_cards"
+      ]
+    ],
+    "links": [
+      "send_in_state"
+    ]
+  },
+  {
+    "id": "in_cfg_h",
+    "type": "link in",
+    "z": "tab_home",
+    "name": "pillbox/pb01/config/persons",
+    "topic": "pillbox/pb01/config/persons",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 300,
+    "wires": [
+      [
+        "fn_cards"
+      ]
+    ],
+    "links": [
+      "send_in_cfg_h"
+    ]
+  },
+  {
+    "id": "fn_dev",
+    "type": "function",
+    "z": "tab_home",
+    "name": "Thiết bị",
+    "func": "if(msg.topic.endsWith('/status'))global.set('seen',Number(msg.payload.ts)*1000);\nconst t = String(msg.topic || '').replace('pillbox/pb01/', '');\nconst p = msg.payload;\nlet dev = global.get('dev') || {online: false, rssi: '', fw: '', state: '', person: ''};\nif (t === 'status') {\n  if (typeof p === 'string') {\n    dev.online = p.toLowerCase().includes('online');\n  } else if (p && typeof p === 'object') {\n    dev.online = p.online === true || String(p.online || p.status || p.mode || p.state || '').toLowerCase() === 'online';\n    dev.rssi = (p.rssi !== undefined) ? p.rssi : dev.rssi;\n    dev.fw = p.fw || dev.fw;\n  }\n} else if (t === 'state') {\n  if (p && typeof p === 'object') { dev.state = String(p.mode || p.state || ''); dev.person = p.person || ''; }\n  else dev.state = String(p);\n}\nif(!(Math.abs(Date.now()-global.get('seen'))<30000)){dev.online=false;dev.state='Mất kết nối';dev.person='';dev.rssi=''}\nelse if(t==='check')return null;\nglobal.set('dev', dev);\nmsg.payload = dev;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "tpl_dev"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_dev",
+    "type": "ui-template",
+    "z": "tab_home",
+    "group": "g_dev",
+    "page": "",
+    "ui": "",
+    "name": "Thiết bị",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"dev-container\">\n    <p class=\"dev-status\" :class=\"{ online: dev.online, offline: !dev.online }\">\n      {{ dev.online ? 'ONLINE' : 'OFFLINE' }}\n    </p>\n    <p class=\"dev-line\">RSSI: <b>{{ dev.rssi !== '' ? dev.rssi + ' dBm' : '--' }}</b></p>\n    <p class=\"dev-line\">Firmware: <b>{{ dev.fw || '--' }}</b></p>\n    <p class=\"dev-line\">Trạng thái: <b>{{ dev.state || '--' }}</b>\n      <span v-if=\"dev.person\"> (người {{ dev.person }})</span></p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { dev: { online: false, rssi: '', fw: '', state: '', person: '' } };\n  },\n  mounted() {\n    this.$watch(\"msg\", (newMsg) => {\n      if (newMsg && newMsg.payload && typeof newMsg.payload === 'object') {\n        this.dev = newMsg.payload;\n      }\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.dev-container { font-family: Arial, sans-serif; padding: 4px 0; }\n.dev-status { font-size: 28px; font-weight: bold; text-align: center; margin: 0 0 8px 0; transition: color .3s ease; }\n.dev-status.online { color: green; }\n.dev-status.offline { color: red; }\n.dev-line { font-size: 15px; margin: 2px 0; color: #444; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "fn_cards",
+    "type": "function",
+    "z": "tab_home",
+    "name": "Thuốc và giờ uống",
+    "func": "const t=String(msg.topic||'').replace('pillbox/pb01/','')\nconst p=msg.payload\nif(!p || typeof p!=='object')return null\nconst cards=global.get('cards')||{}\nfor(const k of ['1','2']){\n const old=cards[k]||{}\n const person=t==='state'?p.people?.[k]:t==='config/persons'?p[k]:null\n const slot=(t==='schedule/set'||t==='schedule/active'||t==='home/hours')?p.slots?.find(s=>String(s.person)===k):null\n cards[k]={name:person?.name??old.name??'',drug:person?.drug??old.drug??'',hour:slot?.time??old.hour??''}\n}\nglobal.set('cards',cards)\nreturn {payload:cards}",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "const cards=global.get('cards')||{}\nconst draft=global.get('sched')||{}\nfor(const k of ['1','2']){\n const c=cards[k]||{}\n cards[k]={name:c.name||'',drug:c.drug||'',hour:c.hour||draft[k]?.[0]||String(c.remind||'').match(/[0-9]{2}:[0-9]{2}/)?.[0]||''}\n}\nglobal.set('cards',cards)\nnode.send({payload:cards})",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 240,
+    "wires": [
+      [
+        "tpl_cards"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_cards",
+    "type": "ui-template",
+    "z": "tab_home",
+    "group": "g_today",
+    "page": "",
+    "ui": "",
+    "name": "Lịch uống thuốc",
+    "order": 1,
+    "width": 12,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"pb-schedules\">\n    <section v-for=\"k in ['1','2']\" :key=\"k\" class=\"pb-person\">\n      <strong>{{ msg?.payload?.[k]?.name?.trim() || ('Người ' + k) }}</strong>\n      <div class=\"pb-detail\"><span>Loại thuốc</span><b>{{ msg?.payload?.[k]?.drug || '—' }}</b></div>\n      <div class=\"pb-detail\"><span>Giờ uống</span><b>{{ msg?.payload?.[k]?.hour || '—' }}</b></div>\n    </section>\n  </div>\n</template>\n<style scoped>\n.pb-schedules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px;width:100%}\n.pb-person{padding:16px 20px;background:#eef8f6;border-radius:12px;border-left:4px solid #087e72;color:#124842}\n.pb-person:nth-child(2){background:#f0f5ff;border-color:#4069b1;color:#203f78}\n.pb-person strong{overflow-wrap:anywhere;font-size:19px}\n.pb-detail{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:10px}\n.pb-detail span{white-space:nowrap;font-size:14px}\n.pb-detail b{text-align:right;overflow-wrap:anywhere;font-size:17px;font-variant-numeric:tabular-nums}\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tpl_clock",
+    "type": "ui-template",
+    "z": "tab_home",
+    "group": "g_clock",
+    "page": "",
+    "ui": "",
+    "name": "Home",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"main-container\">\n    <div class=\"clock-box\"><p class=\"clock\">{{ time }}</p></div>\n    <hr class=\"divider\" />\n    <div class=\"author-box-left\"><p class=\"author\">Sinh viên thực hiện:</p></div>\n    <div class=\"author-box\"><p class=\"name\">Vũ Việt Anh – 23001579</p></div>\n    <hr class=\"divider\" />\n    <div class=\"author-box-left\"><p class=\"author\">Giảng viên hướng dẫn:</p></div>\n    <div class=\"author-box\"><p class=\"name\">Nguyễn Anh Tuấn</p></div>\n    <hr class=\"divider\" />\n    <div class=\"author-box-left\"><p class=\"author\">Tủ thuốc thông minh 2 tầng</p></div>\n    <div class=\"github-box\"><p class=\"github\">GitHub: <a href=\"https://github.com/23001579-cpu/iot_dev_app12\" target=\"_blank\">23001579-cpu/iot_dev_app12</a></p></div>\n  </div>\n</template>\n\n<script>\nexport default {\n  name: \"ClockWithInfo\",\n  data() { return { time: this.getCurrentTime() }; },\n  methods: {\n    getCurrentTime() {\n      const now = new Date();\n      const h = String(now.getHours()).padStart(2, \"0\");\n      const m = String(now.getMinutes()).padStart(2, \"0\");\n      const s = String(now.getSeconds()).padStart(2, \"0\");\n      return `${h}:${m}:${s}`;\n    },\n    updateTime() { this.time = this.getCurrentTime(); },\n  },\n  mounted() { this.interval = setInterval(this.updateTime, 1000); },\n  beforeDestroy() { clearInterval(this.interval); },\n};\n</script>\n\n<style scoped>\n.main-container { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; background-color: #fff; box-sizing: border-box; }\n.clock-box { display: flex; justify-content: center; align-items: center; width: 100%; padding: 8px; box-shadow: 0 4px 8px rgba(0,0,0,.1); }\n.clock { font-size: 3rem; font-family: 'Courier New', Courier, monospace; font-weight: bold; color: #333; margin: 0; }\n.divider { width: 100%; border: none; height: 2px; background-color: #ccc; }\n.author-box-left { text-align: left; width: 100%; }\n.author { font-size: 1rem; font-family: Arial, sans-serif; color: #000; margin: 0; }\n.author-box { text-align: center; }\n.name { font-size: 1.4rem; font-family: Arial, sans-serif; font-style: italic; font-weight: bold; color: #333; margin: 0; }\n.github-box { text-align: left; width: 100%; }\n.github { font-size: 1rem; font-family: Arial, sans-serif; color: #555; margin: 0; }\n.github a { color: #0073e6; text-decoration: none; }\n.github a:hover { text-decoration: underline; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 60,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c_hb",
+    "type": "comment",
+    "z": "tab_home",
+    "name": "Check MQTT Broker (heartbeat)",
+    "info": "",
+    "x": 160,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "fn_timeout",
+    "type": "function",
+    "z": "tab_home",
+    "name": "Timeout 5s",
+    "func": "const ok=msg.status.fill==='green'; global.set('mqttOk',ok);return {payload:ok?'Connected':'Disconnected'}",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 540,
+    "wires": [
+      [
+        "tpl_mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_mqtt",
+    "type": "ui-template",
+    "z": "tab_home",
+    "group": "g_mqtt",
+    "page": "",
+    "ui": "",
+    "name": "Check MQTT",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"mqtt-status-container\">\n    <p class=\"mqtt-label\">MQTT (Node-RED ↔ MQTT TLS nội bộ)</p>\n    <p class=\"mqtt-status\" :class=\"{ connected: status === 'Connected', disconnected: status !== 'Connected' }\">\n      {{ status === 'Connected' ? 'Connected' : 'Disconnect' }}\n    </p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { status: \"\" }; },\n  mounted() {\n    this.$watch(\"msg\", (newMsg) => {\n      if (newMsg && newMsg.payload) { this.status = newMsg.payload; }\n    });\n  },\n};\n</script>\n\n<style scoped>\n.mqtt-status-container { display: flex; flex-direction: column; justify-content: center; padding: 0; font-family: Arial, sans-serif; }\n.mqtt-label { font-size: 16px; font-weight: bold; color: black; text-align: left; margin: 0; padding-top: 5px; }\n.mqtt-status { font-size: 24px; font-weight: bold; text-align: center; margin: 0; transition: color .3s ease; }\n.mqtt-status.connected { color: green; }\n.mqtt-status.disconnected { color: red; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 540,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "in_sched_h",
+    "type": "link in",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/set",
+    "topic": "pillbox/pb01/schedule/set",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 360,
+    "wires": [
+      [
+        "fn_cards"
+      ]
+    ],
+    "links": [
+      "send_in_sched_h"
+    ]
+  },
+  {
+    "id": "in_active_h",
+    "type": "link in",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/active",
+    "topic": "pillbox/pb01/schedule/active",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 420,
+    "wires": [
+      [
+        "fn_cards"
+      ]
+    ],
+    "links": [
+      "send_in_active_h"
+    ]
+  },
+  {
+    "id": "li_cards",
+    "type": "link in",
+    "z": "tab_home",
+    "name": "Từ trang Lịch",
+    "links": [
+      "lo_cards"
+    ],
+    "x": 260,
+    "y": 300,
+    "wires": [
+      [
+        "fn_cards"
+      ]
+    ]
+  },
+  {
+    "id": "tab_tray",
+    "type": "tab",
+    "label": "Khay thuốc",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c_tray",
+    "type": "comment",
+    "z": "tab_tray",
+    "name": "Số liều còn lại của từng khay",
+    "info": "",
+    "x": 160,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "in_tray1",
+    "type": "link in",
+    "z": "tab_tray",
+    "name": "pillbox/pb01/tray/1",
+    "topic": "pillbox/pb01/tray/1",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "fn_tray"
+      ]
+    ],
+    "links": [
+      "send_in_tray1"
+    ]
+  },
+  {
+    "id": "in_tray2",
+    "type": "link in",
+    "z": "tab_tray",
+    "name": "pillbox/pb01/tray/2",
+    "topic": "pillbox/pb01/tray/2",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 180,
+    "wires": [
+      [
+        "fn_tray"
+      ]
+    ],
+    "links": [
+      "send_in_tray2"
+    ]
+  },
+  {
+    "id": "fn_tray",
+    "type": "function",
+    "z": "tab_tray",
+    "name": "Số liều còn lại",
+    "func": "const p = msg.payload;\nlet left = (typeof p === 'number') ? p : Number(p && (p.left ?? p.remaining));\nif (!isFinite(left)) return [null, null];\nleft = Math.max(0, Math.min(8, left));\nconst person = String(msg.topic).split('/').pop();\nconst out = {payload: {left: left, next:p.next||1, lock:typeof p===\"number\"?\" • Giả lập\":p.firstFill?\" • Chờ nạp lần đầu\":p.locked?\" • Khóa theo lịch\":\"\", low: left <= 2}};\nreturn person === '1' ? [out, null] : [null, out];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "tpl_tray1",
+        "tray_line1"
+      ],
+      [
+        "tpl_tray2",
+        "tray_line2"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_tray1",
+    "type": "ui-template",
+    "z": "tab_tray",
+    "group": "g_tray1",
+    "page": "",
+    "ui": "",
+    "name": "Khay người 1",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"tray-container\">\n    <div class=\"tray\">\n      <div v-for=\"i in 7\" :key=\"i\" class=\"slot\" :class=\"{ filled: left !== null && (i-next+8)%8 < left }\">{{ i }}</div><div class=\"slot rest\" :class=\"{ filled: capacity === 8 }\">{{ capacity === 8 ? 8 : 'Nghỉ' }}</div>\n    </div>\n    <p class=\"tray-text\">\n      <template v-if=\"left !== null\">Còn {{ left }}/{{ capacity }} ô</template><template v-else>Chờ dữ liệu khay</template>\n    </p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { left: null, next: 1, low: false }; },\n  computed: { capacity() { return this.left > 0 && this.next + this.left > 8 ? 8 : 7; } },\n  mounted() {\n    this.$watch(\"msg\", (newMsg) => {\n      if (newMsg && newMsg.payload && typeof newMsg.payload === 'object') {\n        this.next = newMsg.payload.next || 1; this.left = newMsg.payload.left;\n        this.low = newMsg.payload.low;\n      }\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.tray-container { font-family: Arial, sans-serif; }\n.tray { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }\n.slot { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #bbb; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #bbb; transition: all .3s ease; }\n.slot.filled { background: #00897b; border-color: #00897b; color: #fff; }\n.tray-text { text-align: center; font-size: 18px; font-weight: bold; margin: 4px 0; color: #333; }\n.slot.rest { width:54px; border-radius:22px; font-size:14px; }\n.slot.rest:not(.filled) { border-style:dashed; color:#617080; }\n@media(max-width:540px){ .tray{gap:4px} .slot{width:clamp(24px,8vw,36px);height:clamp(24px,8vw,36px);font-size:12px} .slot.rest{width:40px} .tray-text{font-size:16px} }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tpl_tray2",
+    "type": "ui-template",
+    "z": "tab_tray",
+    "group": "g_tray2",
+    "page": "",
+    "ui": "",
+    "name": "Khay người 2",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"tray-container\">\n    <div class=\"tray\">\n      <div v-for=\"i in 7\" :key=\"i\" class=\"slot\" :class=\"{ filled: left !== null && (i-next+8)%8 < left }\">{{ i }}</div><div class=\"slot rest\" :class=\"{ filled: capacity === 8 }\">{{ capacity === 8 ? 8 : 'Nghỉ' }}</div>\n    </div>\n    <p class=\"tray-text\">\n      <template v-if=\"left !== null\">Còn {{ left }}/{{ capacity }} ô</template><template v-else>Chờ dữ liệu khay</template>\n    </p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { left: null, next: 1, low: false }; },\n  computed: { capacity() { return this.left > 0 && this.next + this.left > 8 ? 8 : 7; } },\n  mounted() {\n    this.$watch(\"msg\", (newMsg) => {\n      if (newMsg && newMsg.payload && typeof newMsg.payload === 'object') {\n        this.next = newMsg.payload.next || 1; this.left = newMsg.payload.left;\n        this.low = newMsg.payload.low;\n      }\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.tray-container { font-family: Arial, sans-serif; }\n.tray { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }\n.slot { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #bbb; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #bbb; transition: all .3s ease; }\n.slot.filled { background: #00897b; border-color: #00897b; color: #fff; }\n.tray-text { text-align: center; font-size: 18px; font-weight: bold; margin: 4px 0; color: #333; }\n.slot.rest { width:54px; border-radius:22px; font-size:14px; }\n.slot.rest:not(.filled) { border-style:dashed; color:#617080; }\n@media(max-width:540px){ .tray{gap:4px} .slot{width:clamp(24px,8vw,36px);height:clamp(24px,8vw,36px);font-size:12px} .slot.rest{width:40px} .tray-text{font-size:16px} }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "txt_tray1",
+    "type": "ui-text",
+    "z": "tab_tray",
+    "group": "g_tray1",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "Số liều người 1",
+    "label": "Bộ đếm • ",
+    "format": "{{msg.payload}}",
+    "layout": "row-center",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "x": 680,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "txt_tray2",
+    "type": "ui-text",
+    "z": "tab_tray",
+    "group": "g_tray2",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "Số liều người 2",
+    "label": "Bộ đếm • ",
+    "format": "{{msg.payload}}",
+    "layout": "row-center",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "x": 680,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "tab_scale",
+    "type": "tab",
+    "label": "Cân",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c_scale",
+    "type": "comment",
+    "z": "tab_scale",
+    "name": "Loadcell HX711: gauge + biểu đồ + cờ ổn định",
+    "info": "",
+    "x": 160,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "in_weight",
+    "type": "link in",
+    "z": "tab_scale",
+    "name": "pillbox/pb01/sensor/weight",
+    "topic": "pillbox/pb01/sensor/weight",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "fn_weight"
+      ]
+    ],
+    "links": [
+      "send_in_weight"
+    ]
+  },
+  {
+    "id": "fn_weight",
+    "type": "function",
+    "z": "tab_scale",
+    "name": "Khối lượng",
+    "func": "const p=msg.payload\nif(!p?.ready)return [{payload:'HX711 chưa sẵn sàng'},{payload:'—'},{payload:0}]\nconst raw=p.relative===true||(!('relative' in p)&&!p.g)\nconst val=raw?(p.delta_adc??p.raw):p.g\nconst unit=raw?' ADC':' g'\nconst ready=raw?p.delta_adc!=null:p.g!=null\n\nlet state=p.stable?'Ổn định':'Đang dao động'\nif(!ready)state+=' • Chưa có mốc đĩa trống'\nelse if(raw)state+=' • Mốc trống ±'+p.empty_adc+' ADC • Ngưỡng rơi '+p.drop_adc+' ADC'\nconst value=ready?val:p.raw\nconst ratio=ready&&raw&&p.drop_adc?Math.min(100,Math.round(100*Math.abs(val)/p.drop_adc)):0\nreturn [{payload:state},{payload:Number(value.toFixed(2))+(ready?unit:' ADC gốc')},{payload:ratio}]",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "txt_stable"
+      ],
+      [
+        "txt_w"
+      ],
+      [
+        "gauge_w"
+      ]
+    ]
+  },
+  {
+    "id": "gauge_w",
+    "type": "ui-gauge",
+    "z": "tab_scale",
+    "name": "Độ lệch so với ngưỡng ADC",
+    "group": "g_wnow",
+    "order": 1,
+    "width": 6,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Ngưỡng ADC",
+    "units": "%",
+    "icon": "scale-balance",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#1976d2"
+      },
+      {
+        "from": "100",
+        "color": "#2e7d32"
+      }
+    ],
+    "min": 0,
+    "max": "100",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 680,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "txt_w",
+    "type": "ui-text",
+    "z": "tab_scale",
+    "group": "g_wnow",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Khối lượng (g)",
+    "label": "Số đọc",
+    "format": "{{msg.payload}}",
+    "layout": "row-center",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "x": 680,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "txt_stable",
+    "type": "ui-text",
+    "z": "tab_scale",
+    "group": "g_wstat",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Cờ ổn định",
+    "label": "Cân: ",
+    "format": "{{msg.payload}}",
+    "layout": "row-center",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "x": 680,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "tab_sched",
+    "type": "tab",
+    "label": "Lịch & Người dùng",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c_sched",
+    "type": "comment",
+    "z": "tab_sched",
+    "name": "Sửa tên / thuốc / giờ nhắc từng người → bấm Lưu (gửi retain)",
+    "info": "",
+    "x": 260,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "ti_name1",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Tên",
+    "label": "Tên",
+    "group": "g_p1",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "topic": "name1",
+    "topicType": "str",
+    "mode": "text",
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 80,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_drug1",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Thuốc",
+    "label": "Thuốc",
+    "group": "g_p1",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "topic": "drug1",
+    "topicType": "str",
+    "mode": "text",
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 130,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_min1",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Ngưỡng min_g (g)",
+    "label": "Ngưỡng khối lượng (g)",
+    "group": "g_p1",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "topic": "min1",
+    "topicType": "str",
+    "mode": "number",
+    "tooltip": "",
+    "delay": 0,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 180,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_time1",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Giờ nhắc uống",
+    "label": "Giờ nhắc uống",
+    "group": "g_p1",
+    "order": 4,
+    "width": 0,
+    "height": 0,
+    "topic": "time1",
+    "topicType": "str",
+    "mode": "time",
+    "tooltip": "",
+    "delay": 0,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 230,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "sw_en1",
+    "type": "ui-switch",
+    "z": "tab_sched",
+    "name": "Bật nhắc",
+    "label": "Bật nhắc",
+    "group": "g_p1",
+    "order": 5,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "decouple": "false",
+    "topic": "en1",
+    "topicType": "str",
+    "style": "",
+    "className": "",
+    "evaluate": "true",
+    "onvalue": true,
+    "onvalueType": "bool",
+    "onicon": "check",
+    "oncolor": "green",
+    "offvalue": false,
+    "offvalueType": "bool",
+    "officon": "close",
+    "offcolor": "grey",
+    "animate": false,
+    "tooltip": "",
+    "x": 200,
+    "y": 280,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_name2",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Tên",
+    "label": "Tên",
+    "group": "g_p2",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "topic": "name2",
+    "topicType": "str",
+    "mode": "text",
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 330,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_drug2",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Thuốc",
+    "label": "Thuốc",
+    "group": "g_p2",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "topic": "drug2",
+    "topicType": "str",
+    "mode": "text",
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 380,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_min2",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Ngưỡng min_g (g)",
+    "label": "Ngưỡng khối lượng (g)",
+    "group": "g_p2",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "topic": "min2",
+    "topicType": "str",
+    "mode": "number",
+    "tooltip": "",
+    "delay": 0,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 430,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "ti_time2",
+    "type": "ui-text-input",
+    "z": "tab_sched",
+    "name": "Giờ nhắc uống",
+    "label": "Giờ nhắc uống",
+    "group": "g_p2",
+    "order": 4,
+    "width": 0,
+    "height": 0,
+    "topic": "time2",
+    "topicType": "str",
+    "mode": "time",
+    "tooltip": "",
+    "delay": 0,
+    "passthru": false,
+    "sendOnBlur": true,
+    "sendOnEnter": true,
+    "clearable": false,
+    "icon": "",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside",
+    "className": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 200,
+    "y": 480,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "sw_en2",
+    "type": "ui-switch",
+    "z": "tab_sched",
+    "name": "Bật nhắc",
+    "label": "Bật nhắc",
+    "group": "g_p2",
+    "order": 5,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "decouple": "false",
+    "topic": "en2",
+    "topicType": "str",
+    "style": "",
+    "className": "",
+    "evaluate": "true",
+    "onvalue": true,
+    "onvalueType": "bool",
+    "onicon": "check",
+    "oncolor": "green",
+    "offvalue": false,
+    "offvalueType": "bool",
+    "officon": "close",
+    "offcolor": "grey",
+    "animate": false,
+    "tooltip": "",
+    "x": 200,
+    "y": 530,
+    "wires": [
+      [
+        "fn_draft"
+      ]
+    ]
+  },
+  {
+    "id": "fn_draft",
+    "type": "function",
+    "z": "tab_sched",
+    "name": "Lưu tạm giá trị",
+    "func": "// Mỗi widget gửi msg.topic = tên trường (name1, time2, en1 ...)\nconst d = flow.get('draft') || {};\nd[msg.topic] = msg.payload;\nflow.set('draft', d);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b_save",
+    "type": "ui-button",
+    "z": "tab_sched",
+    "group": "g_save",
+    "name": "Lưu thay đổi",
+    "label": "💾 Lưu thay đổi",
+    "order": 1,
+    "width": "6",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "save",
+    "payloadType": "str",
+    "topic": "save",
+    "topicType": "str",
+    "buttonColor": "green",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 200,
+    "y": 620,
+    "wires": [
+      [
+        "fn_save"
+      ]
+    ]
+  },
+  {
+    "id": "fn_save",
+    "type": "function",
+    "z": "tab_sched",
+    "name": "Kiểm tra & gửi cấu hình",
+    "func": "const d = flow.get('draft') || {};\nconst re = /^([01]\\d|2[0-3]):[0-5]\\d$/;\nconst note = (t, c) => ({payload: t, color: c || '#c62828'});\nconst fail = (t) => [null, null, note(t), null];\nconst cl = o => JSON.parse(JSON.stringify(o));\n\nif(!global.get('mqttOk'))return fail('Kết nối MQTT để lưu');\nconst cfg = {}, slots = [];\nfor (const k of ['1','2']) {\n  const name = String(d['name' + k] || '').trim() || ('Người ' + k);\n  const drug = String(d['drug' + k] || '').trim();\n  const min = Number(d['min' + k]);\n  const time = String(d['time' + k] || '');\n  if (!(min >= 0.15 && min <= 500)) return fail('Người ' + k + ': nhập ngưỡng min_g (g) từ 0,15 đến 500');\n  if (!re.test(time)) return fail('Người ' + k + ': chọn giờ nhắc uống');\n  cfg[k] = {name: name, drug: drug, min_g: min};\n  slots.push({id: Number(k), person: Number(k), time: time, enabled: !!d['en' + k]});\n}\nconst toMin = s => parseInt(s.slice(0, 2)) * 60 + parseInt(s.slice(3));\nconst gap = Math.abs(toMin(slots[0].time) - toMin(slots[1].time));\nconst close = slots[0].enabled && slots[1].enabled && Math.min(gap, 1440 - gap) < 10;\n\nif(Buffer.byteLength(JSON.stringify(cfg))>=768)return fail('Tên quá dài');\nconst sched = {slots: slots};\nconst notes = [(global.get('mqttOk') === false)\n  ? note('⚠ Đã lưu trên dashboard nhưng chưa nối được broker nên chưa gửi xuống thiết bị', '#ef6c00')\n  : note('Đã gửi cấu hình', '#2e7d32')];\nif (close) notes.push(note('⚠ Hai giờ nhắc cách nhau dưới 10 phút, thiết bị phục vụ tuần tự'));\n\nreturn [\n  {topic: 'pillbox/pb01/config/persons', payload: cl(cfg)},\n  {topic: 'pillbox/pb01/schedule/set', payload: cl(sched)},\n  notes,\n  [{topic: 'pillbox/pb01/config/persons', payload: cl(cfg)}, {topic: 'pillbox/pb01/schedule/set', payload: cl(sched)}]\n];",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "const draft=flow.get('draft')\nif(draft){\n const slots=[1,2].map(person=>({person,time:draft['time'+person]})).filter(s=>s.time)\n if(slots.length)node.send([null,null,null,{topic:'home/hours',payload:{slots}}])\n}",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 620,
+    "wires": [
+      [
+        "out_retain"
+      ],
+      [
+        "out_retain"
+      ],
+      [
+        "notif_s"
+      ],
+      [
+        "lo_cards"
+      ]
+    ]
+  },
+  {
+    "id": "out_retain",
+    "type": "mqtt out",
+    "z": "tab_sched",
+    "name": "Publish (retain)",
+    "topic": "",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "pbmq",
+    "x": 780,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "notif_s",
+    "type": "ui-notification",
+    "z": "tab_sched",
+    "ui": "ui_base",
+    "position": "top right",
+    "colorDefault": true,
+    "color": "#000000",
+    "displayTime": "6",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Đóng",
+    "allowConfirm": false,
+    "confirmText": "Xác nhận",
+    "raw": false,
+    "className": "",
+    "name": "Thông báo",
+    "x": 780,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "lo_cards",
+    "type": "link out",
+    "z": "tab_sched",
+    "name": "Cập nhật thẻ Home",
+    "mode": "link",
+    "links": [
+      "li_cards",
+      "li_hist"
+    ],
+    "x": 780,
+    "y": 700,
+    "wires": []
+  },
+  {
+    "id": "c_pre",
+    "type": "comment",
+    "z": "tab_sched",
+    "name": "Điền sẵn form từ dữ liệu retained trên broker",
+    "info": "",
+    "x": 260,
+    "y": 800,
+    "wires": []
+  },
+  {
+    "id": "in_cfg_s",
+    "type": "link in",
+    "z": "tab_sched",
+    "name": "pillbox/pb01/config/persons",
+    "topic": "pillbox/pb01/config/persons",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 860,
+    "wires": [
+      [
+        "fn_prefill_cfg"
+      ]
+    ],
+    "links": [
+      "send_in_cfg_s"
+    ]
+  },
+  {
+    "id": "fn_prefill_cfg",
+    "type": "function",
+    "z": "tab_sched",
+    "name": "Điền tên/thuốc/min_g",
+    "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') return null;\nconst d = flow.get('draft') || {};\nconst outs = [];\nfor (const k of ['1','2']) {\n  for (const [f, src] of [['name','name'], ['drug','drug'], ['min','min_g']]) {\n    const v = p[k] && p[k][src];\n    if (v === undefined) { outs.push(null); continue; }\n    d[f + k] = v;\n    outs.push({topic: f + k, payload: v});\n  }\n}\nflow.set('draft', d);\nreturn outs;",
+    "outputs": 6,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 860,
+    "wires": [
+      [
+        "ti_name1"
+      ],
+      [
+        "ti_drug1"
+      ],
+      [
+        "ti_min1"
+      ],
+      [
+        "ti_name2"
+      ],
+      [
+        "ti_drug2"
+      ],
+      [
+        "ti_min2"
+      ]
+    ]
+  },
+  {
+    "id": "in_sched_set",
+    "type": "link in",
+    "z": "tab_sched",
+    "name": "pillbox/pb01/schedule/set",
+    "topic": "pillbox/pb01/schedule/set",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 940,
+    "wires": [
+      [
+        "fn_prefill_sched"
+      ]
+    ],
+    "links": [
+      "send_in_sched_set"
+    ]
+  },
+  {
+    "id": "fn_prefill_sched",
+    "type": "function",
+    "z": "tab_sched",
+    "name": "Điền giờ nhắc",
+    "func": "const p = msg.payload;\nif (!p || !Array.isArray(p.slots)) return null;\nconst d = flow.get('draft') || {};\nconst o = {};\nfor (const s of p.slots) {\n  const k = String(s.person);\n  d['time' + k] = s.time;\n  d['en' + k] = !!s.enabled;\n  o['time' + k] = {topic: 'time' + k, payload: s.time};\n  o['en' + k] = {topic: 'en' + k, payload: !!s.enabled};\n}\nflow.set('draft', d);\nreturn [o.time1 || null, o.en1 || null, o.time2 || null, o.en2 || null];",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 940,
+    "wires": [
+      [
+        "ti_time1"
+      ],
+      [
+        "sw_en1"
+      ],
+      [
+        "ti_time2"
+      ],
+      [
+        "sw_en2"
+      ]
+    ]
+  },
+  {
+    "id": "tab_ctrl",
+    "type": "tab",
+    "label": "Điều khiển",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c_ctrl",
+    "type": "comment",
+    "z": "tab_ctrl",
+    "name": "Lệnh điều khiển: QoS 1, KHÔNG retain",
+    "info": "",
+    "x": 160,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "out_cmd",
+    "type": "mqtt out",
+    "z": "tab_ctrl",
+    "name": "Publish lệnh",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "pbmq",
+    "x": 940,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "b_sil",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_dev",
+    "name": "Tắt còi",
+    "label": "Tắt còi",
+    "order": 1,
+    "width": "6",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\":1}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/silence",
+    "topicType": "str",
+    "buttonColor": "orange",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 180,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_d1",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_disp",
+    "name": "Nhả thuốc 1",
+    "label": "Nhả thuốc 1",
+    "order": 1,
+    "width": "3",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "Không kiểm tra cân. Chỉ thử với vật mẫu.",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\":1}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/dispense",
+    "topicType": "str",
+    "buttonColor": "green",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 300,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_d2",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_disp",
+    "name": "Nhả thuốc 2",
+    "label": "Nhả thuốc 2",
+    "order": 2,
+    "width": "3",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "Không kiểm tra cân. Chỉ thử với vật mẫu.",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\":2}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/dispense",
+    "topicType": "str",
+    "buttonColor": "green",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 360,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_r1",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_tray",
+    "name": "Khay 1 • Xác nhận nạp đủ 7 ô",
+    "label": "Khay 1 • Xác nhận nạp đủ 7 ô",
+    "order": 1,
+    "width": "6",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "Chỉ xác nhận khi đã nạp 7 ô, để trống ô nghỉ và căn đúng mốc.",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\":1,\"left\":7,\"aligned\":true}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/tray_reset",
+    "topicType": "str",
+    "buttonColor": "orange",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 420,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_r2",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_tray",
+    "name": "Khay 2 • Xác nhận nạp đủ 7 ô",
+    "label": "Khay 2 • Xác nhận nạp đủ 7 ô",
+    "order": 2,
+    "width": "6",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "Chỉ xác nhận khi đã nạp 7 ô, để trống ô nghỉ và căn đúng mốc.",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\":2,\"left\":7,\"aligned\":true}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/tray_reset",
+    "topicType": "str",
+    "buttonColor": "orange",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 480,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_jm",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_tray",
+    "name": "◀ Vi chỉnh -20",
+    "label": "Khay 1 • ◀ Vi chỉnh -20",
+    "order": 3,
+    "width": "3",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"steps\":-20,\"person\":1}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/jog",
+    "topicType": "str",
+    "buttonColor": "blue",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 540,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_jp",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_tray",
+    "name": "Vi chỉnh +20 ▶",
+    "label": "Khay 1 • Vi chỉnh +20 ▶",
+    "order": 4,
+    "width": "3",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"steps\":20,\"person\":1}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/jog",
+    "topicType": "str",
+    "buttonColor": "blue",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 600,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "fn_ack",
+    "type": "function",
+    "z": "tab_ctrl",
+    "name": "Phản hồi khi bấm nút",
+    "func": "const t = String(msg.topic || '').replace('pillbox/pb01/cmd/', '');\nconst p = (msg.payload && typeof msg.payload === 'object') ? msg.payload : {};\nconst NAMES = {silence:'Tắt còi', dispense:'Nhả thuốc',\n               tray_reset:'Đặt lại khay', jog:'Vi chỉnh khay'};\nlet name = NAMES[t] || t;\nif (p.person) name += ' người ' + p.person;\n\nif(!global.get('mqttOk')||!global.get('dev')?.online||!(Math.abs(Date.now()-global.get('seen'))<30000))return [{payload:'Thiết bị chưa kết nối',color:'#c62828'},null];\nreturn [{payload:'Đang gửi '+name},{topic:msg.topic,payload:{...p,stamp:Date.now()},retain:false}]",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 820,
+    "wires": [
+      [
+        "notif_c"
+      ],
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "notif_c",
+    "type": "ui-notification",
+    "z": "tab_ctrl",
+    "ui": "ui_base",
+    "position": "top right",
+    "colorDefault": true,
+    "color": "#000000",
+    "displayTime": "5",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Đóng",
+    "allowConfirm": false,
+    "confirmText": "Xác nhận",
+    "raw": false,
+    "className": "",
+    "name": "Thông báo lệnh",
+    "x": 760,
+    "y": 800,
+    "wires": []
+  },
+  {
+    "id": "tab_log",
+    "type": "tab",
+    "label": "Lịch sử lấy thuốc",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c_log",
+    "type": "comment",
+    "z": "tab_log",
+    "name": "Lịch sử lấy thuốc từng người: 7 lần gần nhất, muộn = sau ca hẹn gần nhất > 60 phút",
+    "info": "",
+    "x": 330,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "in_event_l",
+    "type": "link in",
+    "z": "tab_log",
+    "name": "pillbox/pb01/event",
+    "topic": "pillbox/pb01/event",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "fn_history",
+        "fn_alert"
+      ]
+    ],
+    "links": [
+      "send_in_event_l"
+    ]
+  },
+  {
+    "id": "in_sched_l",
+    "type": "link in",
+    "z": "tab_log",
+    "name": "pillbox/pb01/schedule/set",
+    "topic": "pillbox/pb01/schedule/set",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 180,
+    "wires": [
+      [
+        "fn_ctx"
+      ]
+    ],
+    "links": [
+      "send_in_sched_l"
+    ]
+  },
+  {
+    "id": "in_active_l",
+    "type": "link in",
+    "z": "tab_log",
+    "name": "pillbox/pb01/schedule/active",
+    "topic": "pillbox/pb01/schedule/active",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 240,
+    "wires": [
+      [
+        "fn_ctx"
+      ]
+    ],
+    "links": [
+      "send_in_active_l"
+    ]
+  },
+  {
+    "id": "in_cfg_l",
+    "type": "link in",
+    "z": "tab_log",
+    "name": "pillbox/pb01/config/persons",
+    "topic": "pillbox/pb01/config/persons",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 300,
+    "wires": [
+      [
+        "fn_ctx"
+      ]
+    ],
+    "links": [
+      "send_in_cfg_l"
+    ]
+  },
+  {
+    "id": "li_hist",
+    "type": "link in",
+    "z": "tab_log",
+    "name": "Từ trang Lịch",
+    "links": [
+      "lo_cards"
+    ],
+    "x": 260,
+    "y": 360,
+    "wires": [
+      [
+        "fn_ctx"
+      ]
+    ]
+  },
+  {
+    "id": "fn_ctx",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Lưu tên & ca hẹn",
+    "func": "const t = String(msg.topic || '').replace('pillbox/pb01/', '');\nconst p = msg.payload;\nif (!p || typeof p !== 'object') return null;\nif (t === 'config/persons') {\n  const names = global.get('names') || {};\n  for (const k of ['1','2']) { if (p[k] && p[k].name) names[k] = p[k].name; }\n  global.set('names', names);\n} else if (t === 'schedule/set' || t === 'schedule/active') {\n  if (!Array.isArray(p.slots)) return null;\n  const sched = {1: [], 2: []};\n  for (const s of p.slots) {\n    if (s.enabled === false || !s.time) continue;\n    const k = String(s.person);\n    if (sched[k]) sched[k].push(String(s.time));\n  }\n  global.set('sched', sched);\n} else return null;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 240,
+    "wires": [
+      [
+        "fn_view"
+      ]
+    ]
+  },
+  {
+    "id": "fn_history",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Ghi lịch sử (phân loại)",
+    "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') return null;\nif (p.type !== 'TAKEN' && p.type !== 'MISSED') return null;\nconst k = String(p.person);\nif (k !== '1' && k !== '2') return null;\n\nconst pad = x => String(x).padStart(2, '0');\nconst ts = typeof p.ts===\"number\"?new Date((p.ts+25200)*1000).toISOString(): String(p.ts || '');\nlet date, time;\nif (/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}/.test(ts)) {\n  date = ts.slice(0, 10); time = ts.slice(11, 16);          // giờ địa phương do thiết bị gửi\n} else {\n  const n = new Date();\n  date = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());\n  time = pad(n.getHours()) + ':' + pad(n.getMinutes());\n}\nconst toMin = s => parseInt(s.slice(0, 2), 10) * 60 + parseInt(s.slice(3, 5), 10);\nconst sched = (global.get('sched') || {})[k] || [];\n\nlet status = (p.type === 'MISSED') ? 'missed' : 'ok';\nlet slot = '', delay = null;\nif (sched.length) {\n  const tm = toMin(time);\n  let best = null;\n  for (const s of sched) {\n    // lệch (phút) so với ca hẹn, quy về [-720, 720) để xử lý qua nửa đêm\n    const d = ((tm - toMin(s) + 2160) % 1440) - 720;\n    if (best === null || Math.abs(d) < Math.abs(best.d)) best = {s: s, d: d};\n  }\n  slot = best.s;\n  if (p.type === 'TAKEN') { delay = best.d; if (best.d > 60) status = 'late'; }   // muộn: sau ca gần nhất > 1 giờ\n}\n\nconst hist = global.get('history') || {1: [], 2: []};\nhist[k] = [{sim:!!msg.sim,date: date, time: time, slot: slot, status: status, delay: delay,\n            w: (p.w_peak !== undefined ? p.w_peak : null)}].concat(hist[k] || []).slice(0, 30);\nglobal.set('history', hist);\nreturn [{payload: 'update'}, {payload: JSON.stringify(hist)}];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "fn_view"
+      ],
+      [
+        "fn_persist"
+      ]
+    ]
+  },
+  {
+    "id": "inj_load",
+    "type": "inject",
+    "z": "tab_log",
+    "name": "Nạp lịch sử khi khởi động",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "load",
+    "payloadType": "str",
+    "x": 180,
+    "y": 420,
+    "wires": [
+      [
+        "fn_load"
+      ]
+    ]
+  },
+  {
+    "id": "fn_load",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Đọc lịch sử đã lưu",
+    "func": "try {\n  const f = path.join(\"D:\\\\New download\\\\TuThuoc-PB01\\\\.pb01\", 'pillbox_history.json');\n  if (fs.existsSync(f)) {\n    const h = JSON.parse(fs.readFileSync(f, 'utf8'));\n    if (h && typeof h === 'object') global.set('history', h);\n  }\n} catch (e) { node.warn('Không đọc được lịch sử: ' + e.message); }\nreturn {payload: 'load'};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      },
+      {
+        "var": "os",
+        "module": "os"
+      },
+      {
+        "var": "path",
+        "module": "path"
+      }
+    ],
+    "x": 430,
+    "y": 420,
+    "wires": [
+      [
+        "fn_view"
+      ]
+    ]
+  },
+  {
+    "id": "fn_view",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Tạo dữ liệu hiển thị",
+    "func": "const hist = global.get('history') || {};\nconst names = global.get('names') || {};\nconst sched = global.get('sched') || {};\nconst view = k => {\n  const rec = (hist[k] || []).slice(0, 7);                 // chỉ tính 7 lần gần nhất\n  const counts = {ok: 0, late: 0, missed: 0};\n  for (const r of rec) { if (counts[r.status] !== undefined) counts[r.status]++; }\n  return {\n    name: names[k] || ('Người ' + k),\n    slots: (sched[k] || []).join(', ') || '--',\n    records: rec, total: rec.length, counts: counts\n  };\n};\nreturn [{payload: view('1')}, {payload: view('2')}];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 240,
+    "wires": [
+      [
+        "tpl_h1"
+      ],
+      [
+        "tpl_h2"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_h1",
+    "type": "ui-template",
+    "z": "tab_log",
+    "group": "g_h1",
+    "page": "",
+    "ui": "",
+    "name": "Lịch sử người 1",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"hist\">\n    <div class=\"head\">\n      <span class=\"name\">{{ v.name }}</span>\n      <span class=\"slots\">⏰ Giờ nhắc: {{ v.slots }}</span>\n    </div>\n    <div class=\"chips\">\n      <div class=\"chip ok\"><b>{{ v.counts.ok }}</b><span>Đã lấy</span></div>\n      <div class=\"chip late\"><b>{{ v.counts.late }}</b><span>Lấy muộn</span></div>\n      <div class=\"chip missed\"><b>{{ v.counts.missed }}</b><span>Quên thuốc</span></div>\n    </div>\n    <p class=\"sub\">Tổng hợp {{ v.total }}/7 lần gần nhất</p>\n    <table>\n      <thead>\n        <tr><th>#</th><th>Ngày</th><th>Giờ</th><th>Ca hẹn</th><th>Kết quả</th><th>Lệch</th></tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"(r, i) in rows\" :key=\"i\" :class=\"r.status\">\n          <td>{{ i + 1 }}</td>\n          <td>{{ r.date || '--' }}</td>\n          <td>{{ r.status === 'missed' ? '--' : (r.time || '--') }}</td>\n          <td>{{ r.slot || '--' }}</td>\n          <td class=\"st\">{{ r.sim ? 'Thử • ' : '' }}{{ label(r.status) }}</td>\n          <td>{{ lech(r) }}</td>\n        </tr>\n      </tbody>\n    </table>\n    <p class=\"note\">Lấy muộn: lấy sau ca hẹn gần nhất hơn 60 phút.</p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { v: { name: '', slots: '--', records: [], total: 0, counts: { ok: 0, late: 0, missed: 0 } } };\n  },\n  computed: {\n    rows() {\n      const r = (this.v.records || []).slice(0, 7);\n      while (r.length < 7) r.push({});\n      return r;\n    },\n  },\n  methods: {\n    label(s) {\n      return s === 'ok' ? '✔ Đã lấy' : s === 'late' ? '⏱ Lấy muộn' : s === 'missed' ? '✖ Quên thuốc' : '--';\n    },\n    lech(r) {\n      if (r.status === 'missed' || r.delay === null || r.delay === undefined) return '--';\n      return (r.delay > 0 ? '+' : '') + r.delay + ' phút';\n    },\n  },\n  mounted() {\n    this.$watch(\"msg\", (m) => {\n      if (m && m.payload && typeof m.payload === 'object') this.v = m.payload;\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.hist { font-family: Arial, sans-serif; }\n.head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }\n.name { font-size: 22px; font-weight: bold; color: #222; }\n.slots { font-size: 14px; color: #555; }\n.chips { display: flex; gap: 8px; }\n.chip { flex: 1; border-radius: 8px; padding: 8px 4px; text-align: center; color: #fff; display: flex; flex-direction: column; }\n.chip b { font-size: 28px; line-height: 1.1; }\n.chip span { font-size: 13px; }\n.chip.ok { background: #2e7d32; }\n.chip.late { background: #ef6c00; }\n.chip.missed { background: #c62828; }\n.sub { font-size: 13px; color: #666; margin: 6px 0; }\ntable { width: 100%; border-collapse: collapse; font-size: 14px; }\nth { text-align: left; background: #f1f1f1; padding: 6px 4px; border-bottom: 2px solid #ddd; }\ntd { padding: 6px 4px; border-bottom: 1px solid #eee; }\ntr.ok .st { color: #2e7d32; font-weight: bold; }\ntr.late .st { color: #ef6c00; font-weight: bold; }\ntr.missed .st { color: #c62828; font-weight: bold; }\n.note { font-size: 12px; color: #888; margin: 6px 0 0 0; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tpl_h2",
+    "type": "ui-template",
+    "z": "tab_log",
+    "group": "g_h2",
+    "page": "",
+    "ui": "",
+    "name": "Lịch sử người 2",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"hist\">\n    <div class=\"head\">\n      <span class=\"name\">{{ v.name }}</span>\n      <span class=\"slots\">⏰ Giờ nhắc: {{ v.slots }}</span>\n    </div>\n    <div class=\"chips\">\n      <div class=\"chip ok\"><b>{{ v.counts.ok }}</b><span>Đã lấy</span></div>\n      <div class=\"chip late\"><b>{{ v.counts.late }}</b><span>Lấy muộn</span></div>\n      <div class=\"chip missed\"><b>{{ v.counts.missed }}</b><span>Quên thuốc</span></div>\n    </div>\n    <p class=\"sub\">Tổng hợp {{ v.total }}/7 lần gần nhất</p>\n    <table>\n      <thead>\n        <tr><th>#</th><th>Ngày</th><th>Giờ</th><th>Ca hẹn</th><th>Kết quả</th><th>Lệch</th></tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"(r, i) in rows\" :key=\"i\" :class=\"r.status\">\n          <td>{{ i + 1 }}</td>\n          <td>{{ r.date || '--' }}</td>\n          <td>{{ r.status === 'missed' ? '--' : (r.time || '--') }}</td>\n          <td>{{ r.slot || '--' }}</td>\n          <td class=\"st\">{{ r.sim ? 'Thử • ' : '' }}{{ label(r.status) }}</td>\n          <td>{{ lech(r) }}</td>\n        </tr>\n      </tbody>\n    </table>\n    <p class=\"note\">Lấy muộn: lấy sau ca hẹn gần nhất hơn 60 phút.</p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { v: { name: '', slots: '--', records: [], total: 0, counts: { ok: 0, late: 0, missed: 0 } } };\n  },\n  computed: {\n    rows() {\n      const r = (this.v.records || []).slice(0, 7);\n      while (r.length < 7) r.push({});\n      return r;\n    },\n  },\n  methods: {\n    label(s) {\n      return s === 'ok' ? '✔ Đã lấy' : s === 'late' ? '⏱ Lấy muộn' : s === 'missed' ? '✖ Quên thuốc' : '--';\n    },\n    lech(r) {\n      if (r.status === 'missed' || r.delay === null || r.delay === undefined) return '--';\n      return (r.delay > 0 ? '+' : '') + r.delay + ' phút';\n    },\n  },\n  mounted() {\n    this.$watch(\"msg\", (m) => {\n      if (m && m.payload && typeof m.payload === 'object') this.v = m.payload;\n    }, { immediate: true });\n  },\n};\n</script>\n\n<style scoped>\n.hist { font-family: Arial, sans-serif; }\n.head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }\n.name { font-size: 22px; font-weight: bold; color: #222; }\n.slots { font-size: 14px; color: #555; }\n.chips { display: flex; gap: 8px; }\n.chip { flex: 1; border-radius: 8px; padding: 8px 4px; text-align: center; color: #fff; display: flex; flex-direction: column; }\n.chip b { font-size: 28px; line-height: 1.1; }\n.chip span { font-size: 13px; }\n.chip.ok { background: #2e7d32; }\n.chip.late { background: #ef6c00; }\n.chip.missed { background: #c62828; }\n.sub { font-size: 13px; color: #666; margin: 6px 0; }\ntable { width: 100%; border-collapse: collapse; font-size: 14px; }\nth { text-align: left; background: #f1f1f1; padding: 6px 4px; border-bottom: 2px solid #ddd; }\ntd { padding: 6px 4px; border-bottom: 1px solid #eee; }\ntr.ok .st { color: #2e7d32; font-weight: bold; }\ntr.late .st { color: #ef6c00; font-weight: bold; }\ntr.missed .st { color: #c62828; font-weight: bold; }\n.note { font-size: 12px; color: #888; margin: 6px 0 0 0; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "fn_alert",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Cảnh báo",
+    "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') return null;\nconst names = global.get('names') || {};\nconst cards = global.get('cards') || {};\nconst name = names[p.person] || (cards[p.person] && cards[p.person].name) || ('Người ' + p.person);\nconst reason=({check_scale_tray_config:'Kiểm tra mốc đĩa trống, khóa và số lượng khay',check_parameters_or_lock:'Kiểm tra cân ổn định, thông số hoặc khóa khay',expired:'Lệnh hết hạn hoặc trùng',busy:'Thiết bị đang bận'})[p.reason]||p.reason||'';\nif(p.type==='OK'&&reason==='indexed_one')return {payload:'Đã chạy xong lệnh nhả thuốc '+p.person,color:'#00796b'};\nconst M = {UNCONFIRMED:'Lượt theo lịch chưa xác nhận do quay tay',DENIED:'Thiết bị từ chối • '+reason,ERROR:'Lỗi • '+reason,\n  DISPENSE_FAIL: '⚠ Lỗi nhả thuốc – ' + name,\n  TRAY_LOW: '⚠ Khay của ' + name + ' sắp hết thuốc',\n  MISSED: (reason === 'not_picked' ? 'Chưa lấy thuốc – ' : 'Chưa lấy thuốc – ') + name\n};\nif (!M[p.type]) return null;\nmsg.payload = M[p.type];\nmsg.color = (p.type === 'TRAY_LOW') ? '#ef6c00' : '#c62828';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 500,
+    "wires": [
+      [
+        "notif_l"
+      ]
+    ]
+  },
+  {
+    "id": "notif_l",
+    "type": "ui-notification",
+    "z": "tab_log",
+    "ui": "ui_base",
+    "position": "top right",
+    "colorDefault": true,
+    "color": "#000000",
+    "displayTime": "8",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Đóng",
+    "allowConfirm": false,
+    "confirmText": "Xác nhận",
+    "raw": false,
+    "className": "",
+    "name": "Thông báo",
+    "x": 700,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "bs_1_ok",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "Người 1: uống đúng giờ",
+    "label": "Người 1: uống đúng giờ",
+    "order": 1,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\": 1, \"kind\": \"ok\"}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "green",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 580,
+    "wires": [
+      [
+        "fn_sim_event"
+      ]
+    ]
+  },
+  {
+    "id": "bs_1_late",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "Người 1: uống muộn",
+    "label": "Người 1: uống muộn",
+    "order": 2,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\": 1, \"kind\": \"late\"}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "orange",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 630,
+    "wires": [
+      [
+        "fn_sim_event"
+      ]
+    ]
+  },
+  {
+    "id": "bs_1_miss",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "Người 1: quên thuốc",
+    "label": "Người 1: quên thuốc",
+    "order": 3,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\": 1, \"kind\": \"miss\"}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "red",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 680,
+    "wires": [
+      [
+        "fn_sim_event"
+      ]
+    ]
+  },
+  {
+    "id": "bs_2_ok",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "Người 2: uống đúng giờ",
+    "label": "Người 2: uống đúng giờ",
+    "order": 4,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\": 2, \"kind\": \"ok\"}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "green",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 730,
+    "wires": [
+      [
+        "fn_sim_event"
+      ]
+    ]
+  },
+  {
+    "id": "bs_2_late",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "Người 2: uống muộn",
+    "label": "Người 2: uống muộn",
+    "order": 5,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\": 2, \"kind\": \"late\"}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "orange",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 780,
+    "wires": [
+      [
+        "fn_sim_event"
+      ]
+    ]
+  },
+  {
+    "id": "bs_2_miss",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "Người 2: quên thuốc",
+    "label": "Người 2: quên thuốc",
+    "order": 6,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"person\": 2, \"kind\": \"miss\"}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "red",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 830,
+    "wires": [
+      [
+        "fn_sim_event"
+      ]
+    ]
+  },
+  {
+    "id": "bs_clear",
+    "type": "ui-button",
+    "z": "tab_log",
+    "group": "g_hsim",
+    "name": "🗑 Xóa lịch sử",
+    "label": "🗑 Xóa lịch sử",
+    "order": 7,
+    "width": "4",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{}",
+    "payloadType": "json",
+    "topic": "sim",
+    "topicType": "str",
+    "buttonColor": "grey",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 880,
+    "wires": [
+      [
+        "fn_clear"
+      ]
+    ]
+  },
+  {
+    "id": "fn_persist",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Lưu lịch sử ra file",
+    "func": "try {\n  const dir = path.join(\"D:\\\\New download\\\\TuThuoc-PB01\\\\.pb01\");\n  fs.mkdirSync(dir, {recursive: true});\n  fs.writeFileSync(path.join(dir, 'pillbox_history.json'), String(msg.payload));\n} catch (e) { node.warn('Không lưu được lịch sử ra file: ' + e.message); }\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      },
+      {
+        "var": "os",
+        "module": "os"
+      },
+      {
+        "var": "path",
+        "module": "path"
+      }
+    ],
+    "x": 700,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "fn_clear",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Xóa lịch sử",
+    "func": "global.set('history', {1: [], 2: []});\nreturn [{payload: 'clear'}, {payload: '🗑 Đã xóa lịch sử lấy thuốc', color: '#1565c0'}, {payload: 'clear'}];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 720,
+    "wires": [
+      [
+        "fn_view"
+      ],
+      [
+        "notif_l"
+      ],
+      [
+        "fn_clear_file"
+      ]
+    ]
+  },
+  {
+    "id": "fn_clear_file",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Xóa file lịch sử",
+    "func": "try {\n  const f = path.join(\"D:\\\\New download\\\\TuThuoc-PB01\\\\.pb01\", 'pillbox_history.json');\n  if (fs.existsSync(f)) fs.unlinkSync(f);\n} catch (e) { node.warn('Không xóa được file lịch sử: ' + e.message); }\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      },
+      {
+        "var": "os",
+        "module": "os"
+      },
+      {
+        "var": "path",
+        "module": "path"
+      }
+    ],
+    "x": 700,
+    "y": 740,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "fn_sim_event",
+    "type": "function",
+    "z": "tab_log",
+    "name": "Tạo sự kiện thử",
+    "func": "const p = msg.payload || {};\nconst k = String(p.person);\nconst sched = (global.get('sched') || {})[k] || [];\nif (!sched.length) {\n  return [null, {payload: 'ℹ Chưa có giờ nhắc của người ' + k + ': vào trang \"Lịch & Người dùng\", chọn giờ rồi bấm Lưu trước', color: '#ef6c00'}];\n}\nconst pad = x => String(x).padStart(2, '0');\nconst base = new Date();\nbase.setHours(parseInt(sched[0].slice(0, 2), 10), parseInt(sched[0].slice(3, 5), 10), 0, 0);\nconst plus = {ok: 5, late: 90, miss: 0}[p.kind] || 0;     // phút sau ca hẹn đầu tiên\nconst t = new Date(base.getTime() + plus * 60000);\nconst off = -t.getTimezoneOffset();\nconst tz = (off >= 0 ? '+' : '-') + pad(Math.floor(Math.abs(off) / 60)) + ':' + pad(Math.abs(off) % 60);\nconst ts = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) + 'T' +\n           pad(t.getHours()) + ':' + pad(t.getMinutes()) + ':' + pad(t.getSeconds()) + tz;\nconst ev = (p.kind === 'miss')\n  ? {type: 'MISSED', person: Number(k), slot: 1, reason: 'no_press', ts: ts}\n  : {type: 'TAKEN', person: Number(k), slot: 1, w_peak: 0.5, ts: ts};\nconst label = p.kind === 'ok' ? 'uống đúng giờ' : p.kind === 'late' ? 'uống muộn' : 'quên thuốc';\nreturn [{topic: 'pillbox/pb01/event', sim:true,payload: ev},\n        {payload: '🧪 Đã ghi sự kiện thử: ' + label + ' – người ' + k, color: '#1565c0'}];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 640,
+    "wires": [
+      [
+        "fn_history",
+        "fn_alert"
+      ],
+      [
+        "notif_l"
+      ]
+    ]
+  },
+  {
+    "id": "pbtls",
+    "type": "tls-config",
+    "name": "TLS",
+    "verifyservercert": true,
+    "servername": "pb01.local",
+    "alpnprotocol": ""
+  },
+  {
+    "id": "pbmq",
+    "type": "mqtt-broker",
+    "name": "PB01 Local TLS",
+    "broker": "127.0.0.1",
+    "port": "8883",
+    "tls": "pbtls",
+    "usetls": true,
+    "autoConnect": true,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "clientid": "",
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": ""
+  },
+  {
+    "id": "bus",
+    "type": "mqtt in",
+    "z": "tab_home",
+    "name": "",
+    "topic": "pillbox/pb01/#",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "pbmq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 100,
+    "y": 980,
+    "wires": [
+      [
+        "route"
+      ]
+    ]
+  },
+  {
+    "id": "route",
+    "type": "switch",
+    "z": "tab_home",
+    "name": "Chia dữ liệu PB01",
+    "property": "topic",
+    "propertyType": "msg",
+    "checkall": "true",
+    "outputs": 14,
+    "rules": [
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/status",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/state",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/config/persons",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/schedule/set",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/schedule/active",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/tray/1",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/tray/2",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/sensor/weight",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/config/persons",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/schedule/set",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/event",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/schedule/set",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/schedule/active",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "pillbox/pb01/config/persons",
+        "vt": "str"
+      }
+    ],
+    "wires": [
+      [
+        "send_in_status"
+      ],
+      [
+        "send_in_state"
+      ],
+      [
+        "send_in_cfg_h"
+      ],
+      [
+        "send_in_sched_h"
+      ],
+      [
+        "send_in_active_h"
+      ],
+      [
+        "send_in_tray1"
+      ],
+      [
+        "send_in_tray2"
+      ],
+      [
+        "send_in_weight"
+      ],
+      [
+        "send_in_cfg_s"
+      ],
+      [
+        "send_in_sched_set"
+      ],
+      [
+        "send_in_event_l"
+      ],
+      [
+        "send_in_sched_l"
+      ],
+      [
+        "send_in_active_l"
+      ],
+      [
+        "send_in_cfg_l"
+      ]
+    ],
+    "x": 350,
+    "y": 1160
+  },
+  {
+    "id": "send_in_status",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/status",
+    "mode": "link",
+    "links": [
+      "in_status"
+    ],
+    "x": 615,
+    "y": 860,
+    "wires": []
+  },
+  {
+    "id": "send_in_state",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/state",
+    "mode": "link",
+    "links": [
+      "in_state"
+    ],
+    "x": 615,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "send_in_cfg_h",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/config/persons",
+    "mode": "link",
+    "links": [
+      "in_cfg_h"
+    ],
+    "x": 615,
+    "y": 980,
+    "wires": []
+  },
+  {
+    "id": "send_in_sched_h",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/set",
+    "mode": "link",
+    "links": [
+      "in_sched_h"
+    ],
+    "x": 615,
+    "y": 1020,
+    "wires": []
+  },
+  {
+    "id": "send_in_active_h",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/active",
+    "mode": "link",
+    "links": [
+      "in_active_h"
+    ],
+    "x": 615,
+    "y": 1060,
+    "wires": []
+  },
+  {
+    "id": "send_in_tray1",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/tray/1",
+    "mode": "link",
+    "links": [
+      "in_tray1"
+    ],
+    "x": 615,
+    "y": 1100,
+    "wires": []
+  },
+  {
+    "id": "send_in_tray2",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/tray/2",
+    "mode": "link",
+    "links": [
+      "in_tray2"
+    ],
+    "x": 615,
+    "y": 1140,
+    "wires": []
+  },
+  {
+    "id": "send_in_weight",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/sensor/weight",
+    "mode": "link",
+    "links": [
+      "in_weight"
+    ],
+    "x": 615,
+    "y": 1180,
+    "wires": []
+  },
+  {
+    "id": "send_in_cfg_s",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/config/persons",
+    "mode": "link",
+    "links": [
+      "in_cfg_s"
+    ],
+    "x": 615,
+    "y": 1220,
+    "wires": []
+  },
+  {
+    "id": "send_in_sched_set",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/set",
+    "mode": "link",
+    "links": [
+      "in_sched_set"
+    ],
+    "x": 615,
+    "y": 1260,
+    "wires": []
+  },
+  {
+    "id": "send_in_event_l",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/event",
+    "mode": "link",
+    "links": [
+      "in_event_l"
+    ],
+    "x": 615,
+    "y": 1340,
+    "wires": []
+  },
+  {
+    "id": "send_in_sched_l",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/set",
+    "mode": "link",
+    "links": [
+      "in_sched_l"
+    ],
+    "x": 615,
+    "y": 1380,
+    "wires": []
+  },
+  {
+    "id": "send_in_active_l",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/schedule/active",
+    "mode": "link",
+    "links": [
+      "in_active_l"
+    ],
+    "x": 615,
+    "y": 1420,
+    "wires": []
+  },
+  {
+    "id": "send_in_cfg_l",
+    "type": "link out",
+    "z": "tab_home",
+    "name": "pillbox/pb01/config/persons",
+    "mode": "link",
+    "links": [
+      "in_cfg_l"
+    ],
+    "x": 615,
+    "y": 1460,
+    "wires": []
+  },
+  {
+    "id": "connection",
+    "type": "status",
+    "z": "tab_home",
+    "scope": [
+      "bus"
+    ],
+    "name": "Trạng thái MQTT",
+    "x": 150,
+    "y": 540,
+    "wires": [
+      [
+        "fn_timeout"
+      ]
+    ]
+  },
+  {
+    "id": "b_jm2",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_tray",
+    "name": "◀ Vi chỉnh -20",
+    "label": "Khay 2 • ◀ Vi chỉnh -20",
+    "order": 6,
+    "width": "3",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"steps\":-20,\"person\":2}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/jog",
+    "topicType": "str",
+    "buttonColor": "blue",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 410,
+    "y": 540,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "b_jp2",
+    "type": "ui-button",
+    "z": "tab_ctrl",
+    "group": "g_c_tray",
+    "name": "Vi chỉnh +20 ▶",
+    "label": "Khay 2 • Vi chỉnh +20 ▶",
+    "order": 7,
+    "width": "3",
+    "height": "2",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "{\"steps\":20,\"person\":2}",
+    "payloadType": "json",
+    "topic": "pillbox/pb01/cmd/jog",
+    "topicType": "str",
+    "buttonColor": "blue",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 410,
+    "y": 600,
+    "wires": [
+      [
+        "fn_ack"
+      ]
+    ]
+  },
+  {
+    "id": "tray_line1",
+    "type": "function",
+    "z": "tab_tray",
+    "name": "Số liều khay 1",
+    "func": "return {payload:String(msg.payload.left)+msg.payload.lock}",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 240,
+    "wires": [
+      [
+        "txt_tray1"
+      ]
+    ]
+  },
+  {
+    "id": "tray_line2",
+    "type": "function",
+    "z": "tab_tray",
+    "name": "Số liều khay 2",
+    "func": "return {payload:String(msg.payload.left)+msg.payload.lock}",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 420,
+    "wires": [
+      [
+        "txt_tray2"
+      ]
+    ]
+  },
+  {
+    "id": "watch_status",
+    "type": "inject",
+    "z": "tab_home",
+    "name": "Kiểm tra ESP32",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "check",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 60,
+    "wires": [
+      [
+        "fn_dev"
+      ]
+    ]
+  }
+]
