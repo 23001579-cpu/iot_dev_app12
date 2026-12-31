@@ -189,8 +189,6 @@ stateDiagram-v2
 | Điều kiện | Khay còn mẫu, không bị khóa, đĩa trống và có mốc cân | Có thể quay khi chưa kết nối cân, đĩa còn vật hoặc bộ đếm bằng 0 |
 | Ghi nhận | Kiểm tra vật rơi và thời điểm vật rời đĩa | Xác nhận hoàn tất chuỗi bước bằng `OK / indexed_one` |
 
-Trong [mã PB1-45P](firmware/PB01/Pillbox.h), lệnh thủ công có thể ngắt lượt đang chờ kiểm tra hoặc chờ lấy. Khi đó, thiết bị phát `UNCONFIRMED` cho lượt cũ. Mỗi lệnh mới có thể làm khay tiến thêm một vị trí. Chỉ thử với vật mẫu và quan sát trực tiếp cơ cấu.
-
 ### 4.3. Cảm biến và kết quả theo dõi
 
 ESP32 lấy trung bình 10 mẫu từ HX711. Khi chưa hiệu chuẩn theo gam, bộ điều khiển tính độ lệch ADC so với mốc đĩa trống. Biên vùng trống bằng giá trị lớn hơn giữa 100 đơn vị ADC và hai lần khoảng dao động khi lấy mốc. Ngưỡng phát hiện vật rơi bằng 2,5 lần biên này.
