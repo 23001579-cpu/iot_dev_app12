@@ -207,37 +207,31 @@ ESP32 lấy trung bình 10 mẫu từ HX711. Khi chưa hiệu chuẩn theo gam, 
 
 [![Trang chủ hiển thị kết nối ESP32 và MQTT](images/dashboard-1.png)](images/dashboard-1.png)
 
-Tại thời điểm chụp, ESP32 báo **ONLINE**, firmware **PB1-45P**, RSSI **−43 dBm** và trạng thái **Rảnh**. Node-RED báo **Connected** với broker. Tên, loại thuốc và giờ nhắc trên hai thẻ là dữ liệu minh họa. Trong video Dashboard, trang Home chạy tại `http://127.0.0.1:1881/dashboard/page1`, hiển thị cùng phiên bản firmware **PB1-45P** và trạng thái **ONLINE / Connected** (RSSI −41 dBm ở đầu video).
 
 ### 5.2. Khay thuốc
 
 [![Khay 1 còn 5 ngăn, khay 2 còn 7 ngăn](images/dashboard-2.png)](images/dashboard-2.png)
 
-Khay 1 hiển thị 5/7 ngăn, khay 2 hiển thị 7/7 ngăn. Vị trí nghỉ được tách riêng. Bộ đếm phản ánh số bước điều khiển đã hoàn tất.
 
 ### 5.3. Cân
 
 [![Đồng hồ ngưỡng ADC và trạng thái số đọc](images/dashboard-3.png)](images/dashboard-3.png)
 
-Ảnh hiển thị ngưỡng ADC ở 0% và chưa có số đọc. Chưa thể suy ra khối lượng trên đĩa từ ảnh này.
 
 ### 5.4. Lịch và người dùng
 
 [![Hai biểu mẫu cấu hình lịch nhắc](images/dashboard-4.png)](images/dashboard-4.png)
 
-Mỗi người có tên, loại thuốc, ngưỡng khối lượng, giờ nhắc và công tắc riêng. Video thử nghiệm cho thấy người vận hành chỉnh hồ sơ, đặt giờ nhắc thử cho hai người là **22:00** và **22:02**, sau đó lưu và nhận thông báo “Đã gửi cấu hình”; hai giờ mới xuất hiện trên Home. Giá trị 15 g trong biểu mẫu là tham số cài đặt, không phải khối lượng đo được. Sau khi lưu có thể đối chiếu lịch thiết bị trả về qua `schedule/active`.
 
 ### 5.5. Điều khiển
 
 [![Các nút điều khiển hai khay](images/dashboard-5.png)](images/dashboard-5.png)
 
-Người vận hành có thể tắt còi, nhả từng khay, xác nhận nạp đủ bảy ngăn và vi chỉnh ±20 nửa bước. Chỉ xác nhận nạp sau khi đã căn khay và đặt đủ mẫu. Trong video, Dashboard thông báo thiết bị đang bận khi nhận lệnh trong lúc xử lý, sau đó hiển thị “Đã chạy xong lệnh nhả thuốc 2” và “Đã chạy xong lệnh nhả thuốc 1”. Đây là phản hồi hoàn tất lệnh quay, không phải xác nhận vật đã rơi đúng đĩa hoặc đã được lấy.
 
 ### 5.6. Lịch sử lấy thuốc
 
 [![Lịch sử theo từng người và vùng tạo sự kiện thử](images/dashboard-6.png)](images/dashboard-6.png)
 
-Mỗi bảng hiển thị tối đa bảy lượt gần nhất. Ảnh minh họa là trạng thái trống ở lần chụp trước. Video Dashboard sử dụng bố cục lịch sử cập nhật với nhóm “Thêm lịch thủ công”, các lượt “Bấm nhả”, các bản ghi “Tự ghi” và nút “Xóa lịch sử”. Video minh họa thêm bản ghi thủ công ở khoảng 01:19 và xóa lịch sử ở khoảng 01:25. Những bản ghi tự nhập không dùng làm kết quả phát hiện của cân hoặc bằng chứng người dùng đã uống thuốc.
 
 ## 6. Triển khai hệ thống
 
@@ -288,8 +282,7 @@ Mỗi bảng hiển thị tối đa bảy lượt gần nhất. Ảnh minh họa
   <a href="images/real-circuit.png"><img src="images/real-circuit.png" width="660" alt="Bo điều khiển thực tế với ESP32 và các linh kiện nối dây"></a>
 </p>
 
-Hình ảnh mạch điều khiển thực tế. Chọn ảnh để xem toàn bộ mạch và dây nối.
-
+Hình ảnh mạch điều khiển thực tế. 
 ### 7.2. Mô hình hoàn thiện
 
 <p align="center">
@@ -300,38 +293,13 @@ Mô hình in 3D gồm hai tầng xếp theo chiều dọc. Mỗi tầng có mộ
 
 ### 7.3. Video thử nghiệm
 
-Có thể xem cả hai video mà không cần cài Node-RED. Địa chỉ `127.0.0.1` trong video Dashboard chỉ dùng trên máy đang chạy Node-RED ở cổng `1881`.
-
 | Nội dung | Thời lượng | Tệp MP4 |
 | --- | --- | --- |
 | Thử nghiệm trên mô hình tủ thuốc | 57 giây | [Xem video sản phẩm](video-demo.mp4) · [Tải MP4](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/video-demo.mp4) |
 | Thao tác trên Dashboard và kiểm tra trạng thái kết nối ESP32, MQTT | 6 phút 24 giây | [Xem video Dashboard](test-dashboard.mp4) · [Tải MP4](https://raw.githubusercontent.com/23001579-cpu/iot_dev_app12/main/test-dashboard.mp4) |
-
-**Nội dung quan sát trong video sản phẩm (57 giây)**
-
-| Mốc video (xấp xỉ) | Nội dung quan sát |
-|---|---|
-| 00:00–00:10 | Mô hình hai tầng, khay trên có các nắp chai nhựa làm vật mẫu và phía dưới có đĩa nhận chung. |
-| 00:15–00:30 | Khay trên quay qua các vị trí và nhả mẫu. Có mẫu xuống đĩa và có mẫu rơi ra ngoài đĩa. |
-| 00:35–00:55 | Quan sát khay dưới quay và cấp phát vật mẫu; một số mẫu không nằm lại trong đĩa nhận. |
-
-**Nội dung quan sát trong video Dashboard (6 phút 24 giây)**
-
-| Mốc video (xấp xỉ) | Nội dung quan sát |
-|---|---|
-| 00:00 | Home ở cổng 1881, ESP32 ONLINE, firmware PB1-45P, MQTT Connected, RSSI −41 dBm. |
-| 00:13–00:57 | Chỉnh hồ sơ, giờ nhắc hai người thành 22:00 và 22:02; lưu cấu hình, Home hiển thị lịch mới. |
-| 01:06–01:13 | Gửi lệnh nhả và nhận thông báo từ chối do thiết bị đang bận. |
-| 01:19–01:25 | Thêm bản ghi thủ công, xem lịch sử và xóa lịch sử. |
-| 03:46–03:58 | Đồng hồ Home đến 22:00; Dashboard hiển thị thao tác gửi lệnh tắt còi người 1 và nhả thuốc người 2. |
-| 04:46–04:50 | Dashboard hiển thị thông báo đã chạy xong lệnh nhả thuốc 2. |
-| 06:06–06:14 | Gửi lệnh nhả thuốc 1 và nhận thông báo đã chạy xong lệnh. |
-
-Hai video ghi lại cơ cấu và giao diện ở các cảnh riêng, không phải phép đo đồng bộ theo từng lệnh. Video xác nhận khả năng quay, nhả vật mẫu và hiển thị phản hồi điều khiển; chưa xác minh độ chính xác góc quay, phản ứng còi thực tế, cảm biến khối lượng hay tỉ lệ mẫu rơi đúng vị trí.
-
 ## 8. Kết luận và hướng phát triển
 
-Hai video cho thấy mô hình tủ thuốc hai tầng có thể quay khay và nhả vật mẫu; Dashboard kết nối ESP32 qua MQTT TLS nội bộ, cập nhật lịch hiển thị và nhận phản hồi hoàn tất lệnh nhả của cả hai khay. Dashboard cũng hiển thị phản hồi khi thiết bị đang bận và hỗ trợ thêm, xóa lịch sử thủ công. Chưa có dữ liệu đo để kết luận về độ chính xác cân, khả năng xác nhận vật đã được lấy hay tỉ lệ cấp phát thành công.
+Hai video cho thấy mô hình tủ thuốc hai tầng có thể quay khay và nhả vật mẫu; Dashboard kết nối ESP32 qua MQTT TLS nội bộ, cập nhật lịch hiển thị và nhận phản hồi hoàn tất lệnh nhả của cả hai khay. Dashboard cũng hiển thị phản hồi khi thiết bị đang bận và hỗ trợ thêm, xóa lịch sử thủ công.
 
 Hướng phát triển tiếp theo là cải thiện đường dẫn và đĩa nhận để hạn chế vật mẫu rơi ra ngoài, bổ sung cảm biến vị trí để phát hiện trượt bước, đối chiếu bộ đếm với vị trí thực tế và hiệu chuẩn cân bằng vật có khối lượng biết trước. Việc vật mẫu rời đĩa chưa đủ để xác nhận người dùng đã uống thuốc.
 
