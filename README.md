@@ -8,8 +8,6 @@
 
 [Video thử nghiệm tủ thuốc](video-demo.mp4) · [Video Dashboard](test-dashboard.mp4) · [Chương trình ESP32](firmware/PB01/Pillbox.h) · [Flow Node-RED](node-red/Dashboard.json) · [Sơ đồ nguyên lý](hardware/PB01.pdf) · [Mô hình 3D](mechanical)
 
-Tủ có hai khay riêng và một đĩa nhận chung. Mỗi khay gồm bảy ngăn chứa và một vị trí nghỉ. Khi đến giờ, người dùng nhấn nút của mình để khay quay 45°. Cảm biến dưới đĩa giúp xác định vật mẫu đã rời đĩa.
-
 ## 1. Giới thiệu
 
 ### 1.1. Lý do lựa chọn đề tài
